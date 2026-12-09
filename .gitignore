@@ -19,3 +19,4 @@ run_*.log
 runs/*-dryrun/
 runs/*/run0/
 __pycache__/
+run2_*.log
