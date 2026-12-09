@@ -1,0 +1,2007 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:27:56] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-57-ll1zamso\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-57-ll1zamso\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-57-ll1zamso\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function btcToBbtc(uint btc) override public view returns (uint bBtc,   │
+│ uint fee) {                                                                 │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             bBtc = btc.mul(_totalSupply).div(totalSystemAssets());          │
+│         } else {                                                            │
+│             bBtc = btc;                                                     │
+│         }                                                                   │
+│         fee = bBtc.mul(mintFee).div(PRECISION);                             │
+│         bBtc = bBtc.sub(fee);                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function btcToBbtc(uint btc) override public view returns (uint bBtc,   │
+│ uint fee) {                                                                 │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             bBtc = btc.mul(_totalSupply).div(totalSystemAssets());          │
+│         } else {                                                            │
+│             bBtc = btc;                                                     │
+│         }                                                                   │
+│         fee = bBtc.mul(mintFee).div(PRECISION);                             │
+│         bBtc = bBtc.sub(fee);                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function mint(uint btc, address account, bytes32[] calldata             │
+│ merkleProof)                                                                │
+│         override                                                            │
+│         external                                                            │
+│         returns(uint)                                                       │
+│     {                                                                       │
+│         require(peaks == PeakState.Active, "PEAK_INACTIVE");                │
+│         if (address(guestList) != address(0)) {                             │
+│             require(                                                        │
+│                 guestList.authorized(account, btc, merkleProof),            │
+│                 "guest-list-authorization"                                  │
+│             );                                                              │
+│         }                                                                   │
+│         (uint bBtc, uint fee) = btcToBbtc(btc);                             │
+│         require(bBtc > 0, "MINTING_0_bBTC");                                │
+│         accumulatedFee = accumulatedFee.add(fee);                           │
+│         bBTC.mint(account, bBtc);                                           │
+│         return bBtc;                                                        │
+│     }                                                                       │
+│     function btcToBbtc(uint btc) override public view returns (uint bBtc,   │
+│ uint fee) {                                                                 │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             bBtc = btc.mul(_totalSupply).div(totalSystemAssets());          │
+│         } else {                                                            │
+│             bBtc = btc;                                                     │
+│         }                                                                   │
+│         fee = bBtc.mul(mintFee).div(PRECISION);                             │
+│         bBtc = bBtc.sub(fee);                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "Yes"}                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function mint(uint btc, address account, bytes32[] calldata             │
+│ merkleProof)                                                                │
+│         override                                                            │
+│         external                                                            │
+│         returns(uint)                                                       │
+│     {                                                                       │
+│         require(peaks == PeakState.Active, "PEAK_INACTIVE");                │
+│         if (address(guestList) != address(0)) {                             │
+│             require(                                                        │
+│                 guestList.authorized(account, btc, merkleProof),            │
+│                 "guest-list-authorization"                                  │
+│             );                                                              │
+│         }                                                                   │
+│         (uint bBtc, uint fee) = btcToBbtc(btc);                             │
+│         require(bBtc > 0, "MINTING_0_bBTC");                                │
+│         accumulatedFee = accumulatedFee.add(fee);                           │
+│         bBTC.mint(account, bBtc);                                           │
+│         return bBtc;                                                        │
+│     }                                                                       │
+│     function btcToBbtc(uint btc) override public view returns (uint bBtc,   │
+│ uint fee) {                                                                 │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             bBtc = btc.mul(_totalSupply).div(totalSystemAssets());          │
+│         } else {                                                            │
+│             bBtc = btc;                                                     │
+│         }                                                                   │
+│         fee = bBtc.mul(mintFee).div(PRECISION);                             │
+│         bBtc = bBtc.sub(fee);                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function mint(uint btc, address account, bytes32[] calldata             │
+│ merkleProof)                                                                │
+│         override                                                            │
+│         external                                                            │
+│         returns(uint)                                                       │
+│     {                                                                       │
+│         require(peaks == PeakState.Active, "PEAK_INACTIVE");                │
+│         if (address(guestList) != address(0)) {                             │
+│             require(                                                        │
+│                 guestList.authorized(account, btc, merkleProof),            │
+│                 "guest-list-authorization"                                  │
+│             );                                                              │
+│         }                                                                   │
+│         (uint bBtc, uint fee) = btcToBbtc(btc);                             │
+│         require(bBtc > 0, "MINTING_0_bBTC");                                │
+│         accumulatedFee = accumulatedFee.add(fee);                           │
+│         bBTC.mint(account, bBtc);                                           │
+│         return bBtc;                                                        │
+│     }                                                                       │
+│     function btcToBbtc(uint btc) override public view returns (uint bBtc,   │
+│ uint fee) {                                                                 │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             bBtc = btc.mul(_totalSupply).div(totalSystemAssets());          │
+│         } else {                                                            │
+│             bBtc = btc;                                                     │
+│         }                                                                   │
+│         fee = bBtc.mul(mintFee).div(PRECISION);                             │
+│         bBtc = bBtc.sub(fee);                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function pricePerShare() override public view returns (uint) {          │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             return totalSystemAssets().mul(1e18).div(_totalSupply);         │
+│         }                                                                   │
+│         return 1e18;                                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function pricePerShare() override public view returns (uint) {          │
+│         uint _totalSupply =                                                 │
+│ IERC20(address(bBTC)).totalSupply().add(accumulatedFee);                    │
+│         if (_totalSupply > 0) {                                             │
+│             return totalSystemAssets().mul(1e18).div(_totalSupply);         │
+│         }                                                                   │
+│         return 1e18;                                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function cycleWithSett(uint poolId, uint amount) external {             │
+│         Zap.Pool memory pool = zap.pools(poolId);                           │
+│         pool.lpToken.safeTransferFrom(msg.sender, address(this), amount);   │
+│         pool.lpToken.safeApprove(address(pool.sett), amount);               │
+│         pool.sett.deposit(amount);                                          │
+│                                                                             │
+│         amount = pool.sett.balanceOf(address(this));                        │
+│         IERC20(address(pool.sett)).safeApprove(address(settPeak), amount);  │
+│         uint _ibbtc = settPeak.mint(poolId, amount, new bytes32[](0));      │
+│         _redeem(_ibbtc, msg.sender);                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ involve calculating swap/liquidity or adding liquidity, and there is asset  │
+│ exchanges or price queries,                                                 │
+│ Code:                                                                       │
+│     function mint(IERC20 token, uint amount, uint poolId, uint idx, uint    │
+│ minOut)                                                                     │
+│         external                                                            │
+│         defend                                                              │
+│         blockLocked                                                         │
+│         whenNotPaused                                                       │
+│         returns(uint _ibbtc)                                                │
+│     {                                                                       │
+│         token.safeTransferFrom(msg.sender, address(this), amount);          │
+│                                                                             │
+│         Pool memory pool = pools;                                           │
+│         if (poolId < 3) { // setts                                          │
+│             _addLiquidity(pool.deposit, amount, poolId + 2, idx); // pools  │
+│ are such that the #tokens they support is +2 from their poolId.             │
+│             pool.sett.deposit(pool.lpToken.balanceOf(address(this)));       │
+│             _ibbtc = settPeak.mint(poolId,                                  │
+│ pool.sett.balanceOf(address(this)), new bytes32[](0));                      │
+│         } else if (poolId == 3) { // byvwbtc                                │
+│             IbyvWbtc(address(pool.sett)).deposit(new bytes32[](0)); //      │
+│ pulls all available                                                         │
+│             _ibbtc = byvWbtcPeak.mint(pool.sett.balanceOf(address(this)),   │
+│ new bytes32[](0));                                                          │
+│         } else {                                                            │
+│             revert("INVALID_POOL_ID");                                      │
+│         }                                                                   │
+│                                                                             │
+│         require(_ibbtc >= minOut, "INSUFFICIENT_IBBTC"); // used for        │
+│ capping slippage in curve pools                                             │
+│         ibbtc.safeTransfer(msg.sender, _ibbtc);                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: involve calculating swap/liquidity or adding liquidity, and      │
+│ there is asset exchanges or price queries, but this operation could be      │
+│ attacked by slippage/Sandwich Attack due to no slip limit/minimum value     │
+│ check                                                                       │
+│ Code:                                                                       │
+│     function mint(IERC20 token, uint amount, uint poolId, uint idx, uint    │
+│ minOut)                                                                     │
+│         external                                                            │
+│         defend                                                              │
+│         blockLocked                                                         │
+│         whenNotPaused                                                       │
+│         returns(uint _ibbtc)                                                │
+│     {                                                                       │
+│         token.safeTransferFrom(msg.sender, address(this), amount);          │
+│                                                                             │
+│         Pool memory pool = pools;                                           │
+│         if (poolId < 3) { // setts                                          │
+│             _addLiquidity(pool.deposit, amount, poolId + 2, idx); // pools  │
+│ are such that the #tokens they support is +2 from their poolId.             │
+│             pool.sett.deposit(pool.lpToken.balanceOf(address(this)));       │
+│             _ibbtc = settPeak.mint(poolId,                                  │
+│ pool.sett.balanceOf(address(this)), new bytes32[](0));                      │
+│         } else if (poolId == 3) { // byvwbtc                                │
+│             IbyvWbtc(address(pool.sett)).deposit(new bytes32[](0)); //      │
+│ pulls all available                                                         │
+│             _ibbtc = byvWbtcPeak.mint(pool.sett.balanceOf(address(this)),   │
+│ new bytes32[](0));                                                          │
+│         } else {                                                            │
+│             revert("INVALID_POOL_ID");                                      │
+│         }                                                                   │
+│                                                                             │
+│         require(_ibbtc >= minOut, "INSUFFICIENT_IBBTC"); // used for        │
+│ capping slippage in curve pools                                             │
+│         ibbtc.safeTransfer(msg.sender, _ibbtc);                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _addLiquidity(ICurveFi pool, uint amount, uint numTokens, uint │
+│ idx) internal {                                                             │
+│         if (numTokens == 2) {                                               │
+│             uint[2] memory amounts;                                         │
+│             amounts = amount;                                               │
+│             pool.add_liquidity(amounts, 0);                                 │
+│         }                                                                   │
+│                                                                             │
+│         if (numTokens == 3) {                                               │
+│             uint[3] memory amounts;                                         │
+│             amounts = amount;                                               │
+│             pool.add_liquidity(amounts, 0);                                 │
+│         }                                                                   │
+│                                                                             │
+│         if (numTokens == 4) {                                               │
+│             uint[4] memory amounts;                                         │
+│             amounts = amount;                                               │
+│             pool.add_liquidity(amounts, 0);                                 │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function mint(IERC20 token, uint amount, uint poolId, uint idx, uint    │
+│ minOut)                                                                     │
+│         external                                                            │
+│         defend                                                              │
+│         blockLocked                                                         │
+│         whenNotPaused                                                       │
+│         returns(uint _ibbtc)                                                │
+│     {                                                                       │
+│         token.safeTransferFrom(msg.sender, address(this), amount);          │
+│                                                                             │
+│         Pool memory pool = pools;                                           │
+│         if (poolId < 3) { // setts                                          │
+│             _addLiquidity(pool.deposit, amount, poolId + 2, idx); // pools  │
+│ are such that the #tokens they support is +2 from their poolId.             │
+│             pool.sett.deposit(pool.lpToken.balanceOf(address(this)));       │
+│             _ibbtc = settPeak.mint(poolId,                                  │
+│ pool.sett.balanceOf(address(this)), new bytes32[](0));                      │
+│         } else if (poolId == 3) { // byvwbtc                                │
+│             IbyvWbtc(address(pool.sett)).deposit(new bytes32[](0)); //      │
+│ pulls all available                                                         │
+│             _ibbtc = byvWbtcPeak.mint(pool.sett.balanceOf(address(this)),   │
+│ new bytes32[](0));                                                          │
+│         } else {                                                            │
+│             revert("INVALID_POOL_ID");                                      │
+│         }                                                                   │
+│                                                                             │
+│         require(_ibbtc >= minOut, "INSUFFICIENT_IBBTC"); // used for        │
+│ capping slippage in curve pools                                             │
+│         ibbtc.safeTransfer(msg.sender, _ibbtc);                             │
+│     }                                                                       │
+│     function _addLiquidity(ICurveFi pool, uint amount, uint numTokens, uint │
+│ idx) internal {                                                             │
+│         if (numTokens == 2) {                                               │
+│             uint[2] memory amounts;                                         │
+│             amounts = amount;                                               │
+│             pool.add_liquidity(amounts, 0);                                 │
+│         }                                                                   │
+│                                                                             │
+│         if (numTokens == 3) {                                               │
+│             uint[3] memory amounts;                                         │
+│             amounts = amount;                                               │
+│             pool.add_liquidity(amounts, 0);                                 │
+│         }                                                                   │
+│                                                                             │
+│         if (numTokens == 4) {                                               │
+│             uint[4] memory amounts;                                         │
+│             amounts = amount;                                               │
+│             pool.add_liquidity(amounts, 0);                                 │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: mint or vest or collect token/liquidity/earning and assign them  │
+│ to the address recipient or to variable,                                    │
+│ Code:                                                                       │
+│     function calcMint(address token, uint amount) external view             │
+│ returns(uint poolId, uint idx, uint bBTC, uint fee) {                       │
+│         if (token == address(ren)) {                                        │
+│             return calcMintWithRen(amount);                                 │
+│         }                                                                   │
+│         if (token == address(wbtc)) {                                       │
+│             return calcMintWithWbtc(amount);                                │
+│         }                                                                   │
+│         revert("INVALID_TOKEN");                                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function curveLPToIbbtc(uint poolId, uint _lp) public view returns(uint │
+│ bBTC, uint fee) {                                                           │
+│         Pool memory pool = pools;                                           │
+│         uint _sett = _lp.mul(1e18).div(pool.sett.getPricePerFullShare());   │
+│         return settPeak.calcMint(poolId, _sett);                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function curveLPToIbbtc(uint poolId, uint _lp) public view returns(uint │
+│ bBTC, uint fee) {                                                           │
+│         Pool memory pool = pools;                                           │
+│         uint _sett = _lp.mul(1e18).div(pool.sett.getPricePerFullShare());   │
+│         return settPeak.calcMint(poolId, _sett);                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function calcMintWithRen(uint amount) public view returns(uint poolId,  │
+│ uint idx, uint bBTC, uint fee) {                                            │
+│         uint _ibbtc;                                                        │
+│         uint _fee;                                                          │
+│                                                                             │
+│         // poolId=0, idx=0                                                  │
+│         (bBTC, fee) = curveLPToIbbtc(0,                                     │
+│ pools[0].deposit.calc_token_amount(, true));                                │
+│     }                                                                       │
+│     function curveLPToIbbtc(uint poolId, uint _lp) public view returns(uint │
+│ bBTC, uint fee) {                                                           │
+│         Pool memory pool = pools;                                           │
+│         uint _sett = _lp.mul(1e18).div(pool.sett.getPricePerFullShare());   │
+│         return settPeak.calcMint(poolId, _sett);                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function calcMintWithRen(uint amount) public view returns(uint poolId,  │
+│ uint idx, uint bBTC, uint fee) {                                            │
+│         uint _ibbtc;                                                        │
+│         uint _fee;                                                          │
+│                                                                             │
+│         // poolId=0, idx=0                                                  │
+│         (bBTC, fee) = curveLPToIbbtc(0,                                     │
+│ pools[0].deposit.calc_token_amount(, true));                                │
+│     }                                                                       │
+│     function curveLPToIbbtc(uint poolId, uint _lp) public view returns(uint │
+│ bBTC, uint fee) {                                                           │
+│         Pool memory pool = pools;                                           │
+│         uint _sett = _lp.mul(1e18).div(pool.sett.getPricePerFullShare());   │
+│         return settPeak.calcMint(poolId, _sett);                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function calcMintWithWbtc(uint amount) public view returns(uint poolId, │
+│ uint idx, uint bBTC, uint fee) {                                            │
+│         uint _ibbtc;                                                        │
+│         uint _fee;                                                          │
+│                                                                             │
+│         // poolId=0                                                         │
+│         (bBTC, fee) = curveLPToIbbtc(0,                                     │
+│ pools[0].deposit.calc_token_amount([0,amount], true));                      │
+│         idx = 1;                                                            │
+│     }                                                                       │
+│     function curveLPToIbbtc(uint poolId, uint _lp) public view returns(uint │
+│ bBTC, uint fee) {                                                           │
+│         Pool memory pool = pools;                                           │
+│         uint _sett = _lp.mul(1e18).div(pool.sett.getPricePerFullShare());   │
+│         return settPeak.calcMint(poolId, _sett);                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function calcMintWithWbtc(uint amount) public view returns(uint poolId, │
+│ uint idx, uint bBTC, uint fee) {                                            │
+│         uint _ibbtc;                                                        │
+│         uint _fee;                                                          │
+│                                                                             │
+│         // poolId=0                                                         │
+│         (bBTC, fee) = curveLPToIbbtc(0,                                     │
+│ pools[0].deposit.calc_token_amount([0,amount], true));                      │
+│         idx = 1;                                                            │
+│     }                                                                       │
+│     function curveLPToIbbtc(uint poolId, uint _lp) public view returns(uint │
+│ bBTC, uint fee) {                                                           │
+│         Pool memory pool = pools;                                           │
+│         uint _sett = _lp.mul(1e18).div(pool.sett.getPricePerFullShare());   │
+│         return settPeak.calcMint(poolId, _sett);                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function redeem(IERC20 token, uint amount, uint poolId, int128 idx,     │
+│ uint minOut)                                                                │
+│         external                                                            │
+│         defend                                                              │
+│         blockLocked                                                         │
+│         whenNotPaused                                                       │
+│         returns(uint out)                                                   │
+│     {                                                                       │
+│         ibbtc.safeTransferFrom(msg.sender, address(this), amount);          │
+│                                                                             │
+│         Pool memory pool = pools;                                           │
+│         if (poolId < 3) { // setts                                          │
+│             settPeak.redeem(poolId, amount);                                │
+│             pool.sett.withdrawAll();                                        │
+│             pool.deposit.remove_liquidity_one_coin(pool.lpToken.balanceOf(a │
+│ ddress(this)), idx, minOut);                                                │
+│         } else if (poolId == 3) { // byvwbtc                                │
+│             byvWbtcPeak.redeem(amount);                                     │
+│             IbyvWbtc(address(pool.sett)).withdraw(); // withdraws all       │
+│ available                                                                   │
+│         } else {                                                            │
+│             revert("INVALID_POOL_ID");                                      │
+│         }                                                                   │
+│         out = token.balanceOf(address(this));                               │
+│         token.safeTransfer(msg.sender, out);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function ibbtcToCurveLP(uint poolId, uint bBtc) public view             │
+│ returns(uint lp, uint fee) {                                                │
+│         uint sett;                                                          │
+│         uint max;                                                           │
+│         (sett,fee,max) = settPeak.calcRedeem(poolId, bBtc);                 │
+│         Pool memory pool = pools;                                           │
+│         if (bBtc > max) {                                                   │
+│             return (0,fee);                                                 │
+│         } else {                                                            │
+│             // pesimistically charge 0.5% on the withdrawal.                │
+│             // Actual fee might be lesser if the vault keeps keeps a buffer │
+│             uint strategyFee =                                              │
+│ sett.mul(controller.strategies(pool.lpToken).withdrawalFee()).div(10000);   │
+│             lp =                                                            │
+│ sett.sub(strategyFee).mul(pool.sett.getPricePerFullShare()).div(1e18);      │
+│             fee = fee.add(strategyFee);                                     │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function ibbtcToCurveLP(uint poolId, uint bBtc) public view             │
+│ returns(uint lp, uint fee) {                                                │
+│         uint sett;                                                          │
+│         uint max;                                                           │
+│         (sett,fee,max) = settPeak.calcRedeem(poolId, bBtc);                 │
+│         Pool memory pool = pools;                                           │
+│         if (bBtc > max) {                                                   │
+│             return (0,fee);                                                 │
+│         } else {                                                            │
+│             // pesimistically charge 0.5% on the withdrawal.                │
+│             // Actual fee might be lesser if the vault keeps keeps a buffer │
+│             uint strategyFee =                                              │
+│ sett.mul(controller.strategies(pool.lpToken).withdrawalFee()).div(10000);   │
+│             lp =                                                            │
+│ sett.sub(strategyFee).mul(pool.sett.getPricePerFullShare()).div(1e18);      │
+│             fee = fee.add(strategyFee);                                     │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function calcRedeemInRen(uint amount) public view returns(uint poolId,  │
+│ uint idx, uint renAmount, uint fee) {                                       │
+│         uint _lp;                                                           │
+│         uint _fee;                                                          │
+│         uint _ren;                                                          │
+│                                                                             │
+│         // poolId=0, idx=0                                                  │
+│         (_lp, fee) = ibbtcToCurveLP(0, amount);                             │
+│         renAmount = pools[0].deposit.calc_withdraw_one_coin(_lp, 0);        │
+│     }                                                                       │
+│     function ibbtcToCurveLP(uint poolId, uint bBtc) public view             │
+│ returns(uint lp, uint fee) {                                                │
+│         uint sett;                                                          │
+│         uint max;                                                           │
+│         (sett,fee,max) = settPeak.calcRedeem(poolId, bBtc);                 │
+│         Pool memory pool = pools;                                           │
+│         if (bBtc > max) {                                                   │
+│             return (0,fee);                                                 │
+│         } else {                                                            │
+│             // pesimistically charge 0.5% on the withdrawal.                │
+│             // Actual fee might be lesser if the vault keeps keeps a buffer │
+│             uint strategyFee =                                              │
+│ sett.mul(controller.strategies(pool.lpToken).withdrawalFee()).div(10000);   │
+│             lp =                                                            │
+│ sett.sub(strategyFee).mul(pool.sett.getPricePerFullShare()).div(1e18);      │
+│             fee = fee.add(strategyFee);                                     │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function calcRedeemInRen(uint amount) public view returns(uint poolId,  │
+│ uint idx, uint renAmount, uint fee) {                                       │
+│         uint _lp;                                                           │
+│         uint _fee;                                                          │
+│         uint _ren;                                                          │
+│                                                                             │
+│         // poolId=0, idx=0                                                  │
+│         (_lp, fee) = ibbtcToCurveLP(0, amount);                             │
+│         renAmount = pools[0].deposit.calc_withdraw_one_coin(_lp, 0);        │
+│     }                                                                       │
+│     function ibbtcToCurveLP(uint poolId, uint bBtc) public view             │
+│ returns(uint lp, uint fee) {                                                │
+│         uint sett;                                                          │
+│         uint max;                                                           │
+│         (sett,fee,max) = settPeak.calcRedeem(poolId, bBtc);                 │
+│         Pool memory pool = pools;                                           │
+│         if (bBtc > max) {                                                   │
+│             return (0,fee);                                                 │
+│         } else {                                                            │
+│             // pesimistically charge 0.5% on the withdrawal.                │
+│             // Actual fee might be lesser if the vault keeps keeps a buffer │
+│             uint strategyFee =                                              │
+│ sett.mul(controller.strategies(pool.lpToken).withdrawalFee()).div(10000);   │
+│             lp =                                                            │
+│ sett.sub(strategyFee).mul(pool.sett.getPricePerFullShare()).div(1e18);      │
+│             fee = fee.add(strategyFee);                                     │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function calcRedeemInWbtc(uint amount) public view returns(uint poolId, │
+│ uint idx, uint wBTCAmount, uint fee) {                                      │
+│         uint _lp;                                                           │
+│         uint _fee;                                                          │
+│         uint _wbtc;                                                         │
+│                                                                             │
+│         // poolId=0, idx=0                                                  │
+│         (_lp, fee) = ibbtcToCurveLP(0, amount);                             │
+│         wBTCAmount = pools[0].deposit.calc_withdraw_one_coin(_lp, 1);       │
+│         idx = 1;                                                            │
+│     }                                                                       │
+│     function ibbtcToCurveLP(uint poolId, uint bBtc) public view             │
+│ returns(uint lp, uint fee) {                                                │
+│         uint sett;                                                          │
+│         uint max;                                                           │
+│         (sett,fee,max) = settPeak.calcRedeem(poolId, bBtc);                 │
+│         Pool memory pool = pools;                                           │
+│         if (bBtc > max) {                                                   │
+│             return (0,fee);                                                 │
+│         } else {                                                            │
+│             // pesimistically charge 0.5% on the withdrawal.                │
+│             // Actual fee might be lesser if the vault keeps keeps a buffer │
+│             uint strategyFee =                                              │
+│ sett.mul(controller.strategies(pool.lpToken).withdrawalFee()).div(10000);   │
+│             lp =                                                            │
+│ sett.sub(strategyFee).mul(pool.sett.getPricePerFullShare()).div(1e18);      │
+│             fee = fee.add(strategyFee);                                     │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function calcRedeemInWbtc(uint amount) public view returns(uint poolId, │
+│ uint idx, uint wBTCAmount, uint fee) {                                      │
+│         uint _lp;                                                           │
+│         uint _fee;                                                          │
+│         uint _wbtc;                                                         │
+│                                                                             │
+│         // poolId=0, idx=0                                                  │
+│         (_lp, fee) = ibbtcToCurveLP(0, amount);                             │
+│         wBTCAmount = pools[0].deposit.calc_withdraw_one_coin(_lp, 1);       │
+│         idx = 1;                                                            │
+│     }                                                                       │
+│     function ibbtcToCurveLP(uint poolId, uint bBtc) public view             │
+│ returns(uint lp, uint fee) {                                                │
+│         uint sett;                                                          │
+│         uint max;                                                           │
+│         (sett,fee,max) = settPeak.calcRedeem(poolId, bBtc);                 │
+│         Pool memory pool = pools;                                           │
+│         if (bBtc > max) {                                                   │
+│             return (0,fee);                                                 │
+│         } else {                                                            │
+│             // pesimistically charge 0.5% on the withdrawal.                │
+│             // Actual fee might be lesser if the vault keeps keeps a buffer │
+│             uint strategyFee =                                              │
+│ sett.mul(controller.strategies(pool.lpToken).withdrawalFee()).div(10000);   │
+│             lp =                                                            │
+│ sett.sub(strategyFee).mul(pool.sett.getPricePerFullShare()).div(1e18);      │
+│             fee = fee.add(strategyFee);                                     │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function authorized(address _guest, uint _amount, bytes32[] calldata    │
+│ _merkleProof) external view returns (bool) {                                │
+│         // Yes: If the user is on the list, and under the cap               │
+│         // Yes: If the user is not on the list, supplies a valid proof      │
+│ (thereby being added to the list), and is under the cap                     │
+│         // No: If the user is not on the list, does not supply a valid      │
+│ proof, or is over the cap                                                   │
+│         bool invited = guests[_guest];                                      │
+│                                                                             │
+│         // If there is no guest root, all users are invited                 │
+│         if (!invited && guestRoot == bytes32(0)) {                          │
+│             invited = true;                                                 │
+│         }                                                                   │
+│                                                                             │
+│         // If the user is not already invited and there is an active        │
+│ guestList, require verification of merkle proof to grant temporary          │
+│ invitation (does not set storage variable)                                  │
+│         if (!invited && guestRoot != bytes32(0)) {                          │
+│             // Will revert on invalid proof                                 │
+│             invited = verifyInvitationProof(_guest, _merkleProof);          │
+│         }                                                                   │
+│                                                                             │
+│         // If the user was previously invited, or proved invitiation via    │
+│ list, verify if the amount to deposit keeps them under the cap              │
+│         if (invited && remainingUserDepositAllowed(_guest) >= _amount &&    │
+│ remainingTotalDepositAllowed() >= _amount) {                                │
+│             return true;                                                    │
+│         } else {                                                            │
+│             return false;                                                   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function withdrawAll() override external {                              │
+│         uint256 _shares = balanceOf(msg.sender);                            │
+│         _burn(msg.sender, _shares);                                         │
+│         token.transfer(msg.sender, _shares);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function redeem(IERC20 token, uint amount, uint poolId, int128 idx,     │
+│ uint minOut)                                                                │
+│         external                                                            │
+│         defend                                                              │
+│         blockLocked                                                         │
+│         whenNotPaused                                                       │
+│         returns(uint out)                                                   │
+│     {                                                                       │
+│         ibbtc.safeTransferFrom(msg.sender, address(this), amount);          │
+│                                                                             │
+│         Pool memory pool = pools;                                           │
+│         if (poolId < 3) { // setts                                          │
+│             settPeak.redeem(poolId, amount);                                │
+│             pool.sett.withdrawAll();                                        │
+│             pool.deposit.remove_liquidity_one_coin(pool.lpToken.balanceOf(a │
+│ ddress(this)), idx, minOut);                                                │
+│         } else if (poolId == 3) { // byvwbtc                                │
+│             byvWbtcPeak.redeem(amount);                                     │
+│             IbyvWbtc(address(pool.sett)).withdraw(); // withdraws all       │
+│ available                                                                   │
+│         } else {                                                            │
+│             revert("INVALID_POOL_ID");                                      │
+│         }                                                                   │
+│         out = token.balanceOf(address(this));                               │
+│         token.safeTransfer(msg.sender, out);                                │
+│     }                                                                       │
+│     function withdrawAll() override external {                              │
+│         uint256 _shares = balanceOf(msg.sender);                            │
+│         _burn(msg.sender, _shares);                                         │
+│         token.transfer(msg.sender, _shares);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function redeem(IERC20 token, uint amount, uint poolId, int128 idx,     │
+│ uint minOut)                                                                │
+│         external                                                            │
+│         defend                                                              │
+│         blockLocked                                                         │
+│         whenNotPaused                                                       │
+│         returns(uint out)                                                   │
+│     {                                                                       │
+│         ibbtc.safeTransferFrom(msg.sender, address(this), amount);          │
+│                                                                             │
+│         Pool memory pool = pools;                                           │
+│         if (poolId < 3) { // setts                                          │
+│             settPeak.redeem(poolId, amount);                                │
+│             pool.sett.withdrawAll();                                        │
+│             pool.deposit.remove_liquidity_one_coin(pool.lpToken.balanceOf(a │
+│ ddress(this)), idx, minOut);                                                │
+│         } else if (poolId == 3) { // byvwbtc                                │
+│             byvWbtcPeak.redeem(amount);                                     │
+│             IbyvWbtc(address(pool.sett)).withdraw(); // withdraws all       │
+│ available                                                                   │
+│         } else {                                                            │
+│             revert("INVALID_POOL_ID");                                      │
+│         }                                                                   │
+│         out = token.balanceOf(address(this));                               │
+│         token.safeTransfer(msg.sender, out);                                │
+│     }                                                                       │
+│     function withdrawAll() override external {                              │
+│         uint256 _shares = balanceOf(msg.sender);                            │
+│         _burn(msg.sender, _shares);                                         │
+│         token.transfer(msg.sender, _shares);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function calcRedeem(uint poolId, uint bBtc)                             │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns(uint sett, uint fee, uint max)                              │
+│     {                                                                       │
+│         CurvePool memory pool = pools;                                      │
+│         uint btc;                                                           │
+│         (btc, fee) = core.bBtcToBtc(bBtc);                                  │
+│         sett = _btcToSett(pool, btc);                                       │
+│         max = pool.sett.balanceOf(address(this))                            │
+│             .mul(pool.sett.getPricePerFullShare())                          │
+│             .mul(pool.swap.get_virtual_price())                             │
+│             .div(core.pricePerShare())                                      │
+│             .div(1e18);                                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function calcRedeem(uint poolId, uint bBtc)                             │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns(uint sett, uint fee, uint max)                              │
+│     {                                                                       │
+│         CurvePool memory pool = pools;                                      │
+│         uint btc;                                                           │
+│         (btc, fee) = core.bBtcToBtc(bBtc);                                  │
+│         sett = _btcToSett(pool, btc);                                       │
+│         max = pool.sett.balanceOf(address(this))                            │
+│             .mul(pool.sett.getPricePerFullShare())                          │
+│             .mul(pool.swap.get_virtual_price())                             │
+│             .div(core.pricePerShare())                                      │
+│             .div(1e18);                                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function setPeakStatus(address peak, PeakState state)                   │
+│         external                                                            │
+│         onlyGovernance                                                      │
+│     {                                                                       │
+│         require(                                                            │
+│             peaks != PeakState.Extinct,                                     │
+│             "Peak is extinct"                                               │
+│         );                                                                  │
+│         if (state == PeakState.Extinct) {                                   │
+│             require(IPeak(peak).portfolioValue() <= 1e15,                   │
+│ "NON_TRIVIAL_FUNDS_IN_PEAK");                                               │
+│         }                                                                   │
+│         peaks = state;                                                      │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function setPeakStatus(address peak, PeakState state)                   │
+│         external                                                            │
+│         onlyGovernance                                                      │
+│     {                                                                       │
+│         require(                                                            │
+│             peaks != PeakState.Extinct,                                     │
+│             "Peak is extinct"                                               │
+│         );                                                                  │
+│         if (state == PeakState.Extinct) {                                   │
+│             require(IPeak(peak).portfolioValue() <= 1e15,                   │
+│ "NON_TRIVIAL_FUNDS_IN_PEAK");                                               │
+│         }                                                                   │
+│         peaks = state;                                                      │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function totalSystemAssets() public view returns (uint totalAssets) {   │
+│         address[] memory _peakAddresses = peakAddresses;                    │
+│         uint numPeaks = _peakAddresses.length;                              │
+│         for (uint i = 0; i < numPeaks; i++) {                               │
+│             if (peaks[_peakAddresses] == PeakState.Extinct) {               │
+│                 continue;                                                   │
+│             }                                                               │
+│             totalAssets = totalAssets.add(                                  │
+│                 IPeak(_peakAddresses).portfolioValue()                      │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function totalSystemAssets() public view returns (uint totalAssets) {   │
+│         address[] memory _peakAddresses = peakAddresses;                    │
+│         uint numPeaks = _peakAddresses.length;                              │
+│         for (uint i = 0; i < numPeaks; i++) {                               │
+│             if (peaks[_peakAddresses] == PeakState.Extinct) {               │
+│                 continue;                                                   │
+│             }                                                               │
+│             totalAssets = totalAssets.add(                                  │
+│                 IPeak(_peakAddresses).portfolioValue()                      │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function whitelistPeak(address peak)                                    │
+│         external                                                            │
+│         onlyGovernance                                                      │
+│     {                                                                       │
+│         require(                                                            │
+│             peaks == PeakState.Extinct,                                     │
+│             "DUPLICATE_PEAK"                                                │
+│         );                                                                  │
+│                                                                             │
+│         address[] memory _peakAddresses = peakAddresses;                    │
+│         uint numPeaks = _peakAddresses.length;                              │
+│         for (uint i = 0; i < numPeaks; i++) {                               │
+│             require(_peakAddresses != peak, "USE_setPeakStatus");           │
+│         }                                                                   │
+│                                                                             │
+│         IPeak(peak).portfolioValue(); // sanity check                       │
+│         peakAddresses.push(peak);                                           │
+│         peaks = PeakState.Active;                                           │
+│         emit PeakWhitelisted(peak);                                         │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function whitelistPeak(address peak)                                    │
+│         external                                                            │
+│         onlyGovernance                                                      │
+│     {                                                                       │
+│         require(                                                            │
+│             peaks == PeakState.Extinct,                                     │
+│             "DUPLICATE_PEAK"                                                │
+│         );                                                                  │
+│                                                                             │
+│         address[] memory _peakAddresses = peakAddresses;                    │
+│         uint numPeaks = _peakAddresses.length;                              │
+│         for (uint i = 0; i < numPeaks; i++) {                               │
+│             require(_peakAddresses != peak, "USE_setPeakStatus");           │
+│         }                                                                   │
+│                                                                             │
+│         IPeak(peak).portfolioValue(); // sanity check                       │
+│         peakAddresses.push(peak);                                           │
+│         peaks = PeakState.Active;                                           │
+│         emit PeakWhitelisted(peak);                                         │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function calcRedeem(uint bBtc)                                          │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns(uint sett, uint fee, uint max)                              │
+│     {                                                                       │
+│         uint btc;                                                           │
+│         (btc, fee) = core.bBtcToBtc(bBtc);                                  │
+│         sett = _btcTobyvWBTC(btc);                                          │
+│         max = portfolioValue()                                              │
+│             .mul(1e18)                                                      │
+│             .div(core.pricePerShare());                                     │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function calcRedeem(uint bBtc)                                          │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns(uint sett, uint fee, uint max)                              │
+│     {                                                                       │
+│         uint btc;                                                           │
+│         (btc, fee) = core.bBtcToBtc(bBtc);                                  │
+│         sett = _btcTobyvWBTC(btc);                                          │
+│         max = portfolioValue()                                              │
+│             .mul(1e18)                                                      │
+│             .div(core.pricePerShare());                                     │
+│     }                                                                       │
+│     function portfolioValue()                                               │
+│         override                                                            │
+│         external                                                            │
+│         view                                                                │
+│         returns (uint assets)                                               │
+│     {                                                                       │
+│         CurvePool memory pool;                                              │
+│         uint _numPools = numPools;                                          │
+│         // We do not expect to have more than 3-4 pools, so this loop       │
+│ should be fine                                                              │
+│         for (uint i = 0; i < _numPools; i++) {                              │
+│             pool = pools;                                                   │
+│             assets = assets.add(                                            │
+│                 _settToBtc(                                                 │
+│                     pool,                                                   │
+│                     pool.sett.balanceOf(address(this))                      │
+│                 )                                                           │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"_totalSupply":"totalSupply of the bBTC token plus            │
+│ accumulated fees, representing total liquidity or reserves"},               │
+│ "VariableB":{"bBtc":"calculated amount of bBTC tokens corresponding to the  │
+│ input btc amount, representing the LP token value"}}                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+   find_data_dependency    
+┌──────────┬──────────────┐
+│ Argument │ Value        │
+├──────────┼──────────────┤
+│ arg[0]   │ _totalSupply │
+│ arg[1]   │ bBtc         │
+└──────────┴──────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"_totalSupply":"Holds the total minted share or amount        │
+│ including accumulated fees"},"VariableB":{"_totalSupply":"Holds the total   │
+│ supply/liquidity and is used in the conditional branch to check if          │
+│ supply/liquidity is 0"},"VariableC":{"btc":"Holds the deposit/mint/add      │
+│ amount"}}                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:28:42] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"bBtc":"Value of total minted share or amount"},              │
+│ "VariableB":{"bBTC.totalSupply()":"Holds the total supply/liquidity and     │
+│ used to check if supply/liquidity is 0"}, "VariableC":{"btc":"Value of the  │
+│ deposit/mint/add amount"}}                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:28:43] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"bBtc":"custom token balanceOf/amount calculation"},          │
+│ "VariableB":{"bBtc":"calculated value/price of LP token"}}                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"totalSystemAssets":"holds the market reserves/AMM            │
+│ price/exchange rate or the custom token                                     │
+│ balanceOf/totalSupply/amount/liquidity calculation"},                       │
+│ "VariableB":{"pricePerShare":"holds the calculated value/price of LP        │
+│ token"}}                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+      find_data_dependency      
+┌──────────┬───────────────────┐
+│ Argument │ Value             │
+├──────────┼───────────────────┤
+│ arg[0]   │ totalSystemAssets │
+│ arg[1]   │ pricePerShare     │
+└──────────┴───────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableName": "minOut"}                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"pool.sett.getPricePerFullShare()":"market reserves/AMM       │
+│ price/exchange rate or custom token balanceOf/totalSupply/amount/liquidity  │
+│ calculation"}, "VariableB":{"_sett":"calculated value/price of LP token"}}  │
+└─────────────────────────────────────────────────────────────────────────────┘
+             find_data_dependency              
+┌──────────┬──────────────────────────────────┐
+│ Argument │ Value                            │
+├──────────┼──────────────────────────────────┤
+│ arg[0]   │ pool.sett.getPricePerFullShare() │
+│ arg[1]   │ _sett                            │
+└──────────┴──────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"pools[0].deposit.calc_token_amount":"custom token            │
+│ balanceOf/totalSupply/amount/liquidity calculation"},                       │
+│ "VariableB":{"bBTC":"calculated value/price of LP token"}}                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+              find_data_dependency               
+┌──────────┬────────────────────────────────────┐
+│ Argument │ Value                              │
+├──────────┼────────────────────────────────────┤
+│ arg[0]   │ pools[0].deposit.calc_token_amount │
+│ arg[1]   │ bBTC                               │
+└──────────┴────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"pools[0].deposit.calc_token_amount":"custom token            │
+│ balanceOf/totalSupply/amount/liquidity calculation"},                       │
+│ "VariableB":{"bBTC":"calculated value/price of LP token"}}                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+              find_data_dependency               
+┌──────────┬────────────────────────────────────┐
+│ Argument │ Value                              │
+├──────────┼────────────────────────────────────┤
+│ arg[0]   │ pools[0].deposit.calc_token_amount │
+│ arg[1]   │ bBTC                               │
+└──────────┴────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"sett":"custom token balanceOf/totalSupply/amount/liquidity   │
+│ calculation"}, "VariableB":{"lp":"calculated value/price of LP token"}}     │
+└─────────────────────────────────────────────────────────────────────────────┘
+find_data_dependency
+┌──────────┬───────┐
+│ Argument │ Value │
+├──────────┼───────┤
+│ arg[0]   │ sett  │
+│ arg[1]   │ lp    │
+└──────────┴───────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"pools[0].deposit.calc_withdraw_one_coin":"market             │
+│ reserves/AMM price/exchange rate or custom token                            │
+│ balanceOf/totalSupply/amount/liquidity calculation"},                       │
+│ "VariableB":{"_lp":"calculated value/price of LP token"}}                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                 find_data_dependency                 
+┌──────────┬─────────────────────────────────────────┐
+│ Argument │ Value                                   │
+├──────────┼─────────────────────────────────────────┤
+│ arg[0]   │ pools[0].deposit.calc_withdraw_one_coin │
+│ arg[1]   │ _lp                                     │
+└──────────┴─────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"_lp":"Represents the amount of Curve LP tokens corresponding │
+│ to the input amount of ibBTC."}, "VariableB":{"wBTCAmount":"Holds the       │
+│ calculated amount of wBTC that can be redeemed from the given LP tokens,    │
+│ representing the LP token's value in wBTC."}}                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+  find_data_dependency   
+┌──────────┬────────────┐
+│ Argument │ Value      │
+├──────────┼────────────┤
+│ arg[0]   │ _lp        │
+│ arg[1]   │ wBTCAmount │
+└──────────┴────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"pool.swap.get_virtual_price()":"market reserves/AMM          │
+│ price/exchange rate"}, "VariableB":{"max":"calculated value/price of LP     │
+│ token"}}                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+            find_data_dependency            
+┌──────────┬───────────────────────────────┐
+│ Argument │ Value                         │
+├──────────┼───────────────────────────────┤
+│ arg[0]   │ pool.swap.get_virtual_price() │
+│ arg[1]   │ max                           │
+└──────────┴───────────────────────────────┘
+[12/09/26 13:28:55] WARNING  static_check: Falcon is not    static_check.py:116
+                             initialized, skipping data                        
+                             dependency check                                  
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"pool.sett.balanceOf(address(this))":"custom token            │
+│ balanceOf"}, "VariableB":{"assets":"calculated value/price of LP token"}}   │
+└─────────────────────────────────────────────────────────────────────────────┘
+              find_data_dependency               
+┌──────────┬────────────────────────────────────┐
+│ Argument │ Value                              │
+├──────────┼────────────────────────────────────┤
+│ arg[0]   │ pool.sett.balanceOf(address(this)) │
+│ arg[1]   │ assets                             │
+└──────────┴────────────────────────────────────┘
+[12/09/26 13:28:56] WARNING  static_check: Falcon is not    static_check.py:116
+                             initialized, skipping data                        
+                             dependency check                                  
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"peaks":"Mapping holding the state of each peak, indirectly   │
+│ related to the status of the market or token"},                             │
+│ "VariableB":{"portfolioValue":"Function call returning the portfolio value  │
+│ of the peak, representing the calculated value or price"}}                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+    find_data_dependency     
+┌──────────┬────────────────┐
+│ Argument │ Value          │
+├──────────┼────────────────┤
+│ arg[0]   │ peaks          │
+│ arg[1]   │ portfolioValue │
+└──────────┴────────────────┘
+[12/09/26 13:28:57] WARNING  static_check: Falcon is not    static_check.py:116
+                             initialized, skipping data                        
+                             dependency check                                  
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"totalAssets":"total system assets representing combined      │
+│ portfolio value from peaks"}, "VariableB":{"totalAssets":"calculated total  │
+│ system assets representing combined portfolio value from peaks"}}           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"IPeak(peak).portfolioValue()":"market reserves/AMM           │
+│ price/exchange rate or custom token balanceOf/totalSupply/amount/liquidity  │
+│ calculation"}, "VariableB":{"N/A":"No variable holds the calculated         │
+│ value/price of LP token in this function"}}                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"btc":"market reserves/AMM price/exchange rate or custom      │
+│ token balanceOf/totalSupply/amount/liquidity calculation"},                 │
+│ "VariableB":{"max":"calculated value/price of LP token"}}                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+find_data_dependency
+┌──────────┬───────┐
+│ Argument │ Value │
+├──────────┼───────┤
+│ arg[0]   │ btc   │
+│ arg[1]   │ max   │
+└──────────┴───────┘
+[12/09/26 13:29:01] WARNING  static_check: Falcon is not    static_check.py:116
+                             initialized, skipping data                        
+                             dependency check                                  
+                    INFO     utils: Remove the redundant result:    utils.py:64
+                             C:\Users\shawn\gptscan\w3b\contracts\5            
+                             7\ibbtc\contracts\Core.sol!!!Core!!!bt            
+                             cToBbtc!!!C:\Users\shawn\gptscan\w3b\c            
+                             ontracts\57\ibbtc\contracts\Core.sol!!            
+                             !Core!!!mint!!!price-manipulation                 
+                    INFO     utils: Remove the redundant result:    utils.py:64
+                             C:\Users\shawn\gptscan\w3b\contracts\5            
+                             7\ibbtc\contracts\Zap.sol!!!Zap!!!curv            
+                             eLPToIbbtc!!!C:\Users\shawn\gptscan\w3            
+                             b\contracts\57\ibbtc\contracts\Zap.sol            
+                             !!!Zap!!!calcMintWithRen!!!price-manip            
+                             ulation                                           
+                    INFO     utils: Remove the redundant result:    utils.py:64
+                             C:\Users\shawn\gptscan\w3b\contracts\5            
+                             7\ibbtc\contracts\Zap.sol!!!Zap!!!curv            
+                             eLPToIbbtc!!!C:\Users\shawn\gptscan\w3            
+                             b\contracts\57\ibbtc\contracts\Zap.sol            
+                             !!!Zap!!!calcMintWithWbtc!!!price-mani            
+                             pulation                                          
+                    INFO     utils: Remove the redundant result:    utils.py:64
+                             C:\Users\shawn\gptscan\w3b\contracts\5            
+                             7\ibbtc\contracts\Zap.sol!!!Zap!!!ibbt            
+                             cToCurveLP!!!C:\Users\shawn\gptscan\w3            
+                             b\contracts\57\ibbtc\contracts\Zap.sol            
+                             !!!Zap!!!calcRedeemInRen!!!price-manip            
+                             ulation                                           
+                    INFO     utils: Remove the redundant result:    utils.py:64
+                             C:\Users\shawn\gptscan\w3b\contracts\5            
+                             7\ibbtc\contracts\Zap.sol!!!Zap!!!ibbt            
+                             cToCurveLP!!!C:\Users\shawn\gptscan\w3            
+                             b\contracts\57\ibbtc\contracts\Zap.sol            
+                             !!!Zap!!!calcRedeemInWbtc!!!price-mani            
+                             pulation                                          
+                                 Scan Results                                  
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│ Type                    │ Description             │ Affected Files          │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 77 - │     … │ │
+│                         │                         │ │      │ 86   │ btcT… │ │
+│                         │                         │ │      │      │ btc)  │ │
+│                         │                         │ │      │      │ over… │ │
+│                         │                         │ │      │      │ publ… │ │
+│                         │                         │ │      │      │ view  │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ (uint │ │
+│                         │                         │ │      │      │ bBtc, │ │
+│                         │                         │ │      │      │ uint  │ │
+│                         │                         │ │      │      │ fee)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _tot… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IERC… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (_to… │ │
+│                         │                         │ │      │      │ > 0)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ btc.… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ else  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ btc;  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ bBtc… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ bBtc… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 111  │     … │ │
+│                         │                         │ │      │ -    │ pric… │ │
+│                         │                         │ │      │ 117  │ over… │ │
+│                         │                         │ │      │      │ publ… │ │
+│                         │                         │ │      │      │ view  │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ (uin… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _tot… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IERC… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (_to… │ │
+│                         │                         │ │      │      │ > 0)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ 1e18; │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 208  │     … │ │
+│                         │                         │ │      │ -    │ curv… │ │
+│                         │                         │ │      │ 212  │ pool… │ │
+│                         │                         │ │      │      │ uint  │ │
+│                         │                         │ │      │      │ _lp)  │ │
+│                         │                         │ │      │      │ publ… │ │
+│                         │                         │ │      │      │ view  │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ bBTC, │ │
+│                         │                         │ │      │      │ uint  │ │
+│                         │                         │ │      │      │ fee)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ memo… │ │
+│                         │                         │ │      │      │ pool  │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ pool… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _sett │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _lp.… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ sett… │ │
+│                         │                         │ │      │      │ _set… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 304  │     … │ │
+│                         │                         │ │      │ -    │ ibbt… │ │
+│                         │                         │ │      │ 318  │ pool… │ │
+│                         │                         │ │      │      │ uint  │ │
+│                         │                         │ │      │      │ bBtc) │ │
+│                         │                         │ │      │      │ publ… │ │
+│                         │                         │ │      │      │ view  │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ lp,   │ │
+│                         │                         │ │      │      │ uint  │ │
+│                         │                         │ │      │      │ fee)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ sett; │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ max;  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ sett… │ │
+│                         │                         │ │      │      │ bBtc… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ memo… │ │
+│                         │                         │ │      │      │ pool  │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ pool… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (bBtc │ │
+│                         │                         │ │      │      │ >     │ │
+│                         │                         │ │      │      │ max)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (0,f… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ else  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ pesi… │ │
+│                         │                         │ │      │      │ char… │ │
+│                         │                         │ │      │      │ 0.5%  │ │
+│                         │                         │ │      │      │ on    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ with… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Actu… │ │
+│                         │                         │ │      │      │ fee   │ │
+│                         │                         │ │      │      │ might │ │
+│                         │                         │ │      │      │ be    │ │
+│                         │                         │ │      │      │ less… │ │
+│                         │                         │ │      │      │ if    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ vault │ │
+│                         │                         │ │      │      │ keeps │ │
+│                         │                         │ │      │      │ keeps │ │
+│                         │                         │ │      │      │ a     │ │
+│                         │                         │ │      │      │ buff… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ stra… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ sett… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ sett… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ fee.… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 123  │     … │ │
+│                         │                         │ │      │ -    │ port… │ │
+│                         │                         │ │      │ 141  │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (uint │ │
+│                         │                         │ │      │      │ asse… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     { │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ memo… │ │
+│                         │                         │ │      │      │ pool; │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _num… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ numP… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ We do │ │
+│                         │                         │ │      │      │ not   │ │
+│                         │                         │ │      │      │ expe… │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ have  │ │
+│                         │                         │ │      │      │ more  │ │
+│                         │                         │ │      │      │ than  │ │
+│                         │                         │ │      │      │ 3-4   │ │
+│                         │                         │ │      │      │ pool… │ │
+│                         │                         │ │      │      │ so    │ │
+│                         │                         │ │      │      │ this  │ │
+│                         │                         │ │      │      │ loop  │ │
+│                         │                         │ │      │      │ shou… │ │
+│                         │                         │ │      │      │ be    │ │
+│                         │                         │ │      │      │ fine  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (uint │ │
+│                         │                         │ │      │      │ i =   │ │
+│                         │                         │ │      │      │ 0; i  │ │
+│                         │                         │ │      │      │ <     │ │
+│                         │                         │ │      │      │ _num… │ │
+│                         │                         │ │      │      │ i++)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ pool… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ asse… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │ C:\… │ 131  │     … │ │
+│                         │                         │ │      │ -    │ tota… │ │
+│                         │                         │ │      │ 142  │ publ… │ │
+│                         │                         │ │      │      │ view  │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ (uint │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ memo… │ │
+│                         │                         │ │      │      │ _pea… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ peak… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ numP… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _pea… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (uint │ │
+│                         │                         │ │      │      │ i =   │ │
+│                         │                         │ │      │      │ 0; i  │ │
+│                         │                         │ │      │      │ <     │ │
+│                         │                         │ │      │      │ numP… │ │
+│                         │                         │ │      │      │ i++)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (pea… │ │
+│                         │                         │ │      │      │ ==    │ │
+│                         │                         │ │      │      │ Peak… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                    Summary                    
+┌──────────────────────┬──────────────────────┐
+│ Key                  │ Value                │
+├──────────────────────┼──────────────────────┤
+│ Files                │ 22                   │
+│ Contracts            │ 34                   │
+│ Functions            │ 39                   │
+│ Lines of Code        │ 1606                 │
+│ Used Time            │ 64.51404023170471    │
+│ Estimated Cost (USD) │ 0.029444500000000002 │
+└──────────────────────┴──────────────────────┘

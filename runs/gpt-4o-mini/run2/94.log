@@ -1,0 +1,299 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:34:28] Loaded 10 rules                                         tasks.py:147
+[12/09/26 13:34:28] INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             clean' running (wd:                               
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\94)                                           
+[12/09/26 13:34:32] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                    INFO     CryticCompile: 'npx hardhat clean subprocess.py:41
+                             --global' running (wd:                            
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\94)                                           
+[12/09/26 13:34:35] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[12/09/26 13:34:39] INFO     CryticCompile: Problem executing    hardhat.py:327
+                             hardhat: Error HHE22: Trying to use               
+                             a non-local installation of                       
+                             Hardhat, which is not supported.                  
+                                                                               
+                             Please install Hardhat locally                    
+                             using pnpm, npm or yarn, and try                  
+                             again.                                            
+                                                                               
+                             For more info go to                               
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                                                                               
+                    INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             compile --force' running (wd:                     
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\94)                                           
+[12/09/26 13:34:42] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[13:34:42] Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 183, in                  
+           compile                                                             
+               hardhat_like_parsing(crytic_compile, self._target,              
+           build_directory, hardhat_working_dir)                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 52, in                   
+           hardhat_like_parsing                                                
+               raise InvalidCompilation(txt)                                   
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\94\artifacts\build             
+           -info is not a directory.                                           
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-94-d4rj0fu_\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-94-d4rj0fu_\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-94-d4rj0fu_\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\94\artifacts\build             
+           -info is not a directory.                                           
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer,                                                                   │
+│ Code:                                                                       │
+│   function buyFromPrivateSaleFor(                                           │
+│     IERC721 nftContract,                                                    │
+│     uint256 tokenId,                                                        │
+│     uint256 amount,                                                         │
+│     uint256 deadline,                                                       │
+│     uint8 v,                                                                │
+│     bytes32 r,                                                              │
+│     bytes32 s                                                               │
+│   ) public payable nonReentrant {                                           │
+│     if (deadline < block.timestamp) {                                       │
+│       // The signed message from the seller has expired.                    │
+│       revert NFTMarketPrivateSale_Sale_Expired();                           │
+│     } else if (deadline > block.timestamp + 2 days) {                       │
+│       // Private sales typically expire in 24 hours, but 2 days is used     │
+│ here in order to ensure                                                     │
+│       // that transactions do not fail due to a minor timezone error or     │
+│ similar during signing.                                                     │
+│                                                                             │
+│       // This prevents malicious actors from requesting signatures that     │
+│ never expire.                                                               │
+│       revert NFTMarketPrivateSale_Can_Be_Offered_For_24Hrs_Max();           │
+│     }                                                                       │
+│                                                                             │
+│     if (amount > msg.value) {                                               │
+│       // Withdraw additional ETH required from their available FETH         │
+│ balance.                                                                    │
+│                                                                             │
+│       unchecked {                                                           │
+│         // The if above ensures delta will not underflow                    │
+│         uint256 delta = amount - msg.value;                                 │
+│         feth.marketWithdrawFrom(msg.sender, delta);                         │
+│       }                                                                     │
+│     } else if (amount < msg.value) {                                        │
+│       // The terms of the sale cannot change, so if too much ETH is sent    │
+│ then something went wrong.                                                  │
+│       revert NFTMarketPrivateSale_Too_Much_Value_Provided();                │
+│     }                                                                       │
+│                                                                             │
+│     // The seller must have the NFT in their wallet when this function is   │
+│ called,                                                                     │
+│     // otherwise the signature verification below will fail.                │
+│     address payable seller = payable(nftContract.ownerOf(tokenId));         │
+│                                                                             │
+│     // Scoping this block to avoid a stack too deep error                   │
+│     {                                                                       │
+│       bytes32 digest = keccak256(                                           │
+│         abi.encodePacked(                                                   │
+│           "\x19\x01",                                                       │
+│           DOMAIN_SEPARATOR,                                                 │
+│           keccak256(abi.encode(BUY_FROM_PRIVATE_SALE_TYPEHASH, nftContract, │
+│ tokenId, msg.sender, amount, deadline))                                     │
+│         )                                                                   │
+│       );                                                                    │
+│                                                                             │
+│       // Revert if the signature is invalid, the terms are not as expected, │
+│ or if the seller transferred the NFT.                                       │
+│       if (ecrecover(digest, v, r, s) != seller) {                           │
+│         revert NFTMarketPrivateSale_Signature_Verification_Failed();        │
+│       }                                                                     │
+│     }                                                                       │
+│                                                                             │
+│     // This should revert if the seller has not given the market contract   │
+│ approval.                                                                   │
+│     nftContract.transferFrom(seller, msg.sender, tokenId);                  │
+│                                                                             │
+│     // Distribute revenue for this sale.                                    │
+│     (uint256 f8nFee, uint256 creatorFee, uint256 ownerRev) =                │
+│ _distributeFunds(                                                           │
+│       address(nftContract),                                                 │
+│       tokenId,                                                              │
+│       seller,                                                               │
+│       amount                                                                │
+│     );                                                                      │
+│                                                                             │
+│     emit PrivateSaleFinalized(                                              │
+│       address(nftContract),                                                 │
+│       tokenId,                                                              │
+│       seller,                                                               │
+│       msg.sender,                                                           │
+│       f8nFee,                                                               │
+│       creatorFee,                                                           │
+│       ownerRev,                                                             │
+│       deadline                                                              │
+│     );                                                                      │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│   function adminAccountMigration(                                           │
+│     uint256[] calldata listedAuctionIds,                                    │
+│     address originalAddress,                                                │
+│     address payable newAddress,                                             │
+│     bytes memory signature                                                  │
+│   ) external onlyFoundationOperator {                                       │
+│     // Validate the owner of the original account has approved this change. │
+│     originalAddress.requireAuthorizedAccountMigration(newAddress,           │
+│ signature);                                                                 │
+│                                                                             │
+│     unchecked {                                                             │
+│       // The array length cannot overflow 256 bits.                         │
+│       for (uint256 i = 0; i < listedAuctionIds.length; ++i) {               │
+│         uint256 auctionId = listedAuctionIds;                               │
+│         ReserveAuction storage auction = auctionIdToAuction;                │
+│         if (auction.seller != address(0)) {                                 │
+│           // Only if the auction was found and not finalized before this    │
+│ transaction.                                                                │
+│                                                                             │
+│           if (auction.seller != originalAddress) {                          │
+│             // Confirm that the signature approval was the correct owner of │
+│ this auction.                                                               │
+│             revert                                                          │
+│ NFTMarketReserveAuction_Cannot_Migrate_Non_Matching_Seller(auction.seller); │
+│           }                                                                 │
+│                                                                             │
+│           // Update the auction's seller address.                           │
+│           auction.seller = newAddress;                                      │
+│                                                                             │
+│           emit ReserveAuctionSellerMigrated(auctionId, originalAddress,     │
+│ newAddress);                                                                │
+│         }                                                                   │
+│       }                                                                     │
+│     }                                                                       │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                   Summary                   
+┌──────────────────────┬────────────────────┐
+│ Key                  │ Value              │
+├──────────────────────┼────────────────────┤
+│ Files                │ 33                 │
+│ Contracts            │ 33                 │
+│ Functions            │ 58                 │
+│ Lines of Code        │ 4392               │
+│ Used Time            │ 18.091081380844116 │
+│ Estimated Cost (USD) │ 0.0016305          │
+└──────────────────────┴────────────────────┘

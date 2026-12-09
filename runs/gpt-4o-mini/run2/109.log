@@ -1,0 +1,411 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:35:56] Loaded 10 rules                                         tasks.py:147
+[12/09/26 13:35:56] INFO     CryticCompile: Temporary file        waffle.py:150
+                             created:                                          
+                             C:\Users\shawn\gptscan\w3b\contracts              
+                             \109\tmpxcd4f2pf.json                             
+                    INFO     CryticCompile: 'npx waffle           waffle.py:151
+                             tmpxcd4f2pf.json running                          
+[12/09/26 13:35:59] ERROR    CryticCompile: npm error could not   waffle.py:165
+                             determine executable to run                       
+                             npm error A complete log of this run              
+                             can be found in:                                  
+                             C:\Users\shawn\AppData\Local\npm-cac              
+                             he\_logs\2026-12-09T18_35_57_392Z-de              
+                             bug-0.log                                         
+                                                                               
+[13:35:59] Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\waffle.py", line 171, in                   
+           compile                                                             
+               raise InvalidCompilation("`waffle` compilation                  
+           failed: build directory not found")                                 
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           `waffle` compilation failed: build directory not found              
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-109-cs0cnz37             
+           \src\tasks.py", line 152, in simple_cli                             
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-109-cs0cnz37             
+           \src\tasks.py", line 99, in compile_project                         
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-109-cs0cnz37             
+           \src\tasks.py", line 128, in _compile_relative                      
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           `waffle` compilation failed: build directory not found              
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+[12/09/26 13:36:01] INFO     antlr4helper.callgraph: In         callgraph.py:21
+                             whitelist:                                        
+                             Ownable.transferOwnership(address)                
+                             returns()                                         
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _burnToken(string memory symbol, bytes32 salt) internal {      │
+│         address tokenAddress = tokenAddresses(symbol);                      │
+│                                                                             │
+│         if (tokenAddress == address(0)) revert TokenDoesNotExist(symbol);   │
+│                                                                             │
+│         if (_getTokenType(symbol) == TokenType.External) {                  │
+│             _checkTokenStatus(symbol);                                      │
+│                                                                             │
+│             DepositHandler depositHandler = new DepositHandler{ salt: salt  │
+│ }();                                                                        │
+│                                                                             │
+│             (bool success, bytes memory returnData) =                       │
+│ depositHandler.execute(                                                     │
+│                 tokenAddress,                                               │
+│                 abi.encodeWithSelector(                                     │
+│                     IERC20.transfer.selector,                               │
+│                     address(this),                                          │
+│                     IERC20(tokenAddress).balanceOf(address(depositHandler)) │
+│                 )                                                           │
+│             );                                                              │
+│                                                                             │
+│             if (!success || (returnData.length != uint256(0) &&             │
+│ !abi.decode(returnData, (bool))))                                           │
+│                 revert BurnFailed(symbol);                                  │
+│                                                                             │
+│             depositHandler.destroy(address(this));                          │
+│         } else {                                                            │
+│             BurnableMintableCappedERC20(tokenAddress).burn(salt);           │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function burnToken(bytes calldata params, bytes32) external onlySelf {  │
+│         (string memory symbol, bytes32 salt) = abi.decode(params, (string,  │
+│ bytes32));                                                                  │
+│                                                                             │
+│         _burnToken(symbol, salt);                                           │
+│     }                                                                       │
+│     function _burnToken(string memory symbol, bytes32 salt) internal {      │
+│         address tokenAddress = tokenAddresses(symbol);                      │
+│                                                                             │
+│         if (tokenAddress == address(0)) revert TokenDoesNotExist(symbol);   │
+│                                                                             │
+│         if (_getTokenType(symbol) == TokenType.External) {                  │
+│             _checkTokenStatus(symbol);                                      │
+│                                                                             │
+│             DepositHandler depositHandler = new DepositHandler{ salt: salt  │
+│ }();                                                                        │
+│                                                                             │
+│             (bool success, bytes memory returnData) =                       │
+│ depositHandler.execute(                                                     │
+│                 tokenAddress,                                               │
+│                 abi.encodeWithSelector(                                     │
+│                     IERC20.transfer.selector,                               │
+│                     address(this),                                          │
+│                     IERC20(tokenAddress).balanceOf(address(depositHandler)) │
+│                 )                                                           │
+│             );                                                              │
+│                                                                             │
+│             if (!success || (returnData.length != uint256(0) &&             │
+│ !abi.decode(returnData, (bool))))                                           │
+│                 revert BurnFailed(symbol);                                  │
+│                                                                             │
+│             depositHandler.destroy(address(this));                          │
+│         } else {                                                            │
+│             BurnableMintableCappedERC20(tokenAddress).burn(salt);           │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:36:03] ERROR    analyze_pipeline: Error    analyze_pipeline.py:422
+                             when parsing answer:                              
+                             _burnToken                                        
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:424
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-109-cs0cn                        
+                             z37\src\analyze_pipeline.p                        
+                             y", line 415, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function burnToken(bytes calldata params, bytes32) external onlySelf {  │
+│         (string memory symbol, bytes32 salt) = abi.decode(params, (string,  │
+│ bytes32));                                                                  │
+│                                                                             │
+│         _burnToken(symbol, salt);                                           │
+│     }                                                                       │
+│     function _burnToken(string memory symbol, bytes32 salt) internal {      │
+│         address tokenAddress = tokenAddresses(symbol);                      │
+│                                                                             │
+│         if (tokenAddress == address(0)) revert TokenDoesNotExist(symbol);   │
+│                                                                             │
+│         if (_getTokenType(symbol) == TokenType.External) {                  │
+│             _checkTokenStatus(symbol);                                      │
+│                                                                             │
+│             DepositHandler depositHandler = new DepositHandler{ salt: salt  │
+│ }();                                                                        │
+│                                                                             │
+│             (bool success, bytes memory returnData) =                       │
+│ depositHandler.execute(                                                     │
+│                 tokenAddress,                                               │
+│                 abi.encodeWithSelector(                                     │
+│                     IERC20.transfer.selector,                               │
+│                     address(this),                                          │
+│                     IERC20(tokenAddress).balanceOf(address(depositHandler)) │
+│                 )                                                           │
+│             );                                                              │
+│                                                                             │
+│             if (!success || (returnData.length != uint256(0) &&             │
+│ !abi.decode(returnData, (bool))))                                           │
+│                 revert BurnFailed(symbol);                                  │
+│                                                                             │
+│             depositHandler.destroy(address(this));                          │
+│         } else {                                                            │
+│             BurnableMintableCappedERC20(tokenAddress).burn(salt);           │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:36:04] ERROR    analyze_pipeline: Error    analyze_pipeline.py:422
+                             when parsing answer:                              
+                             _burnToken                                        
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:424
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-109-cs0cn                        
+                             z37\src\analyze_pipeline.p                        
+                             y", line 415, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│     function transferOwnership(bytes calldata params, bytes32) external     │
+│ onlySelf {                                                                  │
+│         (address[] memory newOwners, uint256 newThreshold) =                │
+│ abi.decode(params, (address[], uint256));                                   │
+│                                                                             │
+│         uint256 epoch = _ownerEpoch();                                      │
+│                                                                             │
+│         emit OwnershipTransferred(owners(epoch), _getOwnerThreshold(epoch), │
+│ newOwners, newThreshold);                                                   │
+│                                                                             │
+│         _setOwnerEpoch(++epoch);                                            │
+│         _setOwners(epoch, newOwners, newThreshold);                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│     function transferOperatorship(bytes calldata params, bytes32) external  │
+│ onlySelf {                                                                  │
+│         (address[] memory newOperators, uint256 newThreshold) =             │
+│ abi.decode(params, (address[], uint256));                                   │
+│                                                                             │
+│         uint256 epoch = _operatorEpoch();                                   │
+│                                                                             │
+│         emit OperatorshipTransferred(operators(epoch),                      │
+│ _getOperatorThreshold(epoch), newOperators, newThreshold);                  │
+│                                                                             │
+│         _setOperatorEpoch(++epoch);                                         │
+│         _setOperators(epoch, newOperators, newThreshold);                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│     function transferOwnership(bytes calldata params, bytes32) external     │
+│ onlySelf {                                                                  │
+│         address newOwner = abi.decode(params, (address));                   │
+│         uint256 ownerEpoch = _ownerEpoch();                                 │
+│                                                                             │
+│         if (newOwner == address(0)) revert InvalidAddress();                │
+│                                                                             │
+│         emit OwnershipTransferred(_getOwner(ownerEpoch), newOwner);         │
+│                                                                             │
+│         _setOwnerEpoch(++ownerEpoch);                                       │
+│         _setOwner(ownerEpoch, newOwner);                                    │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│     function transferOperatorship(bytes calldata params, bytes32) external  │
+│ onlySelf {                                                                  │
+│         address newOperator = abi.decode(params, (address));                │
+│                                                                             │
+│         if (newOperator == address(0)) revert InvalidAddress();             │
+│                                                                             │
+│         emit OperatorshipTransferred(operator(), newOperator);              │
+│                                                                             │
+│         uint256 operatorEpoch = _operatorEpoch();                           │
+│         _setOperatorEpoch(++operatorEpoch);                                 │
+│         _setOperator(operatorEpoch, newOperator);                           │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                    Summary                     
+┌──────────────────────┬───────────────────────┐
+│ Key                  │ Value                 │
+├──────────────────────┼───────────────────────┤
+│ Files                │ 20                    │
+│ Contracts            │ 20                    │
+│ Functions            │ 49                    │
+│ Lines of Code        │ 2523                  │
+│ Used Time            │ 10.649057626724243    │
+│ Estimated Cost (USD) │ 0.0028014999999999997 │
+└──────────────────────┴───────────────────────┘

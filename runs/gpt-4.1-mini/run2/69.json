@@ -1,0 +1,139 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXLPStaking.sol",
+                    "range": {
+                        "start": {
+                            "line": 248
+                        },
+                        "end": {
+                            "line": 253
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXV1Buyout.sol",
+                    "range": {
+                        "start": {
+                            "line": 48
+                        },
+                        "end": {
+                            "line": 66
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "approval-not-clear",
+            "severity": "HIGH",
+            "title": "MWE-203: Approval Not Revoked",
+            "description": "Approval is not revoked or reset after the code functionality finishes.",
+            "recommendation": "Try to remove the approval after the code finishes its job.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 447
+                        },
+                        "end": {
+                            "line": 464
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 251
+                        },
+                        "end": {
+                            "line": 282
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "approval-not-clear",
+            "severity": "HIGH",
+            "title": "MWE-203: Approval Not Revoked",
+            "description": "Approval is not revoked or reset after the code functionality finishes.",
+            "recommendation": "Try to remove the approval after the code finishes its job.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 477
+                        },
+                        "end": {
+                            "line": 494
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 365
+                        },
+                        "end": {
+                            "line": 383
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "insecure-buying-behavior",
+            "severity": "HIGH",
+            "title": "MWE-202: Insecure Token Buying Behavior",
+            "description": "Buying tokens via swap or AMM can be manipulated to cause sandwich attacks.",
+            "recommendation": "Do not use swap or AMM to buy tokens.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 496
+                        },
+                        "end": {
+                            "line": 511
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 200
+                        },
+                        "end": {
+                            "line": 224
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

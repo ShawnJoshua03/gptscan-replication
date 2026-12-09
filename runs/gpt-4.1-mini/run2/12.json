@@ -1,0 +1,94 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\12\\contracts\\FYToken.sol",
+                    "range": {
+                        "start": {
+                            "line": 165
+                        },
+                        "end": {
+                            "line": 178
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\12\\contracts\\yieldspace\\Pool.sol",
+                    "range": {
+                        "start": {
+                            "line": 329
+                        },
+                        "end": {
+                            "line": 377
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\12\\contracts\\oracles\\compound\\CompoundMultiOracle.sol",
+                    "range": {
+                        "start": {
+                            "line": 40
+                        },
+                        "end": {
+                            "line": 53
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\12\\contracts\\oracles\\compound\\CompoundMultiOracle.sol",
+                    "range": {
+                        "start": {
+                            "line": 69
+                        },
+                        "end": {
+                            "line": 73
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\12\\contracts\\yieldspace\\Pool.sol",
+                    "range": {
+                        "start": {
+                            "line": 231
+                        },
+                        "end": {
+                            "line": 298
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

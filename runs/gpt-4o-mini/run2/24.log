@@ -1,0 +1,1108 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:22:30] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-24-5fimf47j\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-24-5fimf47j\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-24-5fimf47j\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function redeemToken(uint256 mAssetAmount)                              │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│         returns (uint256 mAssetsActual)                                     │
+│     {                                                                       │
+│         uint256 mAssetBalanceBefore = mAsset.balanceOf(address(this));      │
+│                                                                             │
+│         uint256 creditsBurned = savings.redeemUnderlying(mAssetAmount);     │
+│                                                                             │
+│         imBalances -= creditsBurned;                                        │
+│         uint256 mAssetBalanceAfter = mAsset.balanceOf(address(this));       │
+│         mAssetsActual = mAssetBalanceAfter - mAssetBalanceBefore;           │
+│                                                                             │
+│         mAsset.safeTransfer(msg.sender, mAssetsActual);                     │
+│                                                                             │
+│         emit Redeemed(msg.sender, mAssetAmount, mAssetsActual);             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "Yes", "3": "No"}                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "Yes",                                                               │
+│   "2": "Yes"                                                                │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "Yes",                                                               │
+│   "2": "Yes"                                                                │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _sharesToToken(uint256 shares) internal returns (uint256) {      │
+│     uint256 tokens;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       tokens = shares;                                                      │
+│     } else {                                                                │
+│       // tokens = shares * (yieldSourceTotalSupply / totalShares)           │
+│       uint256 exchangeMantissa =                                            │
+│ FixedPoint.calculateMantissa(yieldSource.balanceOfToken(address(this)),     │
+│ _totalSupply);                                                              │
+│       tokens = FixedPoint.multiplyUintByMantissa(shares, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return tokens;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _sharesToToken(uint256 shares) internal returns (uint256) {      │
+│     uint256 tokens;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       tokens = shares;                                                      │
+│     } else {                                                                │
+│       // tokens = shares * (yieldSourceTotalSupply / totalShares)           │
+│       uint256 exchangeMantissa =                                            │
+│ FixedPoint.calculateMantissa(yieldSource.balanceOfToken(address(this)),     │
+│ _totalSupply);                                                              │
+│       tokens = FixedPoint.multiplyUintByMantissa(shares, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return tokens;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│   function _transferFunds(IYieldSource _yieldSource, uint256 _amount)       │
+│ internal {                                                                  │
+│     IYieldSource _currentYieldSource = yieldSource;                         │
+│                                                                             │
+│     _yieldSource.redeemToken(_amount);                                      │
+│     uint256 currentBalance =                                                │
+│ IERC20Upgradeable(_yieldSource.depositToken()).balanceOf(address(this));    │
+│                                                                             │
+│     require(_amount <= currentBalance,                                      │
+│ "SwappableYieldSource/transfer-amount-different");                          │
+│                                                                             │
+│     _currentYieldSource.supplyTokenTo(currentBalance, address(this));       │
+│                                                                             │
+│     emit FundsTransferred(_yieldSource, _amount);                           │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function redeemToken(uint256 mAssetAmount)                              │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│         returns (uint256 mAssetsActual)                                     │
+│     {                                                                       │
+│         uint256 mAssetBalanceBefore = mAsset.balanceOf(address(this));      │
+│                                                                             │
+│         uint256 creditsBurned = savings.redeemUnderlying(mAssetAmount);     │
+│                                                                             │
+│         imBalances -= creditsBurned;                                        │
+│         uint256 mAssetBalanceAfter = mAsset.balanceOf(address(this));       │
+│         mAssetsActual = mAssetBalanceAfter - mAssetBalanceBefore;           │
+│                                                                             │
+│         mAsset.safeTransfer(msg.sender, mAssetsActual);                     │
+│                                                                             │
+│         emit Redeemed(msg.sender, mAssetAmount, mAssetsActual);             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "Yes", "3": "No"}                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "Yes",                                                               │
+│   "2": "Yes"                                                                │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "Yes",                                                               │
+│   "2": "Yes"                                                                │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _mintShares(uint256 mintAmount, address to) internal {           │
+│     uint256 shares = _tokenToShares(mintAmount);                            │
+│                                                                             │
+│     require(shares > 0, "SwappableYieldSource/shares-gt-zero");             │
+│                                                                             │
+│     _mint(to, shares);                                                      │
+│   }                                                                         │
+│   function _tokenToShares(uint256 tokens) internal returns (uint256) {      │
+│     uint256 shares;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       shares = tokens;                                                      │
+│     } else {                                                                │
+│       // rate = tokens / shares                                             │
+│       // shares = tokens * (totalShares / swappableYieldSourceTotalSupply)  │
+│       uint256 exchangeMantissa = FixedPoint.calculateMantissa(_totalSupply, │
+│ yieldSource.balanceOfToken(address(this)));                                 │
+│       shares = FixedPoint.multiplyUintByMantissa(tokens, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return shares;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _sharesToToken(uint256 shares) internal returns (uint256) {      │
+│     uint256 tokens;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       tokens = shares;                                                      │
+│     } else {                                                                │
+│       // tokens = shares * (yieldSourceTotalSupply / totalShares)           │
+│       uint256 exchangeMantissa =                                            │
+│ FixedPoint.calculateMantissa(yieldSource.balanceOfToken(address(this)),     │
+│ _totalSupply);                                                              │
+│       tokens = FixedPoint.multiplyUintByMantissa(shares, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return tokens;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _sharesToToken(uint256 shares) internal returns (uint256) {      │
+│     uint256 tokens;                                                         │
+│     uint256 _totalSupply = totalSupply();                                   │
+│                                                                             │
+│     if (_totalSupply == 0) {                                                │
+│       tokens = shares;                                                      │
+│     } else {                                                                │
+│       // tokens = shares * (yieldSourceTotalSupply / totalShares)           │
+│       uint256 exchangeMantissa =                                            │
+│ FixedPoint.calculateMantissa(yieldSource.balanceOfToken(address(this)),     │
+│ _totalSupply);                                                              │
+│       tokens = FixedPoint.multiplyUintByMantissa(shares, exchangeMantissa); │
+│     }                                                                       │
+│                                                                             │
+│     return tokens;                                                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│   function _transferFunds(IYieldSource _yieldSource, uint256 _amount)       │
+│ internal {                                                                  │
+│     IYieldSource _currentYieldSource = yieldSource;                         │
+│                                                                             │
+│     _yieldSource.redeemToken(_amount);                                      │
+│     uint256 currentBalance =                                                │
+│ IERC20Upgradeable(_yieldSource.depositToken()).balanceOf(address(this));    │
+│                                                                             │
+│     require(_amount <= currentBalance,                                      │
+│ "SwappableYieldSource/transfer-amount-different");                          │
+│                                                                             │
+│     _currentYieldSource.supplyTokenTo(currentBalance, address(this));       │
+│                                                                             │
+│     emit FundsTransferred(_yieldSource, _amount);                           │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"shares","Description":"Holds the value of    │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_totalSupply","Description":"Holds the total supply/liquidity and is │
+│ used by the conditional branch to determine if the supply/liquidity is      │
+│ 0."},"VariableC":{"Variable name":"tokens","Description":"Holds the value   │
+│ of the deposit/mint/add amount."}}                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:22:55] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable                                                     │
+│ name":"yieldSource.balanceOfToken(address(this))","Description":"Holds the  │
+│ market reserves/AMM price/exchange rate for the custom token                │
+│ balance."},"VariableB":{"Variable name":"shares","Description":"Holds the   │
+│ calculated value/price of LP token."}}                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:22:57] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\in_scope\SwappableYieldSource.sol,             
+                              current function: _tokenToShares,                
+                             current vul: price-manipulation                   
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             226, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"shares","Description":"Holds the value of    │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_tokenToShares(mintAmount)","Description":"Holds the total           │
+│ supply/liquidity and is used by the conditional branch to determine if the  │
+│ supply/liquidity is 0."},"VariableC":{"Variable                             │
+│ name":"mintAmount","Description":"Holds the value of the deposit/mint/add   │
+│ amount."}}                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:22:59] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_tokenToShares","Description":"Calculates    │
+│ the number of shares based on the mint amount."},"VariableB":{"Variable     │
+│ name":"shares","Description":"Holds the calculated value of LP token."}}    │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:01] ERROR    tasks: Static analysis failed:        tasks.py:343
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:345
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\in_scope\SwappableYieldSource.sol,             
+                              current function: _tokenToShares,                
+                             current vul: price-manipulation                   
+                    ERROR    tasks: Traceback (most recent call    tasks.py:346
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             306, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             validation")                                      
+                             Exception: The description of                     
+                             variable did not pass the validation              
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"shares","Description":"Holds the value of    │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_totalSupply","Description":"Holds the total supply/liquidity and is │
+│ used by the conditional branch to determine if the supply/liquidity is      │
+│ 0."},"VariableC":{"Variable name":"mintAmount","Description":"Holds the     │
+│ value of the deposit/mint/add amount."}}                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:02] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_tokenToShares","Description":"Calculates    │
+│ the number of shares based on the mint amount."},"VariableB":{"Variable     │
+│ name":"shares","Description":"Holds the calculated value of LP tokens to be │
+│ minted."}}                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:04] ERROR    tasks: Static analysis failed:        tasks.py:343
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:345
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\in_scope\SwappableYieldSource.sol,             
+                              current function: _tokenToShares,                
+                             current vul: price-manipulation                   
+                    ERROR    tasks: Traceback (most recent call    tasks.py:346
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             306, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             validation")                                      
+                             Exception: The description of                     
+                             variable did not pass the validation              
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable                                                     │
+│ name":"yieldSource.balanceOfToken(address(this))","Description":"Holds the  │
+│ market reserves/AMM price/exchange rate for the token."},                   │
+│ "VariableB":{"Variable name":"_totalSupply","Description":"Holds the        │
+│ calculated value/price of LP token."}}                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:05] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\in_scope\SwappableYieldSource.sol,             
+                              current function: _sharesToToken,                
+                             current vul: price-manipulation                   
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             226, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"shares","Description":"Holds the value of    │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_totalSupply","Description":"Holds the total supply/liquidity and is │
+│ used by the conditional branch to determine if the supply/liquidity is      │
+│ 0."},"VariableC":{"Variable name":"tokens","Description":"Holds the value   │
+│ of the deposit/mint/add amount."}}                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:07] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable                                                     │
+│ name":"yieldSource.balanceOfToken(address(this))","Description":"Holds the  │
+│ market reserves/AMM price/exchange rate for the custom token                │
+│ balance."},"VariableB":{"Variable name":"shares","Description":"Holds the   │
+│ calculated value/price of LP token."}}                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:09] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\swappable-yield-source\contracts\S             
+                             wappableYieldSource.sol, current                  
+                             function: _tokenToShares, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             226, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"shares","Description":"Holds the value of    │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_tokenToShares(mintAmount)","Description":"Holds the total           │
+│ supply/liquidity and is used by the conditional branch to determine if the  │
+│ supply/liquidity is 0."},"VariableC":{"Variable                             │
+│ name":"mintAmount","Description":"Holds the value of the deposit/mint/add   │
+│ amount."}}                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:11] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_tokenToShares","Description":"Calculates    │
+│ the number of shares based on the mint amount."},"VariableB":{"Variable     │
+│ name":"shares","Description":"The calculated value representing the LP      │
+│ token amount to be minted."}}                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:12] ERROR    tasks: Static analysis failed:        tasks.py:343
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:345
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\swappable-yield-source\contracts\S             
+                             wappableYieldSource.sol, current                  
+                             function: _tokenToShares, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:346
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             306, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             validation")                                      
+                             Exception: The description of                     
+                             variable did not pass the validation              
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"shares","Description":"Holds the value of    │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_totalSupply","Description":"Holds the total supply/liquidity and is │
+│ used by the conditional branch to determine if the supply/liquidity is      │
+│ 0."},"VariableC":{"Variable name":"mintAmount","Description":"Holds the     │
+│ value of the deposit/mint/add amount."}}                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:14] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_tokenToShares","Description":"Calculates    │
+│ the number of shares based on the mint amount."},"VariableB":{"Variable     │
+│ name":"shares","Description":"Holds the calculated value of LP token."}}    │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:15] ERROR    tasks: Static analysis failed:        tasks.py:343
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:345
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\swappable-yield-source\contracts\S             
+                             wappableYieldSource.sol, current                  
+                             function: _tokenToShares, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:346
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             306, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             validation")                                      
+                             Exception: The description of                     
+                             variable did not pass the validation              
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"yieldSourceTotalSupply","Description":"Holds │
+│ the total supply of tokens in the yield source for liquidity                │
+│ calculation."},"VariableB":{"Variable                                       │
+│ name":"exchangeMantissa","Description":"Holds the calculated value/price of │
+│ LP token."}}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:23:16] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             24\swappable-yield-source\contracts\S             
+                             wappableYieldSource.sol, current                  
+                             function: _sharesToToken, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-24-5fimf47j\src\tasks.py", line             
+                             226, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                   Summary                   
+┌──────────────────────┬────────────────────┐
+│ Key                  │ Value              │
+├──────────────────────┼────────────────────┤
+│ Files                │ 5                  │
+│ Contracts            │ 5                  │
+│ Functions            │ 24                 │
+│ Lines of Code        │ 944                │
+│ Used Time            │ 46.888121366500854 │
+│ Estimated Cost (USD) │ 0.018699           │
+└──────────────────────┴────────────────────┘

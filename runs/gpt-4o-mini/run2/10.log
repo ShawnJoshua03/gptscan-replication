@@ -1,0 +1,1073 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:20:57] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-10-vc881ud1\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-10-vc881ud1\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-10-vc881ud1\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function getFutureUnlockedRewards(uint256 timestamp)                    │
+│         public                                                              │
+│         view                                                                │
+│         override                                                            │
+│         returns (uint256 unlockedRewards)                                   │
+│     {                                                                       │
+│         // get reward amount remaining                                      │
+│         uint256 remainingRewards =                                          │
+│ IERC20(_hypervisor.rewardToken).balanceOf(_hypervisor.rewardPool);          │
+│         // calculate reward available based on state                        │
+│         unlockedRewards = calculateUnlockedRewards(                         │
+│             _hypervisor.rewardSchedules,                                    │
+│             remainingRewards,                                               │
+│             _hypervisor.rewardSharesOutstanding,                            │
+│             timestamp                                                       │
+│         );                                                                  │
+│         // explicit return                                                  │
+│         return unlockedRewards;                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function unstakeAndClaim(                                               │
+│         address vault,                                                      │
+│         uint256 amount,                                                     │
+│         bytes calldata permission                                           │
+│     ) external override onlyOnline {                                        │
+│         // fetch vault storage reference                                    │
+│         VaultData storage vaultData = _vaults;                              │
+│                                                                             │
+│         // verify non-zero amount                                           │
+│         require(amount != 0, "Hypervisor: no amount unstaked");             │
+│                                                                             │
+│         address recipient = IUniversalVault(vault).owner();                 │
+│                                                                             │
+│         // validate recipient                                               │
+│         _validateAddress(recipient);                                        │
+│                                                                             │
+│         // check for sufficient vault stake amount                          │
+│         require(vaultData.totalStake >= amount, "Hypervisor: insufficient   │
+│ vault stake");                                                              │
+│                                                                             │
+│         // check for sufficient Hypervisor stake amount                     │
+│         // if this check fails, there is a bug in stake accounting          │
+│         assert(_hypervisor.totalStake >= amount);                           │
+│                                                                             │
+│         // update cached sum of stake units across all vaults               │
+│         _updateTotalStakeUnits();                                           │
+│                                                                             │
+│         // get reward amount remaining                                      │
+│         uint256 remainingRewards =                                          │
+│ IERC20(_hypervisor.rewardToken).balanceOf(_hypervisor.rewardPool);          │
+│                                                                             │
+│         // calculate vested portion of reward pool                          │
+│         uint256 unlockedRewards =                                           │
+│             calculateUnlockedRewards(                                       │
+│                 _hypervisor.rewardSchedules,                                │
+│                 remainingRewards,                                           │
+│                 _hypervisor.rewardSharesOutstanding,                        │
+│                 block.timestamp                                             │
+│             );                                                              │
+│                                                                             │
+│         // calculate vault time weighted reward with scaling                │
+│         RewardOutput memory out =                                           │
+│             calculateRewardFromStakes(                                      │
+│                 vaultData.stakes,                                           │
+│                 amount,                                                     │
+│                 unlockedRewards,                                            │
+│                 _hypervisor.totalStakeUnits,                                │
+│                 block.timestamp,                                            │
+│                 _hypervisor.rewardScaling                                   │
+│             );                                                              │
+│                                                                             │
+│         // update stake data in storage                                     │
+│         if (out.newStakesCount == 0) {                                      │
+│             // all stakes have been unstaked                                │
+│             delete vaultData.stakes;                                        │
+│         } else {                                                            │
+│             // some stakes have been completely or partially unstaked       │
+│             // delete fully unstaked stakes                                 │
+│             while (vaultData.stakes.length > out.newStakesCount)            │
+│ vaultData.stakes.pop();                                                     │
+│             // update partially unstaked stake                              │
+│             vaultData.stakes.amount = out.lastStakeAmount;                  │
+│         }                                                                   │
+│                                                                             │
+│         // update cached stake totals                                       │
+│         vaultData.totalStake = vaultData.totalStake.sub(amount);            │
+│         _hypervisor.totalStake = _hypervisor.totalStake.sub(amount);        │
+│         _hypervisor.totalStakeUnits = out.newTotalStakeUnits;               │
+│                                                                             │
+│         // unlock staking tokens from vault                                 │
+│         IUniversalVault(vault).unlock(_hypervisor.stakingToken, amount,     │
+│ permission);                                                                │
+│                                                                             │
+│         // emit event                                                       │
+│         emit Unstaked(vault, amount);                                       │
+│                                                                             │
+│         // only perform on non-zero reward                                  │
+│         if (out.reward > 0) {                                               │
+│             // calculate shares to burn                                     │
+│             // sharesToBurn = sharesOutstanding * reward / remainingRewards │
+│             uint256 sharesToBurn =                                          │
+│                 _hypervisor.rewardSharesOutstanding.mul(out.reward).div(rem │
+│ ainingRewards);                                                             │
+│                                                                             │
+│             // burn claimed shares                                          │
+│             _hypervisor.rewardSharesOutstanding =                           │
+│ _hypervisor.rewardSharesOutstanding.sub(sharesToBurn);                      │
+│                                                                             │
+│             // transfer bonus tokens from reward pool to recipient          │
+│             if (_bonusTokenSet.length() > 0) {                              │
+│                 for (uint256 index = 0; index < _bonusTokenSet.length();    │
+│ index++) {                                                                  │
+│                     // fetch bonus token address reference                  │
+│                     address bonusToken = _bonusTokenSet.at(index);          │
+│                                                                             │
+│                     // calculate bonus token amount                         │
+│                     // bonusAmount = bonusRemaining * reward /              │
+│ remainingRewards                                                            │
+│                     uint256 bonusAmount =                                   │
+│                         IERC20(bonusToken).balanceOf(_hypervisor.rewardPool │
+│ ).mul(out.reward).div(                                                      │
+│                             remainingRewards                                │
+│                         );                                                  │
+│                                                                             │
+│                     // transfer bonus token                                 │
+│                     IRewardPool(_hypervisor.rewardPool).sendERC20(bonusToke │
+│ n, recipient, bonusAmount);                                                 │
+│                                                                             │
+│                     // emit event                                           │
+│                     emit RewardClaimed(vault, recipient, bonusToken,        │
+│ bonusAmount);                                                               │
+│                 }                                                           │
+│             }                                                               │
+│                                                                             │
+│             // transfer reward tokens from reward pool to recipient         │
+│             IRewardPool(_hypervisor.rewardPool).sendERC20(_hypervisor.rewar │
+│ dToken, recipient, out.reward);                                             │
+│                                                                             │
+│             // emit event                                                   │
+│             emit RewardClaimed(vault, recipient, _hypervisor.rewardToken,   │
+│ out.reward);                                                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:21:04] ERROR    analyze_pipeline: Error    analyze_pipeline.py:367
+                             when parsing function:                            
+                             unstakeAndClaim                                   
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:369
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-10-vc881u                        
+                             d1\src\analyze_pipeline.py                        
+                             ", line 325, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function unstakeMulti(UnstakeRequest[] calldata requests) external {    │
+│         for (uint256 index = 0; index < requests.length; index++) {         │
+│             UnstakeRequest calldata request = requests;                     │
+│             IHypervisor(request.hypervisor).unstakeAndClaim(                │
+│                 request.vault,                                              │
+│                 request.amount,                                             │
+│                 request.permission                                          │
+│             );                                                              │
+│         }                                                                   │
+│     }                                                                       │
+│     function unstakeAndClaim(                                               │
+│         address vault,                                                      │
+│         uint256 amount,                                                     │
+│         bytes calldata permission                                           │
+│     ) external override onlyOnline {                                        │
+│         // fetch vault storage reference                                    │
+│         VaultData storage vaultData = _vaults;                              │
+│                                                                             │
+│         // verify non-zero amount                                           │
+│         require(amount != 0, "Hypervisor: no amount unstaked");             │
+│                                                                             │
+│         address recipient = IUniversalVault(vault).owner();                 │
+│                                                                             │
+│         // validate recipient                                               │
+│         _validateAddress(recipient);                                        │
+│                                                                             │
+│         // check for sufficient vault stake amount                          │
+│         require(vaultData.totalStake >= amount, "Hypervisor: insufficient   │
+│ vault stake");                                                              │
+│                                                                             │
+│         // check for sufficient Hypervisor stake amount                     │
+│         // if this check fails, there is a bug in stake accounting          │
+│         assert(_hypervisor.totalStake >= amount);                           │
+│                                                                             │
+│         // update cached sum of stake units across all vaults               │
+│         _updateTotalStakeUnits();                                           │
+│                                                                             │
+│         // get reward amount remaining                                      │
+│         uint256 remainingRewards =                                          │
+│ IERC20(_hypervisor.rewardToken).balanceOf(_hypervisor.rewardPool);          │
+│                                                                             │
+│         // calculate vested portion of reward pool                          │
+│         uint256 unlockedRewards =                                           │
+│             calculateUnlockedRewards(                                       │
+│                 _hypervisor.rewardSchedules,                                │
+│                 remainingRewards,                                           │
+│                 _hypervisor.rewardSharesOutstanding,                        │
+│                 block.timestamp                                             │
+│             );                                                              │
+│                                                                             │
+│         // calculate vault time weighted reward with scaling                │
+│         RewardOutput memory out =                                           │
+│             calculateRewardFromStakes(                                      │
+│                 vaultData.stakes,                                           │
+│                 amount,                                                     │
+│                 unlockedRewards,                                            │
+│                 _hypervisor.totalStakeUnits,                                │
+│                 block.timestamp,                                            │
+│                 _hypervisor.rewardScaling                                   │
+│             );                                                              │
+│                                                                             │
+│         // update stake data in storage                                     │
+│         if (out.newStakesCount == 0) {                                      │
+│             // all stakes have been unstaked                                │
+│             delete vaultData.stakes;                                        │
+│         } else {                                                            │
+│             // some stakes have been completely or partially unstaked       │
+│             // delete fully unstaked stakes                                 │
+│             while (vaultData.stakes.length > out.newStakesCount)            │
+│ vaultData.stakes.pop();                                                     │
+│             // update partially unstaked stake                              │
+│             vaultData.stakes.amount = out.lastStakeAmount;                  │
+│         }                                                                   │
+│                                                                             │
+│         // update cached stake totals                                       │
+│         vaultData.totalStake = vaultData.totalStake.sub(amount);            │
+│         _hypervisor.totalStake = _hypervisor.totalStake.sub(amount);        │
+│         _hypervisor.totalStakeUnits = out.newTotalStakeUnits;               │
+│                                                                             │
+│         // unlock staking tokens from vault                                 │
+│         IUniversalVault(vault).unlock(_hypervisor.stakingToken, amount,     │
+│ permission);                                                                │
+│                                                                             │
+│         // emit event                                                       │
+│         emit Unstaked(vault, amount);                                       │
+│                                                                             │
+│         // only perform on non-zero reward                                  │
+│         if (out.reward > 0) {                                               │
+│             // calculate shares to burn                                     │
+│             // sharesToBurn = sharesOutstanding * reward / remainingRewards │
+│             uint256 sharesToBurn =                                          │
+│                 _hypervisor.rewardSharesOutstanding.mul(out.reward).div(rem │
+│ ainingRewards);                                                             │
+│                                                                             │
+│             // burn claimed shares                                          │
+│             _hypervisor.rewardSharesOutstanding =                           │
+│ _hypervisor.rewardSharesOutstanding.sub(sharesToBurn);                      │
+│                                                                             │
+│             // transfer bonus tokens from reward pool to recipient          │
+│             if (_bonusTokenSet.length() > 0) {                              │
+│                 for (uint256 index = 0; index < _bonusTokenSet.length();    │
+│ index++) {                                                                  │
+│                     // fetch bonus token address reference                  │
+│                     address bonusToken = _bonusTokenSet.at(index);          │
+│                                                                             │
+│                     // calculate bonus token amount                         │
+│                     // bonusAmount = bonusRemaining * reward /              │
+│ remainingRewards                                                            │
+│                     uint256 bonusAmount =                                   │
+│                         IERC20(bonusToken).balanceOf(_hypervisor.rewardPool │
+│ ).mul(out.reward).div(                                                      │
+│                             remainingRewards                                │
+│                         );                                                  │
+│                                                                             │
+│                     // transfer bonus token                                 │
+│                     IRewardPool(_hypervisor.rewardPool).sendERC20(bonusToke │
+│ n, recipient, bonusAmount);                                                 │
+│                                                                             │
+│                     // emit event                                           │
+│                     emit RewardClaimed(vault, recipient, bonusToken,        │
+│ bonusAmount);                                                               │
+│                 }                                                           │
+│             }                                                               │
+│                                                                             │
+│             // transfer reward tokens from reward pool to recipient         │
+│             IRewardPool(_hypervisor.rewardPool).sendERC20(_hypervisor.rewar │
+│ dToken, recipient, out.reward);                                             │
+│                                                                             │
+│             // emit event                                                   │
+│             emit RewardClaimed(vault, recipient, _hypervisor.rewardToken,   │
+│ out.reward);                                                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:21:05] ERROR    analyze_pipeline: Error    analyze_pipeline.py:422
+                             when parsing answer:                              
+                             unstakeAndClaim                                   
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:424
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-10-vc881u                        
+                             d1\src\analyze_pipeline.py                        
+                             ", line 415, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function rescueERC20(address[] calldata tokens, address recipient)      │
+│         external                                                            │
+│         override                                                            │
+│         onlyShutdown                                                        │
+│     {                                                                       │
+│         // only callable by controller                                      │
+│         require(                                                            │
+│             msg.sender == Powered.getPowerController(),                     │
+│             "RewardPool: only controller can withdraw after shutdown"       │
+│         );                                                                  │
+│                                                                             │
+│         // assert recipient is defined                                      │
+│         require(recipient != address(0), "RewardPool: recipient not         │
+│ defined");                                                                  │
+│                                                                             │
+│         // transfer tokens                                                  │
+│         for (uint256 index = 0; index < tokens.length; index++) {           │
+│             // get token                                                    │
+│             address token = tokens;                                         │
+│             // get balance                                                  │
+│             uint256 balance = IERC20(token).balanceOf(address(this));       │
+│             // transfer token                                               │
+│             TransferHelper.safeTransfer(token, recipient, balance);         │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function checkBalances() external view override returns (bool validity) │
+│ {                                                                           │
+│         // iterate over all token locks and validate sufficient balance     │
+│         uint256 count = _lockSet.length();                                  │
+│         for (uint256 index; index < count; index++) {                       │
+│             // fetch storage lock reference                                 │
+│             LockData storage _lockData = _locks[_lockSet.at(index)];        │
+│             // if insufficient balance and no∏t shutdown, return false      │
+│             if (IERC20(_lockData.token).balanceOf(address(this)) <          │
+│ _lockData.balance) return false;                                            │
+│         }                                                                   │
+│         // if sufficient balance or shutdown, return true                   │
+│         return true;                                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function lock(                                                          │
+│         address token,                                                      │
+│         uint256 amount,                                                     │
+│         bytes calldata permission                                           │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         onlyValidSignature(                                                 │
+│             getPermissionHash(LOCK_TYPEHASH, msg.sender, token, amount,     │
+│ _nonce),                                                                    │
+│             permission                                                      │
+│         )                                                                   │
+│     {                                                                       │
+│         // get lock id                                                      │
+│         bytes32 lockID = calculateLockID(msg.sender, token);                │
+│                                                                             │
+│         // add lock to storage                                              │
+│         if (_lockSet.contains(lockID)) {                                    │
+│             // if lock already exists, increase amount                      │
+│             _locks.balance = _locks.balance.add(amount);                    │
+│         } else {                                                            │
+│             // if does not exist, create new lock                           │
+│             // add lock to set                                              │
+│             assert(_lockSet.add(lockID));                                   │
+│             // add lock data to storage                                     │
+│             _locks = LockData(msg.sender, token, amount);                   │
+│         }                                                                   │
+│                                                                             │
+│         // validate sufficient balance                                      │
+│         require(                                                            │
+│             IERC20(token).balanceOf(address(this)) >= _locks.balance,       │
+│             "UniversalVault: insufficient balance"                          │
+│         );                                                                  │
+│                                                                             │
+│         // increase nonce                                                   │
+│         _nonce += 1;                                                        │
+│                                                                             │
+│         // emit event                                                       │
+│         emit Locked(msg.sender, token, amount);                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:21:10] ERROR    analyze_pipeline: Error    analyze_pipeline.py:367
+                             when parsing function:                            
+                             lock                                              
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:369
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-10-vc881u                        
+                             d1\src\analyze_pipeline.py                        
+                             ", line 325, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function stake(                                                         │
+│         address vault,                                                      │
+│         uint256 amount,                                                     │
+│         bytes calldata permission                                           │
+│     ) external override onlyOnline {                                        │
+│         // verify vault is valid                                            │
+│         require(isValidVault(vault), "Hypervisor: vault is not              │
+│ registered");                                                               │
+│                                                                             │
+│         // verify non-zero amount                                           │
+│         require(amount != 0, "Hypervisor: no amount staked");               │
+│                                                                             │
+│         // fetch vault storage reference                                    │
+│         VaultData storage vaultData = _vaults;                              │
+│                                                                             │
+│         // verify stakes boundary not reached                               │
+│         require(                                                            │
+│             vaultData.stakes.length < MAX_STAKES_PER_VAULT,                 │
+│             "Hypervisor: MAX_STAKES_PER_VAULT reached"                      │
+│         );                                                                  │
+│                                                                             │
+│         // update cached sum of stake units across all vaults               │
+│         _updateTotalStakeUnits();                                           │
+│                                                                             │
+│         // store amount and timestamp                                       │
+│         vaultData.stakes.push(StakeData(amount, block.timestamp));          │
+│                                                                             │
+│         // update cached total vault and Hypervisor amounts                 │
+│         vaultData.totalStake = vaultData.totalStake.add(amount);            │
+│         // verify stake quantity without bounds                             │
+│         require(                                                            │
+│             stakeLimit == 0 || vaultData.totalStake <= stakeLimit,          │
+│             "Hypervisor: Stake limit exceeded"                              │
+│         );                                                                  │
+│         _hypervisor.totalStake = _hypervisor.totalStake.add(amount);        │
+│                                                                             │
+│         // call lock on vault                                               │
+│         IUniversalVault(vault).lock(_hypervisor.stakingToken, amount,       │
+│ permission);                                                                │
+│                                                                             │
+│         // emit event                                                       │
+│         emit Staked(vault, amount);                                         │
+│     }                                                                       │
+│     function lock(                                                          │
+│         address token,                                                      │
+│         uint256 amount,                                                     │
+│         bytes calldata permission                                           │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         onlyValidSignature(                                                 │
+│             getPermissionHash(LOCK_TYPEHASH, msg.sender, token, amount,     │
+│ _nonce),                                                                    │
+│             permission                                                      │
+│         )                                                                   │
+│     {                                                                       │
+│         // get lock id                                                      │
+│         bytes32 lockID = calculateLockID(msg.sender, token);                │
+│                                                                             │
+│         // add lock to storage                                              │
+│         if (_lockSet.contains(lockID)) {                                    │
+│             // if lock already exists, increase amount                      │
+│             _locks.balance = _locks.balance.add(amount);                    │
+│         } else {                                                            │
+│             // if does not exist, create new lock                           │
+│             // add lock to set                                              │
+│             assert(_lockSet.add(lockID));                                   │
+│             // add lock data to storage                                     │
+│             _locks = LockData(msg.sender, token, amount);                   │
+│         }                                                                   │
+│                                                                             │
+│         // validate sufficient balance                                      │
+│         require(                                                            │
+│             IERC20(token).balanceOf(address(this)) >= _locks.balance,       │
+│             "UniversalVault: insufficient balance"                          │
+│         );                                                                  │
+│                                                                             │
+│         // increase nonce                                                   │
+│         _nonce += 1;                                                        │
+│                                                                             │
+│         // emit event                                                       │
+│         emit Locked(msg.sender, token, amount);                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:21:11] ERROR    analyze_pipeline: Error    analyze_pipeline.py:422
+                             when parsing answer: lock                         
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:424
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-10-vc881u                        
+                             d1\src\analyze_pipeline.py                        
+                             ", line 415, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer,                                                                   │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function delegatedTransferERC20(                                        │
+│         address token,                                                      │
+│         address to,                                                         │
+│         uint256 amount                                                      │
+│     ) external {                                                            │
+│         if(msg.sender != _getOwner()) {                                     │
+│                                                                             │
+│         require(                                                            │
+│             erc20Approvals >= amount,                                       │
+│             "Account not approved to transfer amount");                     │
+│         }                                                                   │
+│                                                                             │
+│         // check for sufficient balance                                     │
+│         require(                                                            │
+│             IERC20(token).balanceOf(address(this)) >=                       │
+│ (getBalanceLocked(token).add(amount)).add(timelockERC20Balances),           │
+│             "UniversalVault: insufficient balance"                          │
+│         );                                                                  │
+│         erc20Approvals = erc20Approvals.sub(amount);                        │
+│                                                                             │
+│         // perform transfer                                                 │
+│         TransferHelper.safeTransfer(token, to, amount);                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "Yes",                                                             │
+│     "2": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer, and there is no clear/reset of the approval when the transfer     │
+│ finishes its main branch or encounters exceptions                           │
+│ Code:                                                                       │
+│     function delegatedTransferERC20(                                        │
+│         address token,                                                      │
+│         address to,                                                         │
+│         uint256 amount                                                      │
+│     ) external {                                                            │
+│         if(msg.sender != _getOwner()) {                                     │
+│                                                                             │
+│         require(                                                            │
+│             erc20Approvals >= amount,                                       │
+│             "Account not approved to transfer amount");                     │
+│         }                                                                   │
+│                                                                             │
+│         // check for sufficient balance                                     │
+│         require(                                                            │
+│             IERC20(token).balanceOf(address(this)) >=                       │
+│ (getBalanceLocked(token).add(amount)).add(timelockERC20Balances),           │
+│             "UniversalVault: insufficient balance"                          │
+│         );                                                                  │
+│         erc20Approvals = erc20Approvals.sub(amount);                        │
+│                                                                             │
+│         // perform transfer                                                 │
+│         TransferHelper.safeTransfer(token, to, amount);                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer,                                                                   │
+│ Code:                                                                       │
+│     function transferERC721(                                                │
+│         address to,                                                         │
+│         address nftContract,                                                │
+│         uint256 tokenId                                                     │
+│     ) external {                                                            │
+│         if(msg.sender != _getOwner()) {                                     │
+│           require( nftApprovals, "NFT not approved for transfer");          │
+│         }                                                                   │
+│                                                                             │
+│         for(uint256 i=0; i<timelockERC721Keys.length; i++) {                │
+│           if(tokenId == timelockERC721s[timelockERC721Keys].tokenId) {      │
+│               require(                                                      │
+│                 timelockERC721s[timelockERC721Keys].expires <=              │
+│ block.timestamp,                                                            │
+│                 "NFT locked and not expired"                                │
+│               );                                                            │
+│               require( timelockERC721s[timelockERC721Keys].recipient ==     │
+│ msg.sender, "NFT locked and must be withdrawn by timelock recipient");      │
+│           }                                                                 │
+│         }                                                                   │
+│                                                                             │
+│         _removeNft(nftContract, tokenId);                                   │
+│         IERC721(nftContract).safeTransferFrom(address(this), to, tokenId);  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer, and there is no clear/reset of the approval when the transfer     │
+│ finishes its main branch or encounters exceptions                           │
+│ Code:                                                                       │
+│     function transferERC721(                                                │
+│         address to,                                                         │
+│         address nftContract,                                                │
+│         uint256 tokenId                                                     │
+│     ) external {                                                            │
+│         if(msg.sender != _getOwner()) {                                     │
+│           require( nftApprovals, "NFT not approved for transfer");          │
+│         }                                                                   │
+│                                                                             │
+│         for(uint256 i=0; i<timelockERC721Keys.length; i++) {                │
+│           if(tokenId == timelockERC721s[timelockERC721Keys].tokenId) {      │
+│               require(                                                      │
+│                 timelockERC721s[timelockERC721Keys].expires <=              │
+│ block.timestamp,                                                            │
+│                 "NFT locked and not expired"                                │
+│               );                                                            │
+│               require( timelockERC721s[timelockERC721Keys].recipient ==     │
+│ msg.sender, "NFT locked and must be withdrawn by timelock recipient");      │
+│           }                                                                 │
+│         }                                                                   │
+│                                                                             │
+│         _removeNft(nftContract, tokenId);                                   │
+│         IERC721(nftContract).safeTransferFrom(address(this), to, tokenId);  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function timeUnlockERC20(address recipient, address token, uint256      │
+│ amount, uint256 expires) public {                                           │
+│                                                                             │
+│       require(                                                              │
+│         IERC20(token).balanceOf(address(this)) >=                           │
+│ getBalanceLocked(token).add(amount),                                        │
+│         "Insufficient balance"                                              │
+│       );                                                                    │
+│                                                                             │
+│       bytes32 key = keccak256(abi.encodePacked(recipient, token, amount,    │
+│ expires));                                                                  │
+│       require(                                                              │
+│         timelockERC20s.expires <= block.timestamp,                          │
+│         "Not expired yet"                                                   │
+│       );                                                                    │
+│                                                                             │
+│       require(msg.sender == timelockERC20s.recipient, "Not recipient");     │
+│                                                                             │
+│       delete timelockERC20s;                                                │
+│                                                                             │
+│       timelockERC20Balances = timelockERC20Balances.sub(amount);            │
+│       TransferHelper.safeTransfer(token, recipient, amount);                │
+│       emit TimeUnlockERC20(recipient, token, amount, expires);              │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: Which statement add or check approval via require/if statements  │
+│ before the token transfer? Answer only ZERO or ONE statement, cover the     │
+│ code with backquotes.                                                       │
+│ Code:                                                                       │
+│     function delegatedTransferERC20(                                        │
+│         address token,                                                      │
+│         address to,                                                         │
+│         uint256 amount                                                      │
+│     ) external {                                                            │
+│         if(msg.sender != _getOwner()) {                                     │
+│                                                                             │
+│         require(                                                            │
+│             erc20Approvals >= amount,                                       │
+│             "Account not approved to transfer amount");                     │
+│         }                                                                   │
+│                                                                             │
+│         // check for sufficient balance                                     │
+│         require(                                                            │
+│             IERC20(token).balanceOf(address(this)) >=                       │
+│ (getBalanceLocked(token).add(amount)).add(timelockERC20Balances),           │
+│             "UniversalVault: insufficient balance"                          │
+│         );                                                                  │
+│         erc20Approvals = erc20Approvals.sub(amount);                        │
+│                                                                             │
+│         // perform transfer                                                 │
+│         TransferHelper.safeTransfer(token, to, amount);                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```                                                                         │
+│ require(                                                                    │
+│     erc20Approvals >= amount,                                               │
+│     "Account not approved to transfer amount");                             │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                 check_require                                 
+┌──────────┬──────────────────────────────────────────────────────────────────┐
+│ Argument │ Value                                                            │
+├──────────┼──────────────────────────────────────────────────────────────────┤
+│ arg[0]   │ [require( ,     erc20Approvals >= amount,,     "Account not      │
+│          │ approved to transfer amount");]                                  │
+└──────────┴──────────────────────────────────────────────────────────────────┘
+                                 Scan Results                                  
+┌──────────────────────┬───────────────────────────┬──────────────────────────┐
+│ Type                 │ Description               │ Affected Files           │
+├──────────────────────┼───────────────────────────┼──────────────────────────┤
+│ Approval Not Revoked │ Approval is not revoked   │ ┌───────┬──────┬───────┐ │
+│                      │ or reset after the code   │ │ File  │ Line │       │ │
+│                      │ functionality finishes.   │ │ Path  │ Ran… │ Code  │ │
+│                      │                           │ ├───────┼──────┼───────┤ │
+│                      │                           │ │ C:\U… │ 442  │     … │ │
+│                      │                           │ │       │ -    │ dele… │ │
+│                      │                           │ │       │ 463  │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ toke… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ to,   │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ amou… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     ) │ │
+│                      │                           │ │       │      │ exte… │ │
+│                      │                           │ │       │      │ {     │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ !=    │ │
+│                      │                           │ │       │      │ _get… │ │
+│                      │                           │ │       │      │ {     │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ >=    │ │
+│                      │                           │ │       │      │ amou… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ not   │ │
+│                      │                           │ │       │      │ appr… │ │
+│                      │                           │ │       │      │ to    │ │
+│                      │                           │ │       │      │ tran… │ │
+│                      │                           │ │       │      │ amou… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ check │ │
+│                      │                           │ │       │      │ for   │ │
+│                      │                           │ │       │      │ suff… │ │
+│                      │                           │ │       │      │ bala… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ >=    │ │
+│                      │                           │ │       │      │ (get… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ insu… │ │
+│                      │                           │ │       │      │ bala… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ =     │ │
+│                      │                           │ │       │      │ erc2… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ perf… │ │
+│                      │                           │ │       │      │ tran… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     … │ │
+│                      │                           │ │       │      │ to,   │ │
+│                      │                           │ │       │      │ amou… │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ │       │      │     } │ │
+│                      │                           │ │       │      │       │ │
+│                      │                           │ └───────┴──────┴───────┘ │
+└──────────────────────┴───────────────────────────┴──────────────────────────┘
+                    Summary                    
+┌──────────────────────┬──────────────────────┐
+│ Key                  │ Value                │
+├──────────────────────┼──────────────────────┤
+│ Files                │ 19                   │
+│ Contracts            │ 25                   │
+│ Functions            │ 38                   │
+│ Lines of Code        │ 2775                 │
+│ Used Time            │ 20.514639616012573   │
+│ Estimated Cost (USD) │ 0.008891000000000001 │
+└──────────────────────┴──────────────────────┘

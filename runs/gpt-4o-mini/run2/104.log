@@ -1,0 +1,580 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:35:25] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-104-2yon0ir9             
+           \src\tasks.py", line 152, in simple_cli                             
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-104-2yon0ir9             
+           \src\tasks.py", line 99, in compile_project                         
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-104-2yon0ir9             
+           \src\tasks.py", line 128, in _compile_relative                      
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function mintToken(                                                     │
+│         address to,                                                         │
+│         bool isClaim,                                                       │
+│         uint256 claimableAmount,                                            │
+│         uint256 amount,                                                     │
+│         bytes32[] calldata merkleProof                                      │
+│     ) external onlyInitialized {                                            │
+│         require(amount > 0, "CoreCollection: Amount should be greater than  │
+│ 0");                                                                        │
+│         require(                                                            │
+│             totalSupply() + amount <= maxSupply,                            │
+│             "CoreCollection: Over Max Supply"                               │
+│         );                                                                  │
+│                                                                             │
+│         if (isClaim) {                                                      │
+│             require(claimableSet(), "CoreCollection: No claimable");        │
+│             require(                                                        │
+│                 canClaim(msg.sender, claimableAmount, amount, merkleProof), │
+│                 "CoreCollection: Can't claim"                               │
+│             );                                                              │
+│             _claim(msg.sender, amount);                                     │
+│         } else {                                                            │
+│             require(isForSale, "CoreCollection: Not for sale");             │
+│             if (mintFee > 0) {                                              │
+│                 _handlePayment(mintFee * amount);                           │
+│             }                                                               │
+│         }                                                                   │
+│                                                                             │
+│         batchMint(to, amount, isClaim);                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "Yes",                                                             │
+│     "2": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function mintToken(                                                     │
+│         address to,                                                         │
+│         bool isClaim,                                                       │
+│         uint256 claimableAmount,                                            │
+│         uint256 amount,                                                     │
+│         bytes32[] calldata merkleProof                                      │
+│     ) external onlyInitialized {                                            │
+│         require(amount > 0, "CoreCollection: Amount should be greater than  │
+│ 0");                                                                        │
+│         require(                                                            │
+│             totalSupply() + amount <= maxSupply,                            │
+│             "CoreCollection: Over Max Supply"                               │
+│         );                                                                  │
+│                                                                             │
+│         if (isClaim) {                                                      │
+│             require(claimableSet(), "CoreCollection: No claimable");        │
+│             require(                                                        │
+│                 canClaim(msg.sender, claimableAmount, amount, merkleProof), │
+│                 "CoreCollection: Can't claim"                               │
+│             );                                                              │
+│             _claim(msg.sender, amount);                                     │
+│         } else {                                                            │
+│             require(isForSale, "CoreCollection: Not for sale");             │
+│             if (mintFee > 0) {                                              │
+│                 _handlePayment(mintFee * amount);                           │
+│             }                                                               │
+│         }                                                                   │
+│                                                                             │
+│         batchMint(to, amount, isClaim);                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function mint(address _to) private returns (uint256 tokenId) {          │
+│         if (startingIndex == 0) {                                           │
+│             setStartingIndex();                                             │
+│         }                                                                   │
+│         tokenId = ((startingIndex + totalSupply()) % maxSupply) + 1;        │
+│         _mint(_to, tokenId);                                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function batchMint(                                                     │
+│         address _to,                                                        │
+│         uint256 _amount,                                                    │
+│         bool _isClaim                                                       │
+│     ) private {                                                             │
+│         for (uint256 i = 0; i < _amount; i++) {                             │
+│             uint256 tokenId = mint(_to);                                    │
+│             if (_isClaim) {                                                 │
+│                 emit NewClaim(msg.sender, _to, tokenId);                    │
+│             }                                                               │
+│         }                                                                   │
+│     }                                                                       │
+│     function mint(address _to) private returns (uint256 tokenId) {          │
+│         if (startingIndex == 0) {                                           │
+│             setStartingIndex();                                             │
+│         }                                                                   │
+│         tokenId = ((startingIndex + totalSupply()) % maxSupply) + 1;        │
+│         _mint(_to, tokenId);                                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function batchMint(                                                     │
+│         address _to,                                                        │
+│         uint256 _amount,                                                    │
+│         bool _isClaim                                                       │
+│     ) private {                                                             │
+│         for (uint256 i = 0; i < _amount; i++) {                             │
+│             uint256 tokenId = mint(_to);                                    │
+│             if (_isClaim) {                                                 │
+│                 emit NewClaim(msg.sender, _to, tokenId);                    │
+│             }                                                               │
+│         }                                                                   │
+│     }                                                                       │
+│     function mint(address _to) private returns (uint256 tokenId) {          │
+│         if (startingIndex == 0) {                                           │
+│             setStartingIndex();                                             │
+│         }                                                                   │
+│         tokenId = ((startingIndex + totalSupply()) % maxSupply) + 1;        │
+│         _mint(_to, tokenId);                                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function sendToSplitter() external override {                           │
+│         uint256 balanceOfVault = getVaultBalance();                         │
+│                                                                             │
+│         require(                                                            │
+│             balanceOfVault > 0,                                             │
+│             "Vault does not have enough royalty Asset to send"              │
+│         );                                                                  │
+│         require(splitterProxy != address(0), "Splitter is not set");        │
+│                                                                             │
+│         uint256 platformShare = (balanceOfVault * platformFee) / 10000;     │
+│         uint256 splitterShare = balanceOfVault - platformShare;             │
+│                                                                             │
+│         require(                                                            │
+│             IERC20(royaltyAsset).transfer(splitterProxy, splitterShare) ==  │
+│ true,                                                                       │
+│             "Failed to transfer royalty Asset to splitter"                  │
+│         );                                                                  │
+│         require(                                                            │
+│             ISplitter(splitterProxy).incrementWindow(splitterShare) ==      │
+│ true,                                                                       │
+│             "Failed to increment splitter window"                           │
+│         );                                                                  │
+│         require(                                                            │
+│             IERC20(royaltyAsset).transfer(                                  │
+│                 platformFeeRecipient,                                       │
+│                 platformShare                                               │
+│             ) == true,                                                      │
+│             "Failed to transfer royalty Asset to platform fee recipient"    │
+│         );                                                                  │
+│                                                                             │
+│         emit RoyaltySentToSplitter(splitterProxy, splitterShare);           │
+│         emit FeeSentToPlatform(platformFeeRecipient, platformShare);        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:35:32] ERROR    analyze_pipeline: Error    analyze_pipeline.py:367
+                             when parsing function:                            
+                             sendToSplitter                                    
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:369
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-104-2yon0                        
+                             ir9\src\analyze_pipeline.p                        
+                             y", line 325, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _beforeTokenTransfer(                                          │
+│         address _from,                                                      │
+│         address _to,                                                        │
+│         uint256 _tokenId                                                    │
+│     ) internal virtual override {                                           │
+│         super._beforeTokenTransfer(_from, _to, _tokenId);                   │
+│                                                                             │
+│         if (                                                                │
+│             royaltyVault != address(0) &&                                   │
+│             IRoyaltyVault(royaltyVault).getVaultBalance() > 0               │
+│         ) {                                                                 │
+│             IRoyaltyVault(royaltyVault).sendToSplitter();                   │
+│         }                                                                   │
+│     }                                                                       │
+│     function sendToSplitter() external override {                           │
+│         uint256 balanceOfVault = getVaultBalance();                         │
+│                                                                             │
+│         require(                                                            │
+│             balanceOfVault > 0,                                             │
+│             "Vault does not have enough royalty Asset to send"              │
+│         );                                                                  │
+│         require(splitterProxy != address(0), "Splitter is not set");        │
+│                                                                             │
+│         uint256 platformShare = (balanceOfVault * platformFee) / 10000;     │
+│         uint256 splitterShare = balanceOfVault - platformShare;             │
+│                                                                             │
+│         require(                                                            │
+│             IERC20(royaltyAsset).transfer(splitterProxy, splitterShare) ==  │
+│ true,                                                                       │
+│             "Failed to transfer royalty Asset to splitter"                  │
+│         );                                                                  │
+│         require(                                                            │
+│             ISplitter(splitterProxy).incrementWindow(splitterShare) ==      │
+│ true,                                                                       │
+│             "Failed to increment splitter window"                           │
+│         );                                                                  │
+│         require(                                                            │
+│             IERC20(royaltyAsset).transfer(                                  │
+│                 platformFeeRecipient,                                       │
+│                 platformShare                                               │
+│             ) == true,                                                      │
+│             "Failed to transfer royalty Asset to platform fee recipient"    │
+│         );                                                                  │
+│                                                                             │
+│         emit RoyaltySentToSplitter(splitterProxy, splitterShare);           │
+│         emit FeeSentToPlatform(platformFeeRecipient, platformShare);        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:35:33] ERROR    analyze_pipeline: Error    analyze_pipeline.py:422
+                             when parsing answer:                              
+                             sendToSplitter                                    
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:424
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-104-2yon0                        
+                             ir9\src\analyze_pipeline.p                        
+                             y", line 415, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function incrementWindow(uint256 royaltyAmount) public returns (bool) { │
+│         uint256 wethBalance;                                                │
+│                                                                             │
+│         require(                                                            │
+│             IRoyaltyVault(msg.sender).supportsInterface(IID_IROYALTY),      │
+│             "Royalty Vault not supported"                                   │
+│         );                                                                  │
+│         require(                                                            │
+│             IRoyaltyVault(msg.sender).getSplitter() == address(this),       │
+│             "Unauthorised to increment window"                              │
+│         );                                                                  │
+│                                                                             │
+│         wethBalance = IERC20(splitAsset).balanceOf(address(this));          │
+│         require(wethBalance >= royaltyAmount, "Insufficient funds");        │
+│                                                                             │
+│         require(royaltyAmount > 0, "No additional funds for window");       │
+│         balanceForWindow.push(royaltyAmount);                               │
+│         currentWindow += 1;                                                 │
+│         emit WindowIncremented(currentWindow, royaltyAmount);               │
+│         return true;                                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function sendToSplitter() external override {                           │
+│         uint256 balanceOfVault = getVaultBalance();                         │
+│                                                                             │
+│         require(                                                            │
+│             balanceOfVault > 0,                                             │
+│             "Vault does not have enough royalty Asset to send"              │
+│         );                                                                  │
+│         require(splitterProxy != address(0), "Splitter is not set");        │
+│                                                                             │
+│         uint256 platformShare = (balanceOfVault * platformFee) / 10000;     │
+│         uint256 splitterShare = balanceOfVault - platformShare;             │
+│                                                                             │
+│         require(                                                            │
+│             IERC20(royaltyAsset).transfer(splitterProxy, splitterShare) ==  │
+│ true,                                                                       │
+│             "Failed to transfer royalty Asset to splitter"                  │
+│         );                                                                  │
+│         require(                                                            │
+│             ISplitter(splitterProxy).incrementWindow(splitterShare) ==      │
+│ true,                                                                       │
+│             "Failed to increment splitter window"                           │
+│         );                                                                  │
+│         require(                                                            │
+│             IERC20(royaltyAsset).transfer(                                  │
+│                 platformFeeRecipient,                                       │
+│                 platformShare                                               │
+│             ) == true,                                                      │
+│             "Failed to transfer royalty Asset to platform fee recipient"    │
+│         );                                                                  │
+│                                                                             │
+│         emit RoyaltySentToSplitter(splitterProxy, splitterShare);           │
+│         emit FeeSentToPlatform(platformFeeRecipient, platformShare);        │
+│     }                                                                       │
+│     function incrementWindow(uint256 royaltyAmount) public returns (bool) { │
+│         uint256 wethBalance;                                                │
+│                                                                             │
+│         require(                                                            │
+│             IRoyaltyVault(msg.sender).supportsInterface(IID_IROYALTY),      │
+│             "Royalty Vault not supported"                                   │
+│         );                                                                  │
+│         require(                                                            │
+│             IRoyaltyVault(msg.sender).getSplitter() == address(this),       │
+│             "Unauthorised to increment window"                              │
+│         );                                                                  │
+│                                                                             │
+│         wethBalance = IERC20(splitAsset).balanceOf(address(this));          │
+│         require(wethBalance >= royaltyAmount, "Insufficient funds");        │
+│                                                                             │
+│         require(royaltyAmount > 0, "No additional funds for window");       │
+│         balanceForWindow.push(royaltyAmount);                               │
+│         currentWindow += 1;                                                 │
+│         emit WindowIncremented(currentWindow, royaltyAmount);               │
+│         return true;                                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:35:35] ERROR    analyze_pipeline: Error    analyze_pipeline.py:422
+                             when parsing answer:                              
+                             incrementWindow                                   
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:424
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-104-2yon0                        
+                             ir9\src\analyze_pipeline.p                        
+                             y", line 415, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                  Summary                  
+┌──────────────────────┬──────────────────┐
+│ Key                  │ Value            │
+├──────────────────────┼──────────────────┤
+│ Files                │ 21               │
+│ Contracts            │ 21               │
+│ Functions            │ 32               │
+│ Lines of Code        │ 1802             │
+│ Used Time            │ 9.54519009590149 │
+│ Estimated Cost (USD) │ 0.0045555        │
+└──────────────────────┴──────────────────┘

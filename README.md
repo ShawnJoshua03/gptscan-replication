@@ -14,7 +14,7 @@ Course project by Shawn Lasrado, December 2026.
 | Precision / recall on **DefiHacks** | Not reproduced | Its contract code must be fetched per contract from Etherscan/BscScan. There was no time to do this. |
 | False positives removed by the static check | Partially reproduced | Measured from GPTScan's own metadata. Only single-file projects compiled, so 3 of the falcon-based checks were off for multi-file projects. |
 | Time and cost per 1,000 lines | **Reproduced** | Measured from GPTScan's metadata and token counts. |
-| 3 repeated runs per setup | Not done | 1 run per model, because of the deadline. |
+| Repeated runs per setup | Partly done | 2 runs per model instead of 3, because of the deadline. The runs agree within 2 points on every metric. |
 | "Explain, then answer" prompt change | Not done | Planned. Needs a change to how GPTScan parses yes/no answers. |
 
 ## Results (Web3Bugs, 72 projects, 49 labelled bugs)
@@ -25,8 +25,14 @@ Scored per (project, bug type). Full output is in [`results/scores.txt`](results
 |---|---|---|---|---|---|---|
 | gpt-3.5-turbo (paper, per bug) | – | – | – | 57.14% | 83.33% | 67.80% |
 | gpt-3.5-turbo (2023 sheet, this scorer) | 41 | 30 | 8 | 57.75% | 83.67% | 68.33% |
-| gpt-4o-mini | 23 | 49 | 26 | 31.94% | 46.94% | 38.02% |
-| gpt-4.1-mini | 26 | 42 | 23 | 38.24% | 53.06% | 44.44% |
+| gpt-4o-mini, run 1 | 23 | 49 | 26 | 31.94% | 46.94% | 38.02% |
+| gpt-4o-mini, run 2 | 23 | 45 | 26 | 33.82% | 46.94% | 39.32% |
+| gpt-4.1-mini, run 1 | 26 | 42 | 23 | 38.24% | 53.06% | 44.44% |
+| gpt-4.1-mini, run 2 | 25 | 42 | 24 | 37.31% | 51.02% | 43.10% |
+
+Between the two runs of each model, 87% (gpt-4o-mini) and 93% (gpt-4.1-mini) of reported (project, type) findings are identical.
+
+Only one of the 72 projects compiled in these runs, and it has no labelled bugs. GPTScan's first-deposit check returns "no bug" when a project is not compiled. As a result, neither new model reported a first-deposit (FD) bug, while the 2023 run found 7 of 10. Leaving FD out of the scoring for all setups gives recall of 87.18% (2023), 58.97% (gpt-4o-mini) and 66.67% (gpt-4.1-mini).
 
 Both newer models score below the 2023 run on precision and on recall. 37 (gpt-4o-mini) and 27 (gpt-4.1-mini) reported bug types were never flagged in 2023. They are counted as false positives here and are listed under `NEEDS_TRIAGE` in `results/scores.txt`.
 
@@ -69,7 +75,7 @@ python scripts/run_batch.py --model gpt-4o-mini  --run 1 --workers 5
 python scripts/run_batch.py --model gpt-4.1-mini --run 1 --workers 5
 
 # score
-python scripts/score_run.py runs/gpt-4o-mini/run1 runs/gpt-4.1-mini/run1
+python scripts/score_run.py runs/gpt-4o-mini/run* runs/gpt-4.1-mini/run*
 ```
 
 A project whose run had any failed LLM call is marked `llm_failures` in `summary.jsonl` and left out of scoring. To rerun such a project, pass its id, e.g. `python scripts/run_batch.py --model gpt-4o-mini --run 1 23`. The newest line for a project wins.

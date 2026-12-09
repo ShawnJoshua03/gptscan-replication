@@ -1,0 +1,776 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[13:34:58] Loaded 10 rules                                         tasks.py:147
+[12/09/26 13:34:58] INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             clean' running (wd:                               
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\100)                                          
+[12/09/26 13:35:02] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                    INFO     CryticCompile: 'npx hardhat clean subprocess.py:41
+                             --global' running (wd:                            
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\100)                                          
+[12/09/26 13:35:05] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[12/09/26 13:35:08] INFO     CryticCompile: Problem executing    hardhat.py:327
+                             hardhat: Error HHE22: Trying to use               
+                             a non-local installation of                       
+                             Hardhat, which is not supported.                  
+                                                                               
+                             Please install Hardhat locally                    
+                             using pnpm, npm or yarn, and try                  
+                             again.                                            
+                                                                               
+                             For more info go to                               
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                                                                               
+                    INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             compile --force' running (wd:                     
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\100)                                          
+[12/09/26 13:35:11] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[13:35:11] Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 183, in                  
+           compile                                                             
+               hardhat_like_parsing(crytic_compile, self._target,              
+           build_directory, hardhat_working_dir)                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 52, in                   
+           hardhat_like_parsing                                                
+               raise InvalidCompilation(txt)                                   
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\100\artifacts\buil             
+           d-info is not a directory.                                          
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-100-95057ngf             
+           \src\tasks.py", line 152, in simple_cli                             
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-100-95057ngf             
+           \src\tasks.py", line 99, in compile_project                         
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-100-95057ngf             
+           \src\tasks.py", line 128, in _compile_relative                      
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\100\artifacts\buil             
+           d-info is not a directory.                                          
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function deposit(uint256 _amount)                                       │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         require(_depositsAllowed, "Deposits not allowed");                  │
+│         _baseToken.safeTransferFrom(msg.sender, address(this), _amount);    │
+│         // Calculate fees and shares to mint including latent contract      │
+│ funds                                                                       │
+│         uint256 _amountToDeposit = _baseToken.balanceOf(address(this));     │
+│         // Record deposit before fee is taken                               │
+│         if (address(_depositHook) != address(0)) {                          │
+│             _depositHook.hook(msg.sender, _amount, _amountToDeposit);       │
+│         }                                                                   │
+│         /**                                                                 │
+│          * Add 1 to avoid rounding to zero, only process deposit if user is │
+│          * depositing an amount large enough to pay a fee.                  │
+│          */                                                                 │
+│         uint256 _fee = (_amountToDeposit * _mintingFee) / FEE_DENOMINATOR + │
+│ 1;                                                                          │
+│         require(_amountToDeposit > _fee, "Deposit amount too small");       │
+│         _baseToken.safeTransfer(_treasury, _fee);                           │
+│         _amountToDeposit -= _fee;                                           │
+│                                                                             │
+│         uint256 _valueBefore = _strategyController.totalValue();            │
+│         _baseToken.approve(address(_strategyController), _amountToDeposit); │
+│         _strategyController.deposit(_amountToDeposit);                      │
+│         uint256 _valueAfter = _strategyController.totalValue();             │
+│         _amountToDeposit = _valueAfter - _valueBefore;                      │
+│                                                                             │
+│         uint256 _shares = 0;                                                │
+│         if (totalSupply() == 0) {                                           │
+│             _shares = _amountToDeposit;                                     │
+│         } else {                                                            │
+│             /**                                                             │
+│              * # of shares owed = amount deposited / cost per share, cost   │
+│ per                                                                         │
+│              * share = total supply / total value.                          │
+│              */                                                             │
+│             _shares = (_amountToDeposit * totalSupply()) / (_valueBefore);  │
+│         }                                                                   │
+│         _mint(msg.sender, _shares);                                         │
+│         return _shares;                                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "Yes", "2": "Yes", "3": "Yes"}                                        │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:35:14] ERROR    analyze_pipeline: Error    analyze_pipeline.py:367
+                             when parsing function:                            
+                             deposit                                           
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:369
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-100-95057                        
+                             ngf\src\analyze_pipeline.p                        
+                             y", line 325, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function initiateWithdrawal(uint256 _amount) external override {        │
+│         /**                                                                 │
+│          * Checking the balance before initiation is necessary since a user │
+│          * could initiate an unlimited withdrawal amount ahead of time,     │
+│          * negating the protection a delayed withdrawal offers.             │
+│          */                                                                 │
+│         require(balanceOf(msg.sender) >= _amount, "Insufficient balance");  │
+│         _accountToWithdrawalRequest.amount = _amount;                       │
+│         _accountToWithdrawalRequest.blockNumber = block.number;             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function withdraw(uint256 _amount)                                      │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         require(_withdrawalsAllowed, "Withdrawals not allowed");            │
+│         if (_delayedWithdrawalExpiry != 0) {                                │
+│             _processDelayedWithdrawal(msg.sender, _amount);                 │
+│         }                                                                   │
+│         uint256 _owed = (_strategyController.totalValue() * _amount) /      │
+│             totalSupply();                                                  │
+│         _burn(msg.sender, _amount);                                         │
+│                                                                             │
+│         uint256 _balanceBefore = _baseToken.balanceOf(address(this));       │
+│         _strategyController.withdraw(address(this), _owed);                 │
+│         uint256 _balanceAfter = _baseToken.balanceOf(address(this));        │
+│                                                                             │
+│         uint256 _amountWithdrawn = _balanceAfter - _balanceBefore;          │
+│         // Record withdrawal before fee is taken                            │
+│         if (address(_withdrawHook) != address(0)) {                         │
+│             _withdrawHook.hook(msg.sender, _amount, _amountWithdrawn);      │
+│         }                                                                   │
+│                                                                             │
+│         /**                                                                 │
+│          * Send redemption fee to the protocol treasury. Add 1 to avoid     │
+│          * rounding to zero, only process withdrawal if user is             │
+│          * withdrawing an amount large enough to pay a fee.                 │
+│          */                                                                 │
+│         uint256 _fee = (_amountWithdrawn * _redemptionFee) /                │
+│             FEE_DENOMINATOR +                                               │
+│             1;                                                              │
+│         require(_amountWithdrawn > _fee, "Withdrawal amount too small");    │
+│         _baseToken.safeTransfer(_treasury, _fee);                           │
+│         _amountWithdrawn -= _fee;                                           │
+│         _baseToken.safeTransfer(msg.sender, _amountWithdrawn);              │
+│         return _amountWithdrawn;                                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "No",                                                              │
+│     "2": "Yes",                                                             │
+│     "3": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function withdraw(uint256 _amount)                                      │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         require(_withdrawalsAllowed, "Withdrawals not allowed");            │
+│         if (_delayedWithdrawalExpiry != 0) {                                │
+│             _processDelayedWithdrawal(msg.sender, _amount);                 │
+│         }                                                                   │
+│         uint256 _owed = (_strategyController.totalValue() * _amount) /      │
+│             totalSupply();                                                  │
+│         _burn(msg.sender, _amount);                                         │
+│                                                                             │
+│         uint256 _balanceBefore = _baseToken.balanceOf(address(this));       │
+│         _strategyController.withdraw(address(this), _owed);                 │
+│         uint256 _balanceAfter = _baseToken.balanceOf(address(this));        │
+│                                                                             │
+│         uint256 _amountWithdrawn = _balanceAfter - _balanceBefore;          │
+│         // Record withdrawal before fee is taken                            │
+│         if (address(_withdrawHook) != address(0)) {                         │
+│             _withdrawHook.hook(msg.sender, _amount, _amountWithdrawn);      │
+│         }                                                                   │
+│                                                                             │
+│         /**                                                                 │
+│          * Send redemption fee to the protocol treasury. Add 1 to avoid     │
+│          * rounding to zero, only process withdrawal if user is             │
+│          * withdrawing an amount large enough to pay a fee.                 │
+│          */                                                                 │
+│         uint256 _fee = (_amountWithdrawn * _redemptionFee) /                │
+│             FEE_DENOMINATOR +                                               │
+│             1;                                                              │
+│         require(_amountWithdrawn > _fee, "Withdrawal amount too small");    │
+│         _baseToken.safeTransfer(_treasury, _fee);                           │
+│         _amountWithdrawn -= _fee;                                           │
+│         _baseToken.safeTransfer(msg.sender, _amountWithdrawn);              │
+│         return _amountWithdrawn;                                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function mintLongShortTokens(uint256 _amount)                           │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         if (msg.sender != owner()) {                                        │
+│             require(_publicMinting, "Public minting disabled");             │
+│         }                                                                   │
+│         require(_finalLongPrice > MAX_PRICE, "Market ended");               │
+│         require(                                                            │
+│             _collateral.balanceOf(msg.sender) >= _amount,                   │
+│             "Insufficient collateral"                                       │
+│         );                                                                  │
+│         /**                                                                 │
+│          * Add 1 to avoid rounding to zero, only process if user is minting │
+│          * an amount large enough to pay a fee                              │
+│          */                                                                 │
+│         uint256 _fee = (_amount * _mintingFee) / FEE_DENOMINATOR + 1;       │
+│         require(_amount > _fee, "Minting amount too small");                │
+│         _collateral.transferFrom(msg.sender, _treasury, _fee);              │
+│         _amount -= _fee;                                                    │
+│         _collateral.transferFrom(msg.sender, address(this), _amount);       │
+│         _longToken.mint(msg.sender, _amount);                               │
+│         _shortToken.mint(msg.sender, _amount);                              │
+│         emit Mint(msg.sender, _amount);                                     │
+│         return _amount;                                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function redeem(uint256 _longAmount, uint256 _shortAmount)              │
+│         external                                                            │
+│         override                                                            │
+│         nonReentrant                                                        │
+│     {                                                                       │
+│         require(                                                            │
+│             _longToken.balanceOf(msg.sender) >= _longAmount,                │
+│             "Insufficient long tokens"                                      │
+│         );                                                                  │
+│         require(                                                            │
+│             _shortToken.balanceOf(msg.sender) >= _shortAmount,              │
+│             "Insufficient short tokens"                                     │
+│         );                                                                  │
+│                                                                             │
+│         uint256 _collateralOwed;                                            │
+│         if (_finalLongPrice <= MAX_PRICE) {                                 │
+│             uint256 _shortPrice = MAX_PRICE - _finalLongPrice;              │
+│             _collateralOwed =                                               │
+│                 (_finalLongPrice * _longAmount + _shortPrice *              │
+│ _shortAmount) /                                                             │
+│                 MAX_PRICE;                                                  │
+│         } else {                                                            │
+│             require(                                                        │
+│                 _longAmount == _shortAmount,                                │
+│                 "Long and Short must be equal"                              │
+│             );                                                              │
+│             _collateralOwed = _longAmount;                                  │
+│         }                                                                   │
+│                                                                             │
+│         _longToken.burnFrom(msg.sender, _longAmount);                       │
+│         _shortToken.burnFrom(msg.sender, _shortAmount);                     │
+│         /**                                                                 │
+│          * Add 1 to avoid rounding to zero, only process if user is         │
+│ redeeming                                                                   │
+│          * an amount large enough to pay a fee                              │
+│          */                                                                 │
+│         uint256 _fee = (_collateralOwed * _redemptionFee) /                 │
+│             FEE_DENOMINATOR +                                               │
+│             1;                                                              │
+│         require(_collateralOwed > _fee, "Redemption amount too small");     │
+│         _collateral.transfer(_treasury, _fee);                              │
+│         _collateralOwed -= _fee;                                            │
+│         _collateral.transfer(msg.sender, _collateralOwed);                  │
+│                                                                             │
+│         emit Redemption(msg.sender, _collateralOwed);                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "Yes"}                                                                │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 13:35:18] ERROR    analyze_pipeline: Error    analyze_pipeline.py:367
+                             when parsing function:                            
+                             redeem                                            
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:369
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-100-95057                        
+                             ngf\src\analyze_pipeline.p                        
+                             y", line 325, in                                  
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function deposit(uint256 _amount) external override onlyController {    │
+│         uint256 _actualBalance = _baseToken.balanceOf(address(this));       │
+│         uint256 _virtualBalance = _getVirtualBalance();                     │
+│         if (_actualBalance > 0) {                                           │
+│             /**                                                             │
+│              * Bring `_baseToken` balance in line with our expected virtual │
+│              * balance, this is so that the difference in `totalValue()`    │
+│              * before/after reflects the deposit amount                     │
+│              */                                                             │
+│             if (_virtualBalance > _actualBalance) {                         │
+│                 require(                                                    │
+│                     _baseToken.owner() == address(this),                    │
+│                     "Strategy must be baseToken owner"                      │
+│                 );                                                          │
+│                 /**                                                         │
+│                  * Mint tokens to bring `_baseToken` balance up to          │
+│                  * `_virtualBalance` before deposit                         │
+│                  */                                                         │
+│                 _baseToken.mint(                                            │
+│                     address(this),                                          │
+│                     _virtualBalance - _actualBalance                        │
+│                 );                                                          │
+│             }                                                               │
+│         }                                                                   │
+│         IERC20(_baseToken).safeTransferFrom(                                │
+│             address(_controller),                                           │
+│             address(this),                                                  │
+│             _amount                                                         │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function withdraw(address _recipient, uint256 _amount)                  │
+│         external                                                            │
+│         override                                                            │
+│         onlyController                                                      │
+│     {                                                                       │
+│         require(                                                            │
+│             _baseToken.owner() == address(this),                            │
+│             "Strategy must be baseToken owner"                              │
+│         );                                                                  │
+│         if (_amount > _baseToken.balanceOf(address(this))) {                │
+│             uint256 _shortfall = _amount -                                  │
+│ _baseToken.balanceOf(address(this));                                        │
+│             _baseToken.mint(address(this), _shortfall);                     │
+│         }                                                                   │
+│         IERC20(_baseToken).safeTransfer(_recipient, _amount);               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function totalValue() external view override returns (uint256) {        │
+│         uint256 _actualBalance = _baseToken.balanceOf(address(this));       │
+│         uint256 _virtualBalance = _getVirtualBalance();                     │
+│         if (_actualBalance > _virtualBalance) {                             │
+│             return _actualBalance;                                          │
+│         } else {                                                            │
+│             return _virtualBalance;                                         │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_owed","Description":"Calculated value       │
+│ representing the amount owed based on the total value of the strategy       │
+│ controller and the total supply of LP tokens."},"VariableB":{"Variable      │
+│ name":"_amountWithdrawn","Description":"Calculated value representing the   │
+│ amount of base token withdrawn after accounting for fees."}}                │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                 Scan Results                                  
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│ Type                    │ Description             │ Affected Files          │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 137  │     … │ │
+│                         │                         │ │      │ -    │ with… │ │
+│                         │                         │ │      │ 174  │ _amo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (uin… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     { │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ "Wit… │ │
+│                         │                         │ │      │      │ not   │ │
+│                         │                         │ │      │      │ allo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (_de… │ │
+│                         │                         │ │      │      │ != 0) │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _owed │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (_st… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _bal… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _bas… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _owe… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _bal… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _bas… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _bal… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ _bal… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Reco… │ │
+│                         │                         │ │      │      │ with… │ │
+│                         │                         │ │      │      │ befo… │ │
+│                         │                         │ │      │      │ fee   │ │
+│                         │                         │ │      │      │ is    │ │
+│                         │                         │ │      │      │ taken │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (add… │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Send  │ │
+│                         │                         │ │      │      │ rede… │ │
+│                         │                         │ │      │      │ fee   │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ prot… │ │
+│                         │                         │ │      │      │ trea… │ │
+│                         │                         │ │      │      │ Add 1 │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ avoid │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ roun… │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ zero, │ │
+│                         │                         │ │      │      │ only  │ │
+│                         │                         │ │      │      │ proc… │ │
+│                         │                         │ │      │      │ with… │ │
+│                         │                         │ │      │      │ if    │ │
+│                         │                         │ │      │      │ user  │ │
+│                         │                         │ │      │      │ is    │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ with… │ │
+│                         │                         │ │      │      │ an    │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ large │ │
+│                         │                         │ │      │      │ enou… │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ pay a │ │
+│                         │                         │ │      │      │ fee.  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _fee  │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (_am… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ _red… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ >     │ │
+│                         │                         │ │      │      │ _fee, │ │
+│                         │                         │ │      │      │ "Wit… │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ too   │ │
+│                         │                         │ │      │      │ smal… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _fee… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ -=    │ │
+│                         │                         │ │      │      │ _fee; │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _amo… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                  Summary                   
+┌──────────────────────┬───────────────────┐
+│ Key                  │ Value             │
+├──────────────────────┼───────────────────┤
+│ Files                │ 22                │
+│ Contracts            │ 22                │
+│ Functions            │ 15                │
+│ Lines of Code        │ 2457              │
+│ Used Time            │ 24.54374122619629 │
+│ Estimated Cost (USD) │ 0.0061            │
+└──────────────────────┴───────────────────┘
