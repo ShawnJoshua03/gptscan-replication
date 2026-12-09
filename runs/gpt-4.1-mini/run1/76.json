@@ -1,0 +1,40 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\76\\contracts\\Sherlock.sol",
+                    "range": {
+                        "start": {
+                            "line": 408
+                        },
+                        "end": {
+                            "line": 433
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\76\\contracts\\Sherlock.sol",
+                    "range": {
+                        "start": {
+                            "line": 526
+                        },
+                        "end": {
+                            "line": 559
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+# Secret: never commit
+openai_key.txt
+*.key
+.env
+
+# Downloaded by setup.sh
+GPTScan/
+GPTScan-Web3Bugs/
+w3b/
+.req.txt
+solc-list.json
+req.txt
+req2.txt
+
+# Local scratch
+smoke/
+dry.log
+run_*.log
+runs/*-dryrun/
+runs/*/run0/
+__pycache__/

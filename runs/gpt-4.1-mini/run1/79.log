@@ -1,0 +1,855 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[12:32:00] Loaded 10 rules                                         tasks.py:147
+[12/09/26 12:32:00] INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             clean' running (wd:                               
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\79)                                           
+[12/09/26 12:32:03] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                    INFO     CryticCompile: 'npx hardhat clean subprocess.py:41
+                             --global' running (wd:                            
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\79)                                           
+[12/09/26 12:32:06] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[12/09/26 12:32:09] INFO     CryticCompile: Problem executing    hardhat.py:327
+                             hardhat: Error HHE22: Trying to use               
+                             a non-local installation of                       
+                             Hardhat, which is not supported.                  
+                                                                               
+                             Please install Hardhat locally                    
+                             using pnpm, npm or yarn, and try                  
+                             again.                                            
+                                                                               
+                             For more info go to                               
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                                                                               
+                    INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             compile --force' running (wd:                     
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\79)                                           
+[12/09/26 12:32:12] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[12:32:12] Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 183, in                  
+           compile                                                             
+               hardhat_like_parsing(crytic_compile, self._target,              
+           build_directory, hardhat_working_dir)                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 52, in                   
+           hardhat_like_parsing                                                
+               raise InvalidCompilation(txt)                                   
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\79\artifacts\build             
+           -info is not a directory.                                           
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-79-vyla_5lq\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-79-vyla_5lq\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-79-vyla_5lq\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\79\artifacts\build             
+           -info is not a directory.                                           
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function initialize(                                                    │
+│         address _issuer,                                                    │
+│         uint256 _auctionStart,                                              │
+│         address _token,                                                     │
+│         uint256 _tokenIncentivesPercent,                                    │
+│         uint256 _floorPrice,                                                │
+│         uint256 _maxWithdrawPenalty,                                        │
+│         uint256 _fixedWithdrawPenalty,                                      │
+│         uint256 _maxAllocation,                                             │
+│         uint256 _userTimelock,                                              │
+│         uint256 _issuerTimelock                                             │
+│     ) external atPhase(Phase.NotStarted) {                                  │
+│         require(!initialized, "LaunchEvent: already initialized");          │
+│                                                                             │
+│         rocketJoeFactory = IRocketJoeFactory(msg.sender);                   │
+│         WAVAX = IWAVAX(rocketJoeFactory.wavax());                           │
+│         router = IJoeRouter02(rocketJoeFactory.router());                   │
+│         factory = IJoeFactory(rocketJoeFactory.factory());                  │
+│         rJoe = IRocketJoeToken(rocketJoeFactory.rJoe());                    │
+│         rJoePerAvax = rocketJoeFactory.rJoePerAvax();                       │
+│                                                                             │
+│         require(                                                            │
+│             _maxWithdrawPenalty <= 5e17,                                    │
+│             "LaunchEvent: maxWithdrawPenalty too big"                       │
+│         ); // 50%                                                           │
+│         require(                                                            │
+│             _fixedWithdrawPenalty <= 5e17,                                  │
+│             "LaunchEvent: fixedWithdrawPenalty too big"                     │
+│         ); // 50%                                                           │
+│         require(                                                            │
+│             _userTimelock <= 7 days,                                        │
+│             "LaunchEvent: can't lock user LP for more than 7 days"          │
+│         );                                                                  │
+│         require(                                                            │
+│             _issuerTimelock > _userTimelock,                                │
+│             "LaunchEvent: issuer can't withdraw before users"               │
+│         );                                                                  │
+│         require(                                                            │
+│             _auctionStart > block.timestamp,                                │
+│             "LaunchEvent: start of phase 1 cannot be in the past"           │
+│         );                                                                  │
+│                                                                             │
+│         issuer = _issuer;                                                   │
+│                                                                             │
+│         auctionStart = _auctionStart;                                       │
+│         PHASE_ONE_DURATION = rocketJoeFactory.PHASE_ONE_DURATION();         │
+│         PHASE_ONE_NO_FEE_DURATION =                                         │
+│ rocketJoeFactory.PHASE_ONE_NO_FEE_DURATION();                               │
+│         PHASE_TWO_DURATION = rocketJoeFactory.PHASE_TWO_DURATION();         │
+│                                                                             │
+│         token = IERC20Metadata(_token);                                     │
+│         uint256 balance = token.balanceOf(address(this));                   │
+│                                                                             │
+│         tokenIncentivesPercent = _tokenIncentivesPercent;                   │
+│                                                                             │
+│         /// We do this math because `tokenIncentivesForUsers + tokenReserve │
+│ = tokenSent`                                                                │
+│         /// and `tokenIncentivesForUsers = tokenReserve * 0.05` (i.e.       │
+│ incentives are 5% of reserves for issuing).                                 │
+│         /// E.g. if issuer sends 105e18 tokens, `tokenReserve = 100e18` and │
+│ `tokenIncentives = 5e18`                                                    │
+│         tokenReserve = (balance * 1e18) / (1e18 + _tokenIncentivesPercent); │
+│         tokenIncentivesForUsers = balance - tokenReserve;                   │
+│         tokenIncentivesBalance = tokenIncentivesForUsers;                   │
+│                                                                             │
+│         floorPrice = _floorPrice;                                           │
+│                                                                             │
+│         maxWithdrawPenalty = _maxWithdrawPenalty;                           │
+│         fixedWithdrawPenalty = _fixedWithdrawPenalty;                       │
+│                                                                             │
+│         maxAllocation = _maxAllocation;                                     │
+│                                                                             │
+│         userTimelock = _userTimelock;                                       │
+│         issuerTimelock = _issuerTimelock;                                   │
+│         initialized = true;                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function createRJLaunchEvent(                                           │
+│         address _issuer,                                                    │
+│         uint256 _phaseOneStartTime,                                         │
+│         address _token,                                                     │
+│         uint256 _tokenAmount,                                               │
+│         uint256 _tokenIncentivesPercent,                                    │
+│         uint256 _floorPrice,                                                │
+│         uint256 _maxWithdrawPenalty,                                        │
+│         uint256 _fixedWithdrawPenalty,                                      │
+│         uint256 _maxAllocation,                                             │
+│         uint256 _userTimelock,                                              │
+│         uint256 _issuerTimelock                                             │
+│     ) external override returns (address) {                                 │
+│         require(                                                            │
+│             getRJLaunchEvent[_token] == address(0),                         │
+│             "RJFactory: token has already been issued"                      │
+│         );                                                                  │
+│         require(_issuer != address(0), "RJFactory: issuer can't be 0        │
+│ address");                                                                  │
+│         require(_token != address(0), "RJFactory: token can't be 0          │
+│ address");                                                                  │
+│         require(_token != wavax, "RJFactory: token can't be wavax");        │
+│         require(                                                            │
+│             _tokenAmount > 0,                                               │
+│             "RJFactory: token amount needs to be greater than 0"            │
+│         );                                                                  │
+│         require(                                                            │
+│             IJoeFactory(factory).getPair(_token, wavax) == address(0) ||    │
+│                 IJoePair(IJoeFactory(factory).getPair(_token, wavax))       │
+│                     .totalSupply() ==                                       │
+│                 0,                                                          │
+│             "RJFactory: liquid pair already exists"                         │
+│         );                                                                  │
+│                                                                             │
+│         address launchEvent = Clones.clone(eventImplementation);            │
+│                                                                             │
+│         // msg.sender needs to approve RocketJoeFactory                     │
+│         IERC20(_token).transferFrom(msg.sender, launchEvent, _tokenAmount); │
+│                                                                             │
+│         ILaunchEvent(payable(launchEvent)).initialize(                      │
+│             _issuer,                                                        │
+│             _phaseOneStartTime,                                             │
+│             _token,                                                         │
+│             _tokenIncentivesPercent,                                        │
+│             _floorPrice,                                                    │
+│             _maxWithdrawPenalty,                                            │
+│             _fixedWithdrawPenalty,                                          │
+│             _maxAllocation,                                                 │
+│             _userTimelock,                                                  │
+│             _issuerTimelock                                                 │
+│         );                                                                  │
+│                                                                             │
+│         getRJLaunchEvent[_token] = launchEvent;                             │
+│         isRJLaunchEvent = true;                                             │
+│         allRJLaunchEvents.push(launchEvent);                                │
+│                                                                             │
+│         _emitLaunchedEvent(_issuer, _token, _phaseOneStartTime);            │
+│                                                                             │
+│         return launchEvent;                                                 │
+│     }                                                                       │
+│     function initialize(                                                    │
+│         address _issuer,                                                    │
+│         uint256 _auctionStart,                                              │
+│         address _token,                                                     │
+│         uint256 _tokenIncentivesPercent,                                    │
+│         uint256 _floorPrice,                                                │
+│         uint256 _maxWithdrawPenalty,                                        │
+│         uint256 _fixedWithdrawPenalty,                                      │
+│         uint256 _maxAllocation,                                             │
+│         uint256 _userTimelock,                                              │
+│         uint256 _issuerTimelock                                             │
+│     ) external atPhase(Phase.NotStarted) {                                  │
+│         require(!initialized, "LaunchEvent: already initialized");          │
+│                                                                             │
+│         rocketJoeFactory = IRocketJoeFactory(msg.sender);                   │
+│         WAVAX = IWAVAX(rocketJoeFactory.wavax());                           │
+│         router = IJoeRouter02(rocketJoeFactory.router());                   │
+│         factory = IJoeFactory(rocketJoeFactory.factory());                  │
+│         rJoe = IRocketJoeToken(rocketJoeFactory.rJoe());                    │
+│         rJoePerAvax = rocketJoeFactory.rJoePerAvax();                       │
+│                                                                             │
+│         require(                                                            │
+│             _maxWithdrawPenalty <= 5e17,                                    │
+│             "LaunchEvent: maxWithdrawPenalty too big"                       │
+│         ); // 50%                                                           │
+│         require(                                                            │
+│             _fixedWithdrawPenalty <= 5e17,                                  │
+│             "LaunchEvent: fixedWithdrawPenalty too big"                     │
+│         ); // 50%                                                           │
+│         require(                                                            │
+│             _userTimelock <= 7 days,                                        │
+│             "LaunchEvent: can't lock user LP for more than 7 days"          │
+│         );                                                                  │
+│         require(                                                            │
+│             _issuerTimelock > _userTimelock,                                │
+│             "LaunchEvent: issuer can't withdraw before users"               │
+│         );                                                                  │
+│         require(                                                            │
+│             _auctionStart > block.timestamp,                                │
+│             "LaunchEvent: start of phase 1 cannot be in the past"           │
+│         );                                                                  │
+│                                                                             │
+│         issuer = _issuer;                                                   │
+│                                                                             │
+│         auctionStart = _auctionStart;                                       │
+│         PHASE_ONE_DURATION = rocketJoeFactory.PHASE_ONE_DURATION();         │
+│         PHASE_ONE_NO_FEE_DURATION =                                         │
+│ rocketJoeFactory.PHASE_ONE_NO_FEE_DURATION();                               │
+│         PHASE_TWO_DURATION = rocketJoeFactory.PHASE_TWO_DURATION();         │
+│                                                                             │
+│         token = IERC20Metadata(_token);                                     │
+│         uint256 balance = token.balanceOf(address(this));                   │
+│                                                                             │
+│         tokenIncentivesPercent = _tokenIncentivesPercent;                   │
+│                                                                             │
+│         /// We do this math because `tokenIncentivesForUsers + tokenReserve │
+│ = tokenSent`                                                                │
+│         /// and `tokenIncentivesForUsers = tokenReserve * 0.05` (i.e.       │
+│ incentives are 5% of reserves for issuing).                                 │
+│         /// E.g. if issuer sends 105e18 tokens, `tokenReserve = 100e18` and │
+│ `tokenIncentives = 5e18`                                                    │
+│         tokenReserve = (balance * 1e18) / (1e18 + _tokenIncentivesPercent); │
+│         tokenIncentivesForUsers = balance - tokenReserve;                   │
+│         tokenIncentivesBalance = tokenIncentivesForUsers;                   │
+│                                                                             │
+│         floorPrice = _floorPrice;                                           │
+│                                                                             │
+│         maxWithdrawPenalty = _maxWithdrawPenalty;                           │
+│         fixedWithdrawPenalty = _fixedWithdrawPenalty;                       │
+│                                                                             │
+│         maxAllocation = _maxAllocation;                                     │
+│                                                                             │
+│         userTimelock = _userTimelock;                                       │
+│         issuerTimelock = _issuerTimelock;                                   │
+│         initialized = true;                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function createPair() external isStopped(false)                         │
+│ atPhase(Phase.PhaseThree) {                                                 │
+│         (address wavaxAddress, address tokenAddress) = (                    │
+│             address(WAVAX),                                                 │
+│             address(token)                                                  │
+│         );                                                                  │
+│         require(                                                            │
+│             factory.getPair(wavaxAddress, tokenAddress) == address(0) ||    │
+│                 IJoePair(                                                   │
+│                     IJoeFactory(factory).getPair(wavaxAddress,              │
+│ tokenAddress)                                                               │
+│                 ).totalSupply() ==                                          │
+│                 0,                                                          │
+│             "LaunchEvent: liquid pair already exists"                       │
+│         );                                                                  │
+│         require(wavaxReserve > 0, "LaunchEvent: no wavax balance");         │
+│                                                                             │
+│         uint256 tokenAllocated = tokenReserve;                              │
+│                                                                             │
+│         // Adjust the amount of tokens sent to the pool if floor price not  │
+│ met                                                                         │
+│         if (                                                                │
+│             floorPrice > (wavaxReserve * 10**token.decimals()) /            │
+│ tokenAllocated                                                              │
+│         ) {                                                                 │
+│             tokenAllocated = (wavaxReserve * 10**token.decimals()) /        │
+│ floorPrice;                                                                 │
+│             tokenIncentivesForUsers =                                       │
+│                 (tokenIncentivesForUsers * tokenAllocated) /                │
+│                 tokenReserve;                                               │
+│             tokenIncentiveIssuerRefund =                                    │
+│                 tokenIncentivesBalance -                                    │
+│                 tokenIncentivesForUsers;                                    │
+│         }                                                                   │
+│                                                                             │
+│         WAVAX.approve(address(router), wavaxReserve);                       │
+│         token.approve(address(router), tokenAllocated);                     │
+│                                                                             │
+│         /// We can't trust the output cause of reflect tokens               │
+│         (, , lpSupply) = router.addLiquidity(                               │
+│             wavaxAddress, // tokenA                                         │
+│             tokenAddress, // tokenB                                         │
+│             wavaxReserve, // amountADesired                                 │
+│             tokenAllocated, // amountBDesired                               │
+│             wavaxReserve, // amountAMin                                     │
+│             tokenAllocated, // amountBMin                                   │
+│             address(this), // to                                            │
+│             block.timestamp // deadline                                     │
+│         );                                                                  │
+│                                                                             │
+│         pair = IJoePair(factory.getPair(tokenAddress, wavaxAddress));       │
+│         wavaxAllocated = wavaxReserve;                                      │
+│         wavaxReserve = 0;                                                   │
+│                                                                             │
+│         tokenReserve -= tokenAllocated;                                     │
+│                                                                             │
+│         emit LiquidityPoolCreated(                                          │
+│             address(pair),                                                  │
+│             tokenAddress,                                                   │
+│             wavaxAddress,                                                   │
+│             tokenAllocated,                                                 │
+│             wavaxAllocated                                                  │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function createPair() external isStopped(false)                         │
+│ atPhase(Phase.PhaseThree) {                                                 │
+│         (address wavaxAddress, address tokenAddress) = (                    │
+│             address(WAVAX),                                                 │
+│             address(token)                                                  │
+│         );                                                                  │
+│         require(                                                            │
+│             factory.getPair(wavaxAddress, tokenAddress) == address(0) ||    │
+│                 IJoePair(                                                   │
+│                     IJoeFactory(factory).getPair(wavaxAddress,              │
+│ tokenAddress)                                                               │
+│                 ).totalSupply() ==                                          │
+│                 0,                                                          │
+│             "LaunchEvent: liquid pair already exists"                       │
+│         );                                                                  │
+│         require(wavaxReserve > 0, "LaunchEvent: no wavax balance");         │
+│                                                                             │
+│         uint256 tokenAllocated = tokenReserve;                              │
+│                                                                             │
+│         // Adjust the amount of tokens sent to the pool if floor price not  │
+│ met                                                                         │
+│         if (                                                                │
+│             floorPrice > (wavaxReserve * 10**token.decimals()) /            │
+│ tokenAllocated                                                              │
+│         ) {                                                                 │
+│             tokenAllocated = (wavaxReserve * 10**token.decimals()) /        │
+│ floorPrice;                                                                 │
+│             tokenIncentivesForUsers =                                       │
+│                 (tokenIncentivesForUsers * tokenAllocated) /                │
+│                 tokenReserve;                                               │
+│             tokenIncentiveIssuerRefund =                                    │
+│                 tokenIncentivesBalance -                                    │
+│                 tokenIncentivesForUsers;                                    │
+│         }                                                                   │
+│                                                                             │
+│         WAVAX.approve(address(router), wavaxReserve);                       │
+│         token.approve(address(router), tokenAllocated);                     │
+│                                                                             │
+│         /// We can't trust the output cause of reflect tokens               │
+│         (, , lpSupply) = router.addLiquidity(                               │
+│             wavaxAddress, // tokenA                                         │
+│             tokenAddress, // tokenB                                         │
+│             wavaxReserve, // amountADesired                                 │
+│             tokenAllocated, // amountBDesired                               │
+│             wavaxReserve, // amountAMin                                     │
+│             tokenAllocated, // amountBMin                                   │
+│             address(this), // to                                            │
+│             block.timestamp // deadline                                     │
+│         );                                                                  │
+│                                                                             │
+│         pair = IJoePair(factory.getPair(tokenAddress, wavaxAddress));       │
+│         wavaxAllocated = wavaxReserve;                                      │
+│         wavaxReserve = 0;                                                   │
+│                                                                             │
+│         tokenReserve -= tokenAllocated;                                     │
+│                                                                             │
+│         emit LiquidityPoolCreated(                                          │
+│             address(pair),                                                  │
+│             tokenAddress,                                                   │
+│             wavaxAddress,                                                   │
+│             tokenAllocated,                                                 │
+│             wavaxAllocated                                                  │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function skim() external {                                              │
+│         address penaltyCollector = rocketJoeFactory.penaltyCollector();     │
+│                                                                             │
+│         uint256 excessToken = token.balanceOf(address(this)) -              │
+│             tokenReserve -                                                  │
+│             tokenIncentivesBalance;                                         │
+│         if (excessToken > 0) {                                              │
+│             token.transfer(penaltyCollector, excessToken);                  │
+│         }                                                                   │
+│                                                                             │
+│         uint256 excessWavax = WAVAX.balanceOf(address(this)) -              │
+│ wavaxReserve;                                                               │
+│         if (excessWavax > 0) {                                              │
+│             WAVAX.transfer(penaltyCollector, excessWavax);                  │
+│         }                                                                   │
+│                                                                             │
+│         uint256 excessAvax = address(this).balance;                         │
+│         if (excessAvax > 0) _safeTransferAVAX(penaltyCollector,             │
+│ excessAvax);                                                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function createRJLaunchEvent(                                           │
+│         address _issuer,                                                    │
+│         uint256 _phaseOneStartTime,                                         │
+│         address _token,                                                     │
+│         uint256 _tokenAmount,                                               │
+│         uint256 _tokenIncentivesPercent,                                    │
+│         uint256 _floorPrice,                                                │
+│         uint256 _maxWithdrawPenalty,                                        │
+│         uint256 _fixedWithdrawPenalty,                                      │
+│         uint256 _maxAllocation,                                             │
+│         uint256 _userTimelock,                                              │
+│         uint256 _issuerTimelock                                             │
+│     ) external override returns (address) {                                 │
+│         require(                                                            │
+│             getRJLaunchEvent[_token] == address(0),                         │
+│             "RJFactory: token has already been issued"                      │
+│         );                                                                  │
+│         require(_issuer != address(0), "RJFactory: issuer can't be 0        │
+│ address");                                                                  │
+│         require(_token != address(0), "RJFactory: token can't be 0          │
+│ address");                                                                  │
+│         require(_token != wavax, "RJFactory: token can't be wavax");        │
+│         require(                                                            │
+│             _tokenAmount > 0,                                               │
+│             "RJFactory: token amount needs to be greater than 0"            │
+│         );                                                                  │
+│         require(                                                            │
+│             IJoeFactory(factory).getPair(_token, wavax) == address(0) ||    │
+│                 IJoePair(IJoeFactory(factory).getPair(_token, wavax))       │
+│                     .totalSupply() ==                                       │
+│                 0,                                                          │
+│             "RJFactory: liquid pair already exists"                         │
+│         );                                                                  │
+│                                                                             │
+│         address launchEvent = Clones.clone(eventImplementation);            │
+│                                                                             │
+│         // msg.sender needs to approve RocketJoeFactory                     │
+│         IERC20(_token).transferFrom(msg.sender, launchEvent, _tokenAmount); │
+│                                                                             │
+│         ILaunchEvent(payable(launchEvent)).initialize(                      │
+│             _issuer,                                                        │
+│             _phaseOneStartTime,                                             │
+│             _token,                                                         │
+│             _tokenIncentivesPercent,                                        │
+│             _floorPrice,                                                    │
+│             _maxWithdrawPenalty,                                            │
+│             _fixedWithdrawPenalty,                                          │
+│             _maxAllocation,                                                 │
+│             _userTimelock,                                                  │
+│             _issuerTimelock                                                 │
+│         );                                                                  │
+│                                                                             │
+│         getRJLaunchEvent[_token] = launchEvent;                             │
+│         isRJLaunchEvent = true;                                             │
+│         allRJLaunchEvents.push(launchEvent);                                │
+│                                                                             │
+│         _emitLaunchedEvent(_issuer, _token, _phaseOneStartTime);            │
+│                                                                             │
+│         return launchEvent;                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function pendingRJoe(address _user) external view returns (uint256) {   │
+│         UserInfo storage user = userInfo[_user];                            │
+│         uint256 joeSupply = joe.balanceOf(address(this));                   │
+│         uint256 _accRJoePerShare = accRJoePerShare;                         │
+│                                                                             │
+│         if (block.timestamp > lastRewardTimestamp && joeSupply != 0) {      │
+│             uint256 multiplier = block.timestamp - lastRewardTimestamp;     │
+│             uint256 rJoeReward = multiplier * rJoePerSec;                   │
+│             _accRJoePerShare += (rJoeReward * PRECISION) / joeSupply;       │
+│         }                                                                   │
+│         return (user.amount * _accRJoePerShare) / PRECISION -               │
+│ user.rewardDebt;                                                            │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function updatePool() public {                                          │
+│         if (block.timestamp <= lastRewardTimestamp) {                       │
+│             return;                                                         │
+│         }                                                                   │
+│         uint256 joeSupply = joe.balanceOf(address(this));                   │
+│         if (joeSupply == 0) {                                               │
+│             lastRewardTimestamp = block.timestamp;                          │
+│             return;                                                         │
+│         }                                                                   │
+│         uint256 multiplier = block.timestamp - lastRewardTimestamp;         │
+│         uint256 rJoeReward = multiplier * rJoePerSec;                       │
+│         accRJoePerShare =                                                   │
+│             accRJoePerShare +                                               │
+│             (rJoeReward * PRECISION) /                                      │
+│             joeSupply;                                                      │
+│         lastRewardTimestamp = block.timestamp;                              │
+│                                                                             │
+│         rJoe.mint(address(this), rJoeReward);                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function deposit(uint256 _amount) external {                            │
+│         UserInfo storage user = userInfo;                                   │
+│                                                                             │
+│         updatePool();                                                       │
+│                                                                             │
+│         if (user.amount > 0) {                                              │
+│             uint256 pending = (user.amount * accRJoePerShare) /             │
+│                 PRECISION -                                                 │
+│                 user.rewardDebt;                                            │
+│             _safeRJoeTransfer(msg.sender, pending);                         │
+│         }                                                                   │
+│         user.amount = user.amount + _amount;                                │
+│         user.rewardDebt = (user.amount * accRJoePerShare) / PRECISION;      │
+│                                                                             │
+│         joe.safeTransferFrom(address(msg.sender), address(this), _amount);  │
+│         emit Deposit(msg.sender, _amount);                                  │
+│     }                                                                       │
+│     function updatePool() public {                                          │
+│         if (block.timestamp <= lastRewardTimestamp) {                       │
+│             return;                                                         │
+│         }                                                                   │
+│         uint256 joeSupply = joe.balanceOf(address(this));                   │
+│         if (joeSupply == 0) {                                               │
+│             lastRewardTimestamp = block.timestamp;                          │
+│             return;                                                         │
+│         }                                                                   │
+│         uint256 multiplier = block.timestamp - lastRewardTimestamp;         │
+│         uint256 rJoeReward = multiplier * rJoePerSec;                       │
+│         accRJoePerShare =                                                   │
+│             accRJoePerShare +                                               │
+│             (rJoeReward * PRECISION) /                                      │
+│             joeSupply;                                                      │
+│         lastRewardTimestamp = block.timestamp;                              │
+│                                                                             │
+│         rJoe.mint(address(this), rJoeReward);                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function withdraw(uint256 _amount) external {                           │
+│         UserInfo storage user = userInfo;                                   │
+│         require(                                                            │
+│             user.amount >= _amount,                                         │
+│             "RocketJoeStaking: withdraw amount exceeds balance"             │
+│         );                                                                  │
+│                                                                             │
+│         updatePool();                                                       │
+│                                                                             │
+│         uint256 pending = (user.amount * accRJoePerShare) /                 │
+│             PRECISION -                                                     │
+│             user.rewardDebt;                                                │
+│                                                                             │
+│         user.amount = user.amount - _amount;                                │
+│         user.rewardDebt = (user.amount * accRJoePerShare) / PRECISION;      │
+│                                                                             │
+│         _safeRJoeTransfer(msg.sender, pending);                             │
+│         joe.safeTransfer(address(msg.sender), _amount);                     │
+│         emit Withdraw(msg.sender, _amount);                                 │
+│     }                                                                       │
+│     function updatePool() public {                                          │
+│         if (block.timestamp <= lastRewardTimestamp) {                       │
+│             return;                                                         │
+│         }                                                                   │
+│         uint256 joeSupply = joe.balanceOf(address(this));                   │
+│         if (joeSupply == 0) {                                               │
+│             lastRewardTimestamp = block.timestamp;                          │
+│             return;                                                         │
+│         }                                                                   │
+│         uint256 multiplier = block.timestamp - lastRewardTimestamp;         │
+│         uint256 rJoeReward = multiplier * rJoePerSec;                       │
+│         accRJoePerShare =                                                   │
+│             accRJoePerShare +                                               │
+│             (rJoeReward * PRECISION) /                                      │
+│             joeSupply;                                                      │
+│         lastRewardTimestamp = block.timestamp;                              │
+│                                                                             │
+│         rJoe.mint(address(this), rJoeReward);                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _safeRJoeTransfer(address _to, uint256 _amount) internal {     │
+│         uint256 rJoeBal = rJoe.balanceOf(address(this));                    │
+│         if (_amount > rJoeBal) {                                            │
+│             rJoe.transfer(_to, rJoeBal);                                    │
+│         } else {                                                            │
+│             rJoe.transfer(_to, _amount);                                    │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function deposit(uint256 _amount) external {                            │
+│         UserInfo storage user = userInfo;                                   │
+│                                                                             │
+│         updatePool();                                                       │
+│                                                                             │
+│         if (user.amount > 0) {                                              │
+│             uint256 pending = (user.amount * accRJoePerShare) /             │
+│                 PRECISION -                                                 │
+│                 user.rewardDebt;                                            │
+│             _safeRJoeTransfer(msg.sender, pending);                         │
+│         }                                                                   │
+│         user.amount = user.amount + _amount;                                │
+│         user.rewardDebt = (user.amount * accRJoePerShare) / PRECISION;      │
+│                                                                             │
+│         joe.safeTransferFrom(address(msg.sender), address(this), _amount);  │
+│         emit Deposit(msg.sender, _amount);                                  │
+│     }                                                                       │
+│     function _safeRJoeTransfer(address _to, uint256 _amount) internal {     │
+│         uint256 rJoeBal = rJoe.balanceOf(address(this));                    │
+│         if (_amount > rJoeBal) {                                            │
+│             rJoe.transfer(_to, rJoeBal);                                    │
+│         } else {                                                            │
+│             rJoe.transfer(_to, _amount);                                    │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function withdraw(uint256 _amount) external {                           │
+│         UserInfo storage user = userInfo;                                   │
+│         require(                                                            │
+│             user.amount >= _amount,                                         │
+│             "RocketJoeStaking: withdraw amount exceeds balance"             │
+│         );                                                                  │
+│                                                                             │
+│         updatePool();                                                       │
+│                                                                             │
+│         uint256 pending = (user.amount * accRJoePerShare) /                 │
+│             PRECISION -                                                     │
+│             user.rewardDebt;                                                │
+│                                                                             │
+│         user.amount = user.amount - _amount;                                │
+│         user.rewardDebt = (user.amount * accRJoePerShare) / PRECISION;      │
+│                                                                             │
+│         _safeRJoeTransfer(msg.sender, pending);                             │
+│         joe.safeTransfer(address(msg.sender), _amount);                     │
+│         emit Withdraw(msg.sender, _amount);                                 │
+│     }                                                                       │
+│     function _safeRJoeTransfer(address _to, uint256 _amount) internal {     │
+│         uint256 rJoeBal = rJoe.balanceOf(address(this));                    │
+│         if (_amount > rJoeBal) {                                            │
+│             rJoe.transfer(_to, rJoeBal);                                    │
+│         } else {                                                            │
+│             rJoe.transfer(_to, _amount);                                    │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                  Summary                   
+┌──────────────────────┬───────────────────┐
+│ Key                  │ Value             │
+├──────────────────────┼───────────────────┤
+│ Files                │ 12                │
+│ Contracts            │ 12                │
+│ Functions            │ 23                │
+│ Lines of Code        │ 1710              │
+│ Used Time            │ 30.11765718460083 │
+│ Estimated Cost (USD) │ 0.009347          │
+└──────────────────────┴───────────────────┘

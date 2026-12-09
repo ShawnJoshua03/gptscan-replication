@@ -1,0 +1,217 @@
+model,project,status,llm_failures,seconds,tokens,candidates_before_static,candidates_after_static,tp,fp,fn,predicted,truth
+gpt-3.5-turbo (2023 sheet),5,clean,0,,,,,1,0,0,SP,SP
+gpt-3.5-turbo (2023 sheet),6,clean,0,,,,,0,1,0,UT,
+gpt-3.5-turbo (2023 sheet),10,clean,0,,,,,1,0,0,ANC,ANC
+gpt-3.5-turbo (2023 sheet),12,clean,0,,,,,1,1,0,FD FLP,FLP
+gpt-3.5-turbo (2023 sheet),13,clean,0,,,,,1,0,0,FR,FR
+gpt-3.5-turbo (2023 sheet),16,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),18,clean,0,,,,,1,0,0,WOI,WOI
+gpt-3.5-turbo (2023 sheet),21,clean,0,,,,,0,1,0,FD,
+gpt-3.5-turbo (2023 sheet),22,clean,0,,,,,1,0,0,UT,UT
+gpt-3.5-turbo (2023 sheet),23,clean,0,,,,,0,1,1,SP,FLP
+gpt-3.5-turbo (2023 sheet),24,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),25,clean,0,,,,,2,1,0,FD FLP FR,FLP FR
+gpt-3.5-turbo (2023 sheet),26,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),27,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),28,clean,0,,,,,1,1,0,FD FLP,FLP
+gpt-3.5-turbo (2023 sheet),30,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),31,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),34,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),36,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),37,clean,0,,,,,1,1,0,FLP WOI,FLP
+gpt-3.5-turbo (2023 sheet),39,clean,0,,,,,1,1,0,FLP UT,UT
+gpt-3.5-turbo (2023 sheet),41,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),43,clean,0,,,,,1,1,0,FLP WOI,WOI
+gpt-3.5-turbo (2023 sheet),44,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),45,clean,0,,,,,1,1,0,FLP WOI,WOI
+gpt-3.5-turbo (2023 sheet),47,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),49,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),52,clean,0,,,,,1,0,0,SP,SP
+gpt-3.5-turbo (2023 sheet),53,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),54,clean,0,,,,,1,0,0,UT,UT
+gpt-3.5-turbo (2023 sheet),56,clean,0,,,,,1,0,0,FD,FD
+gpt-3.5-turbo (2023 sheet),57,clean,0,,,,,1,0,0,FLP,FLP
+gpt-3.5-turbo (2023 sheet),59,clean,0,,,,,1,1,0,FLB FLP,FLB
+gpt-3.5-turbo (2023 sheet),61,clean,0,,,,,1,1,0,FD FLP,FD
+gpt-3.5-turbo (2023 sheet),64,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),67,clean,0,,,,,1,1,0,FLP WOI,FLP
+gpt-3.5-turbo (2023 sheet),68,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),69,clean,0,,,,,2,0,0,ANC FLB,ANC FLB
+gpt-3.5-turbo (2023 sheet),70,clean,0,,,,,3,1,1,FD FLP SP UT,FD FLP FR SP
+gpt-3.5-turbo (2023 sheet),71,clean,0,,,,,1,1,0,FD FLP,FD
+gpt-3.5-turbo (2023 sheet),75,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),76,clean,0,,,,,0,1,0,FLP,
+gpt-3.5-turbo (2023 sheet),77,clean,0,,,,,0,1,1,FLP,FD
+gpt-3.5-turbo (2023 sheet),78,clean,0,,,,,1,1,0,ANC FLP,FLP
+gpt-3.5-turbo (2023 sheet),79,clean,0,,,,,1,0,0,FLP,FLP
+gpt-3.5-turbo (2023 sheet),81,clean,0,,,,,1,1,0,FLP UT,FLP
+gpt-3.5-turbo (2023 sheet),83,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),89,clean,0,,,,,2,1,0,FD FLP SP,FD SP
+gpt-3.5-turbo (2023 sheet),94,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),98,clean,0,,,,,0,1,0,FLP,
+gpt-3.5-turbo (2023 sheet),100,clean,0,,,,,1,0,0,FD,FD
+gpt-3.5-turbo (2023 sheet),102,clean,0,,,,,1,0,0,FR,FR
+gpt-3.5-turbo (2023 sheet),103,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),104,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),105,clean,0,,,,,0,1,0,WOC,
+gpt-3.5-turbo (2023 sheet),106,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),107,clean,0,,,,,2,0,0,FD FLP,FD FLP
+gpt-3.5-turbo (2023 sheet),109,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),112,clean,0,,,,,1,1,0,FLP WOC,WOC
+gpt-3.5-turbo (2023 sheet),113,clean,0,,,,,0,1,0,UT,
+gpt-3.5-turbo (2023 sheet),114,clean,0,,,,,0,0,1,,FD
+gpt-3.5-turbo (2023 sheet),115,clean,0,,,,,0,1,0,FLP,
+gpt-3.5-turbo (2023 sheet),122,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),123,clean,0,,,,,0,2,0,FD WOI,
+gpt-3.5-turbo (2023 sheet),124,clean,0,,,,,1,1,0,FLP SP,FLP
+gpt-3.5-turbo (2023 sheet),131,clean,0,,,,,1,0,1,FLP,FLP SP
+gpt-3.5-turbo (2023 sheet),143,clean,0,,,,,2,0,1,FLP UT,FLP FR UT
+gpt-3.5-turbo (2023 sheet),145,clean,0,,,,,1,0,0,ANC,ANC
+gpt-3.5-turbo (2023 sheet),190,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),191,clean,0,,,,,0,0,0,,
+gpt-3.5-turbo (2023 sheet),192,clean,0,,,,,0,1,0,WOI,
+gpt-3.5-turbo (2023 sheet),193,clean,0,,,,,0,1,2,FLP,FD SP
+gpt-4.1-mini,5,clean,0,367.4,97885,53,41,1,2,0,FLP FLV SP,SP
+gpt-4.1-mini,6,clean,0,13.5,1675,0,0,0,0,0,,
+gpt-4.1-mini,10,clean,0,20.2,6226,2,2,1,0,0,ANC,ANC
+gpt-4.1-mini,12,clean,0,77.7,27255,5,4,1,0,0,FLP,FLP
+gpt-4.1-mini,13,clean,0,65.9,20298,6,0,0,0,1,,FR
+gpt-4.1-mini,16,clean,0,38.0,12805,7,2,0,1,0,FLP,
+gpt-4.1-mini,18,clean,0,89.9,21525,13,8,1,1,0,FLP WOI,WOI
+gpt-4.1-mini,21,clean,0,111.6,24470,12,7,0,1,0,FLP,
+gpt-4.1-mini,22,clean,0,48.1,25679,4,0,0,0,1,,UT
+gpt-4.1-mini,23,clean,0,225.7,105270,14,4,1,1,0,FLP SP,FLP
+gpt-4.1-mini,24,clean,0,57.4,11262,12,5,0,1,0,FLP,
+gpt-4.1-mini,25,clean,0,144.9,40224,26,23,1,0,1,FLP,FLP FR
+gpt-4.1-mini,26,clean,0,50.3,22305,6,1,0,1,0,WOI,
+gpt-4.1-mini,27,clean,0,12.3,3804,0,0,0,0,0,,
+gpt-4.1-mini,28,clean,0,114.3,31510,8,4,1,0,0,FLP,FLP
+gpt-4.1-mini,30,clean,0,197.0,59860,28,21,0,1,0,FLP,
+gpt-4.1-mini,31,clean,0,167.6,51863,13,8,0,1,0,FLP,
+gpt-4.1-mini,34,clean,0,42.8,9970,1,0,0,0,0,,
+gpt-4.1-mini,36,clean,0,29.3,4290,1,1,0,1,0,FLP,
+gpt-4.1-mini,37,clean,0,217.0,60169,27,20,1,0,0,FLP,FLP
+gpt-4.1-mini,39,clean,0,351.7,91459,58,28,1,1,0,FLP UT,UT
+gpt-4.1-mini,41,clean,0,20.8,3764,0,0,0,0,0,,
+gpt-4.1-mini,43,clean,0,102.6,33684,11,4,0,1,1,FLP,WOI
+gpt-4.1-mini,44,clean,0,20.0,1762,0,0,0,0,0,,
+gpt-4.1-mini,45,clean,0,147.3,47555,13,8,1,1,0,FLP WOI,WOI
+gpt-4.1-mini,47,clean,0,17.0,395,0,0,0,0,0,,
+gpt-4.1-mini,49,clean,0,27.1,8534,2,1,0,1,0,FLP,
+gpt-4.1-mini,52,clean,0,175.1,46699,31,19,1,1,0,FLP SP,SP
+gpt-4.1-mini,53,clean,0,36.0,6126,0,0,0,0,0,,
+gpt-4.1-mini,54,clean,0,20.6,8154,1,0,0,0,1,,UT
+gpt-4.1-mini,56,clean,0,466.5,119161,46,37,0,1,1,FLP,FD
+gpt-4.1-mini,57,clean,0,94.7,18784,16,9,1,0,0,FLP,FLP
+gpt-4.1-mini,59,clean,0,147.1,34050,15,11,1,1,0,FLB FLP,FLB
+gpt-4.1-mini,61,clean,0,497.9,131738,63,50,0,1,1,FLP,FD
+gpt-4.1-mini,64,clean,0,107.0,23530,1,0,0,0,0,,
+gpt-4.1-mini,67,clean,0,11.2,2302,2,0,0,0,1,,FLP
+gpt-4.1-mini,68,clean,0,114.3,40052,10,7,0,1,0,FLP,
+gpt-4.1-mini,69,clean,0,249.6,69169,31,7,2,1,0,ANC FLB FLP,ANC FLB
+gpt-4.1-mini,70,clean,0,358.8,112604,61,30,2,0,2,FLP SP,FD FLP FR SP
+gpt-4.1-mini,71,clean,0,202.5,53585,24,15,0,1,1,FLP,FD
+gpt-4.1-mini,75,clean,0,25.1,9116,0,0,0,0,0,,
+gpt-4.1-mini,76,clean,0,48.5,13912,1,1,0,1,0,FLP,
+gpt-4.1-mini,77,clean,0,91.2,66106,17,0,0,0,1,,FD
+gpt-4.1-mini,78,clean,0,340.7,134098,54,44,1,0,0,FLP,FLP
+gpt-4.1-mini,79,clean,0,30.1,6203,0,0,0,0,1,,FLP
+gpt-4.1-mini,81,clean,0,49.3,14647,6,3,1,0,0,FLP,FLP
+gpt-4.1-mini,83,clean,0,72.5,18972,8,4,0,1,0,FLP,
+gpt-4.1-mini,89,clean,0,107.8,33952,17,7,1,1,1,FLP SP,FD SP
+gpt-4.1-mini,94,clean,0,20.4,1083,0,0,0,0,0,,
+gpt-4.1-mini,98,clean,0,13.3,8202,0,0,0,0,0,,
+gpt-4.1-mini,100,clean,0,35.2,6740,4,3,0,1,1,FLP,FD
+gpt-4.1-mini,102,clean,0,44.7,12569,1,0,0,0,1,,FR
+gpt-4.1-mini,103,clean,0,16.8,282,0,0,0,0,0,,
+gpt-4.1-mini,104,clean,0,11.5,2686,0,0,0,0,0,,
+gpt-4.1-mini,105,clean,0,49.8,27115,2,0,0,0,0,,
+gpt-4.1-mini,106,clean,0,15.6,6772,1,1,0,1,0,WOI,
+gpt-4.1-mini,107,clean,0,119.2,37592,17,8,1,0,1,FLP,FD FLP
+gpt-4.1-mini,109,clean,0,12.0,1843,0,0,0,0,0,,
+gpt-4.1-mini,112,clean,0,334.4,121290,47,19,1,1,0,FLP WOC,WOC
+gpt-4.1-mini,113,clean,0,99.3,51299,7,6,0,2,0,FLP WOI,
+gpt-4.1-mini,114,clean,0,23.8,4959,5,4,0,1,1,FLP,FD
+gpt-4.1-mini,115,clean,0,221.4,81635,20,5,0,1,0,FLP,
+gpt-4.1-mini,122,clean,0,46.7,14473,0,0,0,0,0,,
+gpt-4.1-mini,123,clean,0,240.5,90512,12,4,0,3,0,FLP FLV WOI,
+gpt-4.1-mini,124,clean,0,1122.7,490533,124,91,1,1,0,FLP SP,FLP
+gpt-4.1-mini,131,clean,0,354.2,127050,52,22,1,1,1,FLP WOI,FLP SP
+gpt-4.1-mini,143,clean,0,168.6,125413,11,5,1,0,2,FLP,FLP FR UT
+gpt-4.1-mini,145,clean,0,31.9,3683,2,1,1,0,0,ANC,ANC
+gpt-4.1-mini,190,clean,0,636.9,244076,82,43,0,3,0,FLP FLV WOI,
+gpt-4.1-mini,191,clean,0,2.0,0,0,0,0,0,0,,
+gpt-4.1-mini,192,clean,0,91.1,33721,6,1,0,1,0,WOI,
+gpt-4.1-mini,193,clean,0,123.5,37240,16,9,0,1,2,FLP,FD SP
+gpt-4o-mini,5,clean,0,336.1,94320,50,39,1,2,0,FLP FLV SP,SP
+gpt-4o-mini,6,clean,0,10.1,1370,0,0,0,0,0,,
+gpt-4o-mini,10,clean,0,16.4,5879,1,1,1,0,0,ANC,ANC
+gpt-4o-mini,12,clean,0,80.3,24710,7,5,1,0,0,FLP,FLP
+gpt-4o-mini,13,clean,0,57.4,13379,3,1,0,1,1,WOI,FR
+gpt-4o-mini,16,clean,0,29.9,10284,5,0,0,0,0,,
+gpt-4o-mini,18,clean,0,72.2,21190,10,2,1,1,0,FLP WOI,WOI
+gpt-4o-mini,21,clean,0,105.4,25959,10,2,0,1,0,FLP,
+gpt-4o-mini,22,clean,0,29.6,12495,3,2,1,0,0,UT,UT
+gpt-4o-mini,23,clean,0,192.5,82475,7,6,1,0,0,FLP,FLP
+gpt-4o-mini,24,clean,0,49.3,12353,13,1,0,1,0,WOI,
+gpt-4o-mini,25,clean,0,131.6,36514,23,17,1,1,1,FLP WOI,FLP FR
+gpt-4o-mini,26,clean,0,27.6,14673,2,1,0,1,0,WOI,
+gpt-4o-mini,27,clean,0,14.8,6669,1,0,0,0,0,,
+gpt-4o-mini,28,clean,0,114.4,33068,9,6,1,0,0,FLP,FLP
+gpt-4o-mini,30,clean,0,188.8,62709,31,8,0,2,0,FLP WOI,
+gpt-4o-mini,31,clean,0,133.8,41077,8,0,0,0,0,,
+gpt-4o-mini,34,clean,0,47.2,14788,4,1,0,1,0,WOI,
+gpt-4o-mini,36,clean,0,19.1,5591,0,0,0,0,0,,
+gpt-4o-mini,37,clean,0,198.7,58293,30,17,1,0,0,FLP,FLP
+gpt-4o-mini,39,clean,0,305.9,92160,56,5,1,0,0,UT,UT
+gpt-4o-mini,41,clean,0,19.4,6136,0,0,0,0,0,,
+gpt-4o-mini,43,clean,0,56.5,19329,5,0,0,0,1,,WOI
+gpt-4o-mini,44,clean,0,17.4,1766,0,0,0,0,0,,
+gpt-4o-mini,45,clean,0,152.9,41921,14,5,0,1,1,FLP,WOI
+gpt-4o-mini,47,clean,0,18.3,395,0,0,0,0,0,,
+gpt-4o-mini,49,clean,0,27.3,8219,1,1,0,1,0,FLP,
+gpt-4o-mini,52,clean,0,145.6,43444,27,10,1,1,0,FLP SP,SP
+gpt-4o-mini,53,clean,0,34.0,6376,0,0,0,0,0,,
+gpt-4o-mini,54,clean,0,20.0,7911,1,1,0,1,1,FLP,UT
+gpt-4o-mini,56,clean,0,445.0,124521,52,13,0,2,1,FLP WOI,FD
+gpt-4o-mini,57,clean,0,65.5,21164,16,4,1,0,0,FLP,FLP
+gpt-4o-mini,59,clean,0,179.5,38431,19,11,1,1,0,FLB FLP,FLB
+gpt-4o-mini,61,clean,0,551.6,137748,66,13,0,3,1,FLP UT WOI,FD
+gpt-4o-mini,64,clean,0,109.6,29980,4,1,0,1,0,WOI,
+gpt-4o-mini,67,clean,0,16.9,2327,2,0,0,0,1,,FLP
+gpt-4o-mini,68,clean,0,111.1,40869,12,10,0,1,0,FLP,
+gpt-4o-mini,69,clean,0,256.4,62189,25,6,1,0,1,FLB,ANC FLB
+gpt-4o-mini,70,clean,0,306.0,89957,43,21,2,2,2,FLP SP UT WOI,FD FLP FR SP
+gpt-4o-mini,71,clean,0,215.5,52201,24,10,0,1,1,FLP,FD
+gpt-4o-mini,75,clean,0,25.7,6763,0,0,0,0,0,,
+gpt-4o-mini,76,clean,0,44.4,11198,0,0,0,0,0,,
+gpt-4o-mini,77,clean,0,45.1,24314,6,0,0,0,1,,FD
+gpt-4o-mini,78,clean,0,306.7,117183,45,11,1,2,0,FLP SP UT,FLP
+gpt-4o-mini,79,clean,0,30.6,8050,1,0,0,0,1,,FLP
+gpt-4o-mini,81,clean,0,44.7,12307,4,0,0,0,1,,FLP
+gpt-4o-mini,83,clean,0,64.0,18115,6,2,0,2,0,FLP WOI,
+gpt-4o-mini,89,clean,0,117.8,37715,24,11,1,1,1,FLP SP,FD SP
+gpt-4o-mini,94,clean,0,18.9,1789,0,0,0,0,0,,
+gpt-4o-mini,98,clean,0,12.0,5978,0,0,0,0,0,,
+gpt-4o-mini,100,clean,0,34.6,7880,4,2,0,2,1,FLP WOI,FD
+gpt-4o-mini,102,clean,0,48.9,14621,3,0,0,0,1,,FR
+gpt-4o-mini,103,clean,0,18.0,282,0,0,0,0,0,,
+gpt-4o-mini,104,clean,0,12.6,3007,0,0,0,0,0,,
+gpt-4o-mini,105,clean,0,48.0,25105,3,0,0,0,0,,
+gpt-4o-mini,106,clean,0,18.9,4976,2,0,0,0,0,,
+gpt-4o-mini,107,clean,0,93.3,28612,12,4,1,0,1,FLP,FD FLP
+gpt-4o-mini,109,clean,0,14.3,1851,0,0,0,0,0,,
+gpt-4o-mini,112,clean,0,364.4,132725,67,10,1,1,0,FLP WOC,WOC
+gpt-4o-mini,113,clean,0,84.8,40346,8,3,0,2,0,UT WOI,
+gpt-4o-mini,114,clean,0,18.2,4742,4,0,0,0,1,,FD
+gpt-4o-mini,115,clean,0,202.8,79172,16,1,0,1,0,FLP,
+gpt-4o-mini,122,clean,0,44.1,15361,2,2,0,1,0,UT,
+gpt-4o-mini,123,clean,0,248.6,97925,24,11,0,3,0,FLP FLV WOI,
+gpt-4o-mini,124,clean,0,1295.2,594219,146,46,1,2,0,FLP SP WOI,FLP
+gpt-4o-mini,131,clean,0,403.2,144503,77,15,1,0,1,FLP,FLP SP
+gpt-4o-mini,143,clean,0,122.1,87373,4,3,1,0,2,UT,FLP FR UT
+gpt-4o-mini,145,clean,0,26.2,3063,0,0,0,0,1,,ANC
+gpt-4o-mini,190,clean,0,567.4,225939,80,41,0,4,0,ANC FLP FLV WOI,
+gpt-4o-mini,191,clean,0,2.2,0,0,0,0,0,0,,
+gpt-4o-mini,192,clean,0,90.1,34229,7,0,0,0,0,,
+gpt-4o-mini,193,clean,0,119.7,39478,23,17,0,2,2,FLP UT,FD SP

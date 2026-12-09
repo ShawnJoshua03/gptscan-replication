@@ -1,0 +1,61 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "insecure-buying-behavior",
+            "severity": "HIGH",
+            "title": "MWE-202: Insecure Token Buying Behavior",
+            "description": "Buying tokens via swap or AMM can be manipulated to cause sandwich attacks.",
+            "recommendation": "Do not use swap or AMM to buy tokens.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 496
+                        },
+                        "end": {
+                            "line": 511
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "insecure-buying-behavior",
+            "severity": "HIGH",
+            "title": "MWE-202: Insecure Token Buying Behavior",
+            "description": "Buying tokens via swap or AMM can be manipulated to cause sandwich attacks.",
+            "recommendation": "Do not use swap or AMM to buy tokens.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 496
+                        },
+                        "end": {
+                            "line": 511
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\69\\nftx-protocol-v2\\contracts\\solidity\\NFTXMarketplaceZap.sol",
+                    "range": {
+                        "start": {
+                            "line": 316
+                        },
+                        "end": {
+                            "line": 339
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

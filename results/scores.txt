@@ -1,0 +1,17 @@
+72 projects, 49 (project,type) bugs
+
+2023 sheet (all projects)    TP=41  FP=30  FN=8   P=57.75% R=83.67% F1=68.33%
+
+runs\gpt-4o-mini\run1  clean=72/72
+  2023 sheet (same projects)   TP=41  FP=30  FN=8   P=57.75% R=83.67% F1=68.33%
+  this run                     TP=23  FP=49  FN=26  P=31.94% R=46.94% F1=38.02%
+  NEEDS_TRIAGE (37): 5:FLP 5:FLV 13:WOI 18:FLP 21:FLP 24:WOI 25:WOI 26:WOI 30:FLP 30:WOI 34:WOI 49:FLP 52:FLP 54:FLP 56:FLP 56:WOI 61:UT 61:WOI 64:WOI 68:FLP 70:WOI 78:UT 78:SP 83:FLP 83:WOI 100:FLP 100:WOI 113:WOI 122:UT 123:FLP 123:FLV 124:WOI 190:ANC 190:FLP 190:FLV 190:WOI 193:UT
+  376076 LOC, 158.3 min, 25.3 s/kLOC, 8598 tokens/kLOC, 3233661 tokens total
+  static check: 1152 -> 399 candidates (65% removed)
+
+runs\gpt-4.1-mini\run1  clean=72/72
+  2023 sheet (same projects)   TP=41  FP=30  FN=8   P=57.75% R=83.67% F1=68.33%
+  this run                     TP=26  FP=42  FN=23  P=38.24% R=53.06% F1=44.44%
+  NEEDS_TRIAGE (27): 5:FLP 5:FLV 16:FLP 18:FLP 21:FLP 24:FLP 26:WOI 30:FLP 31:FLP 36:FLP 49:FLP 52:FLP 56:FLP 68:FLP 69:FLP 83:FLP 100:FLP 106:WOI 113:FLP 113:WOI 114:FLP 123:FLP 123:FLV 131:WOI 190:FLP 190:FLV 190:WOI
+  376076 LOC, 164.3 min, 26.2 s/kLOC, 8826 tokens/kLOC, 3319226 tokens total
+  static check: 1135 -> 658 candidates (42% removed)
