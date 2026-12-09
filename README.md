@@ -53,7 +53,7 @@ patches/windows/sha3.py  stand-in for pysha3, which does not build on Windows
 scripts/run_batch.py     run GPTScan over all Web3Bugs projects for one model
 scripts/score_run.py     score runs against the authors' labels
 scripts/list_projects.py list the 72 labelled project ids
-runs/<model>/run1/       raw results: per-project JSON, metadata, logs, summary.jsonl
+runs/<model>/run{1,2}/   raw results: per-project JSON, metadata, logs, summary.jsonl
 results/                 scores and the report
 ```
 
@@ -103,7 +103,7 @@ A predicted type that is not in truth(p), and was not a 2023 false positive eith
 
 - **No multi-file builds.** GPTScan compiles single-file projects itself. Multi-file (Hardhat/Truffle/Foundry) projects need their npm dependencies installed and built first. Without that, falcon is not initialised, and 3 static checks (`find_data_dependency`, `first_deposit_check`, `is_arg_taint`) answer "no bug". This is upstream's own behaviour on a compile failure, and it can lower recall. An earlier Linux attempt built 55 of 72 projects, but it needed many per-project fixes and could not be carried over in time.
 - **Baseline is not a fresh run**: see above.
-- **One run per model**, so small differences may be noise.
+- **Two runs per model**, not three. The runs agree within 2 points on every metric.
 - **Type-level scoring** counts a correct bug type in the wrong function as a hit.
 - GPTScan skips any path containing `external`, `openzeppelin`, `uniswap`, etc. by design (upstream README). The paper's runs had the same blind spot.
 - Single-file projects with a caret pragma (`^0.8.0`) compile with the newest patch version of that minor line.
