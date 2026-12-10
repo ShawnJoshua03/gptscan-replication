@@ -6,7 +6,7 @@ A replication of **GPTScan** with newer models: Y. Sun et al., *"GPTScan: Detect
 
 Course project by Shawn Lasrado, December 2026.
 
-**Report:** [results/report.pdf](results/report.pdf) (3 pages) · **Paper:** [arXiv:2308.03314](https://arxiv.org/abs/2308.03314) ([PDF](https://arxiv.org/pdf/2308.03314)) · **Original code:** [GPTScan/GPTScan](https://github.com/GPTScan/GPTScan)
+**Video:** [15-minute presentation](https://youtu.be/ZybXAn20j34) · **Report:** [results/report.pdf](results/report.pdf) (3 pages) · **Paper:** [arXiv:2308.03314](https://arxiv.org/abs/2308.03314) ([PDF](https://arxiv.org/pdf/2308.03314)) · **Original code:** [GPTScan/GPTScan](https://github.com/GPTScan/GPTScan)
 
 ## Why an exact replication is no longer possible
 
