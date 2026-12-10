@@ -6,6 +6,8 @@ A replication of **GPTScan** with newer models: Y. Sun et al., *"GPTScan: Detect
 
 Course project by Shawn Lasrado, December 2026.
 
+**Report:** [results/report.pdf](results/report.pdf) (3 pages) · **Paper:** [arXiv:2308.03314](https://arxiv.org/abs/2308.03314) ([PDF](https://arxiv.org/pdf/2308.03314)) · **Original code:** [GPTScan/GPTScan](https://github.com/GPTScan/GPTScan)
+
 ## Why an exact replication is no longer possible
 
 GPTScan was built and tuned for `gpt-3.5-turbo`. OpenAI has since retired that model, so the paper's configuration can no longer be run by anyone. Most design choices in this project follow from that:
