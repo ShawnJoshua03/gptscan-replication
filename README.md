@@ -6,7 +6,7 @@ A replication of **GPTScan** with newer models: Y. Sun et al., *"GPTScan: Detect
 
 Course project by Shawn Lasrado, December 2026.
 
-**Video:** [15-minute presentation](https://youtu.be/ZybXAn20j34) · **Report:** [results/report.pdf](results/report.pdf) (3 pages) · **Paper:** [arXiv:2308.03314](https://arxiv.org/abs/2308.03314) ([PDF](https://arxiv.org/pdf/2308.03314)) · **Original code:** [GPTScan/GPTScan](https://github.com/GPTScan/GPTScan)
+**Video:** [15-minute presentation](https://youtu.be/ZybXAn20j34) · **Slides:** [results/slides.pdf](results/slides.pdf) · **Report:** [results/report.pdf](results/report.pdf) (3 pages) · **Paper:** [arXiv:2308.03314](https://arxiv.org/abs/2308.03314) ([PDF](https://arxiv.org/pdf/2308.03314)) · **Original code:** [GPTScan/GPTScan](https://github.com/GPTScan/GPTScan)
 
 ## Why an exact replication is no longer possible
 
@@ -77,7 +77,7 @@ scripts/score_run.py     score runs against the authors' labels
 scripts/list_projects.py list the 72 labelled project ids
 data/                    the authors' label sheet (see "How results are scored")
 runs/<model>/run{1,2,3}/ raw results: per-project JSON, metadata, logs, summary.jsonl
-results/                 scores and the report
+results/                 scores, report and slides
 ```
 
 ## How to reproduce
