@@ -2,15 +2,26 @@
 
 A replication of **GPTScan** with newer models: Y. Sun et al., *"GPTScan: Detecting Logic Vulnerabilities in Smart Contracts by Combining GPT with Program Analysis,"* ICSE 2024 ([arXiv:2308.03314](https://arxiv.org/abs/2308.03314), [code](https://github.com/GPTScan/GPTScan)).
 
-**Project type:** replication with improvements. The improvement is swapping the 2023 `gpt-3.5-turbo` for newer low-cost models.
+**Project type:** replication with improvements: newer low-cost models in place of the retired `gpt-3.5-turbo`, and an explain-then-answer prompt.
 
 Course project by Shawn Lasrado, December 2026.
+
+## Why an exact replication is no longer possible
+
+GPTScan was built and tuned for `gpt-3.5-turbo`. OpenAI has since retired that model, so the paper's configuration can no longer be run by anyone. This one fact drove most of the design choices in this project:
+
+- **Baseline.** The authors' published per-project result sheet is the only GPT-3.5 run that still exists, so it is the baseline.
+- **Dataset.** That sheet covers Web3Bugs, so Web3Bugs is the dataset where a like-for-like comparison is possible.
+- **Scoring.** The sheet lists bug *types* per project, not code locations, so results are scored per (project, type). The scorer is checked by scoring the sheet itself: it lands within 0.6 points of the paper.
+- **Models.** The question becomes whether GPTScan holds up with the models that replaced GPT-3.5 at a similar price: `gpt-4o-mini` and `gpt-4.1-mini`.
+- **Prompt.** GPTScan's prompts and yes/no parsing were written for GPT-3.5. The explain-then-answer option tests whether a prompt suited to newer models recovers what was lost.
+- **Repeated runs.** With no original run to repeat, the new models are run three times each, so a real gap can be told apart from run-to-run noise.
 
 ## Which experiments were reproduced
 
 | Paper experiment | Status | Notes |
 |---|---|---|
-| Precision / recall on **Web3Bugs** | **Reproduced with newer models** | `gpt-3.5-turbo` is retired on the OpenAI API, so the GPT-3.5 baseline is the authors' published per-project result sheet. It was re-scored here, and matches the paper within 0.6 points. |
+| Precision / recall on **Web3Bugs** | **Reproduced with newer models** | `gpt-3.5-turbo` is retired (see above), so the GPT-3.5 baseline is the authors' published per-project result sheet. It was re-scored here, and matches the paper within 0.6 points. |
 | False positives removed by the static check | Partially reproduced | Measured from GPTScan's own metadata. Only single-file projects compiled, so 3 of the falcon-based checks were off for multi-file projects. |
 | Time and cost per 1,000 lines | **Reproduced** | Measured from GPTScan's metadata and token counts. |
 | Repeated runs per setup | **Done** | 3 full runs per model. Standard deviation is at most 1.23 points on every metric. |
