@@ -90,7 +90,9 @@ python scripts/score_run.py runs/gpt-4o-mini/run* runs/gpt-4.1-mini/run* runs/*-
 
 **To rerun everything:**
 
-Prerequisites: `git`, [`uv`](https://docs.astral.sh/uv/), Java 17+, Python 3 (any version, for the scripts), `curl`, and an OpenAI API key with a few dollars of credit.
+**An OpenAI API key is required for real runs.** Each full 72-project run costs about $0.50–$1.70 at OpenAI list prices. Scoring the committed results and `--dry-run` need no key.
+
+Prerequisites: `git`, [`uv`](https://docs.astral.sh/uv/), Java 17+, Python 3 (any version, for the scripts), `curl`, and your own OpenAI API key with a few dollars of credit.
 
 ```bash
 bash setup.sh                                   # ~10 min, ~1 GB
