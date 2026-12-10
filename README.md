@@ -8,7 +8,7 @@ Course project by Shawn Lasrado, December 2026.
 
 ## Why an exact replication is no longer possible
 
-GPTScan was built and tuned for `gpt-3.5-turbo`. OpenAI has since retired that model, so the paper's configuration can no longer be run by anyone. This one fact drove most of the design choices in this project:
+GPTScan was built and tuned for `gpt-3.5-turbo`. OpenAI has since retired that model, so the paper's configuration can no longer be run by anyone. Most design choices in this project follow from that:
 
 - **Baseline.** The authors' published per-project result sheet is the only GPT-3.5 run that still exists, so it is the baseline.
 - **Dataset.** That sheet covers Web3Bugs, so Web3Bugs is the dataset where a like-for-like comparison is possible.
@@ -22,7 +22,7 @@ GPTScan was built and tuned for `gpt-3.5-turbo`. OpenAI has since retired that m
 | Paper experiment | Status | Notes |
 |---|---|---|
 | Precision / recall on **Web3Bugs** | **Reproduced with newer models** | `gpt-3.5-turbo` is retired (see above), so the GPT-3.5 baseline is the authors' published per-project result sheet. It was re-scored here, and matches the paper within 0.6 points. |
-| False positives removed by the static check | Partially reproduced | Measured from GPTScan's own metadata. Only single-file projects compiled, so 3 of the falcon-based checks were off for multi-file projects. |
+| False positives removed by the static check | Partially reproduced | Measured from GPTScan's own metadata. Only one project compiled, so 3 of the falcon-based checks were off for the other 71. |
 | Time and cost per 1,000 lines | **Reproduced** | Measured from GPTScan's metadata and token counts. |
 | Repeated runs per setup | **Done** | 3 full runs per model. Standard deviation is at most 1.23 points on every metric. |
 | "Explain, then answer" prompt change | **Done (improvement)** | One full run per model with `--prompt explain`. Recall +8 to +9 points, precision level. |
@@ -52,7 +52,7 @@ Any two runs of the same model share 87–88% (gpt-4o-mini) and 90–94% (gpt-4.
 
 Only one of the 72 projects compiled in these runs, and it has no labelled bugs. GPTScan's first-deposit check returns "no bug" when a project is not compiled. As a result, neither new model reported a first-deposit (FD) bug, while the 2023 run found 7 of 10. Leaving FD out of the scoring for all setups gives recall of 87.18% (2023), 58.97% (gpt-4o-mini) and 66.67% (gpt-4.1-mini).
 
-Both newer models score below the 2023 run on precision and on recall. 37 (gpt-4o-mini) and 27 (gpt-4.1-mini) reported bug types were never flagged in 2023. They are counted as false positives here and are listed under `NEEDS_TRIAGE` in `results/scores.txt`.
+Both newer models score below the 2023 run on precision and on recall. In run 1, 37 (gpt-4o-mini) and 27 (gpt-4.1-mini) reported bug types were never flagged in 2023. They are counted as false positives here and are listed under `NEEDS_TRIAGE` in `results/scores.txt`.
 
 | Model | Static check: candidates before → after | Seconds / kLOC | Tokens / kLOC | Cost, full run | $ / kLOC |
 |---|---|---|---|---|---|
@@ -62,7 +62,7 @@ Both newer models score below the 2023 run on precision and on recall. 37 (gpt-4
 | gpt-4o-mini, explain | 1,232 → 422 (66% removed) | 24.5 | 9,282 | $0.65 | 0.0017 |
 | gpt-4.1-mini, explain | 1,181 → 680 (42% removed) | 23.1 | 9,442 | $1.71 | 0.0045 |
 
-Time is GPTScan's own per-project clock, including API waits, with 5 projects in parallel. Cost is the token counts × OpenAI list price ($0.15/$0.60 and $0.40/$1.60 per 1M input/output tokens). Tokens are counted with GPTScan's GPT-3.5 tokenizer, so they are approximate. Per-project results for all three are in [`results/project_results.csv`](results/project_results.csv).
+Time is GPTScan's own per-project clock, including API waits, with 5 projects in parallel. Cost is the token counts × OpenAI list price ($0.15/$0.60 and $0.40/$1.60 per 1M input/output tokens). Tokens are counted with GPTScan's GPT-3.5 tokenizer, so they are approximate. Per-project results (2023 sheet and run 1 of each model) are in [`results/project_results.csv`](results/project_results.csv). Default-prompt rows in this table are run 1.
 
 ## Repository layout
 
@@ -101,7 +101,7 @@ echo "sk-..." > openai_key.txt                  # git-ignored; never commit it
 # check the harness without spending money (every LLM call fails at once)
 python scripts/run_batch.py --dry-run --workers 6
 
-# real runs (~30 min each with 5 workers; well under $1 each)
+# real runs (~30–40 min each with 5 workers; $0.50–$1.70 each)
 python scripts/run_batch.py --model gpt-4o-mini  --run 1 --workers 5
 python scripts/run_batch.py --model gpt-4.1-mini --run 1 --workers 5
 # repeat with --run 2 and --run 3
@@ -139,10 +139,15 @@ A predicted type that is not in truth(p), and was not a 2023 false positive eith
 
 - **No multi-file builds.** GPTScan compiles single-file projects itself. Multi-file (Hardhat/Truffle/Foundry) projects need their npm dependencies installed and built first. Without that, falcon is not initialised, and 3 static checks (`find_data_dependency`, `first_deposit_check`, `is_arg_taint`) answer "no bug". This is upstream's own behaviour on a compile failure, and it can lower recall.
 - **Baseline is not a fresh run**: see above.
+- **Model versions can change.** `gpt-4o-mini` and `gpt-4.1-mini` are aliases that OpenAI can repoint to a newer snapshot or retire. The reported runs were made in December 2026. Even at temperature 0 the API is not fully deterministic, which is why each model was run three times.
+- **Explain-then-answer has one run per model.** Its recall gain is far larger than the run-to-run spread of the default prompt, but it was not repeated.
+- **`NEEDS_TRIAGE` findings were not checked by hand.** They count as false positives, so precision for the new models may be understated.
 - **Type-level scoring** counts a correct bug type in the wrong function as a hit.
 - GPTScan skips any path containing `external`, `openzeppelin`, `uniswap`, etc. by design (upstream README). The paper's runs had the same blind spot.
 - Single-file projects with a caret pragma (`^0.8.0`) compile with the newest patch version of that minor line.
 
 ## License
 
-GPTScan is AGPL-3.0. This repository holds a patch to it, not a copy, plus original scripts. The patch is distributed under the same license.
+GPTScan is AGPL-3.0. This repository holds a patch to it, not a copy, plus original scripts. The patch is distributed under the same license. The label sheet in `data/` is the GPTScan authors' published result file, included unchanged for scoring; all credit for it belongs to them.
+
+This is a research replication, not a security audit tool. A clean GPTScan result does not mean a contract is safe.
