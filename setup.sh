@@ -45,7 +45,8 @@ if [ ! -d w3b/contracts ]; then
   IDS=$("GPTScan/$PY" scripts/list_projects.py | tr -d '\r')
   # MSYS_NO_PATHCONV: stop Git Bash turning /contracts/5/ into a Windows path
   (cd w3b && MSYS_NO_PATHCONV=1 git -c core.longpaths=true sparse-checkout set --no-cone \
-     $(for i in $IDS; do echo "/contracts/$i/"; done))
+     $(for i in $IDS; do echo "/contracts/$i/"; done) \
+     && git -c core.longpaths=true checkout -q)
 fi
 echo "Setup done: $(ls w3b/contracts | wc -l) Web3Bugs projects."
 echo "Next: put your OpenAI key in openai_key.txt, then see README.md."
