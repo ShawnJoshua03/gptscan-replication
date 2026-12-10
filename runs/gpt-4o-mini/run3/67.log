@@ -1,0 +1,347 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[18:58:02] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-67-mvm3lnu1\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-67-mvm3lnu1\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-67-mvm3lnu1\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function setStrategy(address _strategy)                                 │
+│         external                                                            │
+│         override(IVault)                                                    │
+│         requiresTrust                                                       │
+│     {                                                                       │
+│         require(_strategy != address(0), "Vault: strategy 0x");             │
+│         require(                                                            │
+│             IStrategy(_strategy).vault() == address(this),                  │
+│             "Vault: invalid vault"                                          │
+│         );                                                                  │
+│         require(                                                            │
+│             address(strategy) == address(0) || strategy.investedAssets() == │
+│ 0,                                                                          │
+│             "Vault: strategy has invested funds"                            │
+│         );                                                                  │
+│                                                                             │
+│         strategy = IStrategy(_strategy);                                    │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function investableAmount() public view returns (uint256) {             │
+│         uint256 maxInvestableAssets = totalUnderlying().percOf(investPerc); │
+│                                                                             │
+│         uint256 alreadyInvested = strategy.investedAssets();                │
+│                                                                             │
+│         if (alreadyInvested >= maxInvestableAssets) {                       │
+│             return 0;                                                       │
+│         } else {                                                            │
+│             return maxInvestableAssets - alreadyInvested;                   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function updateInvested() external requiresTrust {                      │
+│         require(address(strategy) != address(0), "Vault: strategy is not    │
+│ set");                                                                      │
+│                                                                             │
+│         uint256 _investable = investableAmount();                           │
+│                                                                             │
+│         if (_investable > 0) {                                              │
+│             underlying.safeTransfer(address(strategy), _investable);        │
+│                                                                             │
+│             emit Invested(_investable);                                     │
+│         }                                                                   │
+│                                                                             │
+│         strategy.doHardWork();                                              │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function investedAssets()                                               │
+│         external                                                            │
+│         view                                                                │
+│         virtual                                                             │
+│         override(IStrategy)                                                 │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         uint256 underlyingBalance = _getUnderlyingBalance() +               │
+│ pendingDeposits;                                                            │
+│         uint256 aUstBalance = _getAUstBalance() + pendingRedeems;           │
+│                                                                             │
+│         return                                                              │
+│             underlyingBalance +                                             │
+│             ((exchangeRateFeeder.exchangeRateOf(address(aUstToken), true) * │
+│                 aUstBalance) / 1e18);                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "Yes"}                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function investedAssets()                                               │
+│         external                                                            │
+│         view                                                                │
+│         virtual                                                             │
+│         override(IStrategy)                                                 │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         uint256 underlyingBalance = _getUnderlyingBalance() +               │
+│ pendingDeposits;                                                            │
+│         uint256 aUstBalance = _getAUstBalance() + pendingRedeems;           │
+│                                                                             │
+│         return                                                              │
+│             underlyingBalance +                                             │
+│             ((exchangeRateFeeder.exchangeRateOf(address(aUstToken), true) * │
+│                 aUstBalance) / 1e18);                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate, and have inside code statements that calculate/assign/distribute the  │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function investedAssets()                                               │
+│         external                                                            │
+│         view                                                                │
+│         virtual                                                             │
+│         override(IStrategy)                                                 │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         uint256 underlyingBalance = _getUnderlyingBalance() +               │
+│ pendingDeposits;                                                            │
+│         uint256 aUstBalance = _getAUstBalance() + pendingRedeems;           │
+│                                                                             │
+│         return                                                              │
+│             underlyingBalance +                                             │
+│             ((exchangeRateFeeder.exchangeRateOf(address(aUstToken), true) * │
+│                 aUstBalance) / 1e18);                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function investedAssets()                                               │
+│         external                                                            │
+│         view                                                                │
+│         override(BaseStrategy)                                              │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         uint256 underlyingBalance = _getUnderlyingBalance();                │
+│         uint256 aUstBalance = _getAUstBalance() + pendingRedeems;           │
+│                                                                             │
+│         uint256 ustAssets = ((exchangeRateFeeder.exchangeRateOf(            │
+│             address(aUstToken),                                             │
+│             true                                                            │
+│         ) * aUstBalance) / 1e18) + pendingDeposits;                         │
+│         return                                                              │
+│             underlyingBalance +                                             │
+│             curvePool.get_dy_underlying(ustI, underlyingI, ustAssets);      │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function investedAssets()                                               │
+│         external                                                            │
+│         view                                                                │
+│         override(BaseStrategy)                                              │
+│         returns (uint256)                                                   │
+│     {                                                                       │
+│         uint256 underlyingBalance = _getUnderlyingBalance();                │
+│         uint256 aUstBalance = _getAUstBalance() + pendingRedeems;           │
+│                                                                             │
+│         uint256 ustAssets = ((exchangeRateFeeder.exchangeRateOf(            │
+│             address(aUstToken),                                             │
+│             true                                                            │
+│         ) * aUstBalance) / 1e18) + pendingDeposits;                         │
+│         return                                                              │
+│             underlyingBalance +                                             │
+│             curvePool.get_dy_underlying(ustI, underlyingI, ustAssets);      │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"exchangeRateFeeder","Description":"Holds the │
+│ market reserves/AMM price/exchange rate calculation."},                     │
+│ "VariableB":{"Variable                                                      │
+│ name":"exchangeRateFeeder.exchangeRateOf","Description":"Holds the          │
+│ calculated value/price of LP token."}}                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 18:58:12] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             67\sandclock\contracts\strategy\BaseS             
+                             trategy.sol, current function:                    
+                             investedAssets, current vul:                      
+                             price-manipulation                                
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-67-mvm3lnu1\src\tasks.py", line             
+                             226, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"ustAssets","Description":"Calculated value   │
+│ based on exchange rate and aUst balance."},"VariableB":{"Variable           │
+│ name":"exchangeRateFeeder.exchangeRateOf","Description":"Function that      │
+│ retrieves the exchange rate for the aUst token."}}                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 18:58:13] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             67\sandclock\contracts\strategy\NonUS             
+                             TStrategy.sol, current function:                  
+                             investedAssets, current vul:                      
+                             price-manipulation                                
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-67-mvm3lnu1\src\tasks.py", line             
+                             226, in simple_cli                                
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                    Summary                     
+┌──────────────────────┬───────────────────────┐
+│ Key                  │ Value                 │
+├──────────────────────┼───────────────────────┤
+│ Files                │ 17                    │
+│ Contracts            │ 17                    │
+│ Functions            │ 26                    │
+│ Lines of Code        │ 1806                  │
+│ Used Time            │ 11.015718698501587    │
+│ Estimated Cost (USD) │ 0.0038910000000000004 │
+└──────────────────────┴───────────────────────┘

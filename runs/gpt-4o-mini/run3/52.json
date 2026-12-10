@@ -1,0 +1,178 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\pool\\BasePool.sol",
+                    "range": {
+                        "start": {
+                            "line": 214
+                        },
+                        "end": {
+                            "line": 253
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "no-slippage-limit-check",
+            "severity": "HIGH",
+            "title": "MWE-206: No Slippage Limit Check",
+            "description": "No slippage limit check was performed to prevent sandwich attacks.",
+            "recommendation": "Add slippage limit check when do liquidity-related operations.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\router\\VaderRouter.sol",
+                    "range": {
+                        "start": {
+                            "line": 394
+                        },
+                        "end": {
+                            "line": 438
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\router\\VaderRouter.sol",
+                    "range": {
+                        "start": {
+                            "line": 394
+                        },
+                        "end": {
+                            "line": 438
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\router\\VaderRouter.sol",
+                    "range": {
+                        "start": {
+                            "line": 244
+                        },
+                        "end": {
+                            "line": 259
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "no-slippage-limit-check",
+            "severity": "HIGH",
+            "title": "MWE-206: No Slippage Limit Check",
+            "description": "No slippage limit check was performed to prevent sandwich attacks.",
+            "recommendation": "Add slippage limit check when do liquidity-related operations.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\router\\VaderRouter.sol",
+                    "range": {
+                        "start": {
+                            "line": 394
+                        },
+                        "end": {
+                            "line": 438
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\router\\VaderRouter.sol",
+                    "range": {
+                        "start": {
+                            "line": 244
+                        },
+                        "end": {
+                            "line": 259
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "no-slippage-limit-check",
+            "severity": "HIGH",
+            "title": "MWE-206: No Slippage Limit Check",
+            "description": "No slippage limit check was performed to prevent sandwich attacks.",
+            "recommendation": "Add slippage limit check when do liquidity-related operations.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex\\router\\VaderRouter.sol",
+                    "range": {
+                        "start": {
+                            "line": 453
+                        },
+                        "end": {
+                            "line": 497
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex-v2\\pool\\VaderPoolV2.sol",
+                    "range": {
+                        "start": {
+                            "line": 126
+                        },
+                        "end": {
+                            "line": 167
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "no-slippage-limit-check",
+            "severity": "HIGH",
+            "title": "MWE-206: No Slippage Limit Check",
+            "description": "No slippage limit check was performed to prevent sandwich attacks.",
+            "recommendation": "Add slippage limit check when do liquidity-related operations.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\52\\contracts\\dex-v2\\pool\\VaderPoolV2.sol",
+                    "range": {
+                        "start": {
+                            "line": 126
+                        },
+                        "end": {
+                            "line": 167
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

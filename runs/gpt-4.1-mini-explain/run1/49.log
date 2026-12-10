@@ -1,0 +1,1013 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[19:01:43] Loaded 10 rules                                         tasks.py:147
+[12/09/26 19:01:43] INFO     CryticCompile: 'brownie compile'     brownie.py:58
+                             running                                           
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\brownie.py", line 63, in                   
+           compile                                                             
+               with subprocess.Popen(                                          
+             File                                                              
+           "C:\Users\shawn\AppData\Roaming\uv\python\cpython-3.10-             
+           windows-x86_64-none\lib\subprocess.py", line 971, in                
+           __init__                                                            
+               self._execute_child(args, executable, preexec_fn,               
+           close_fds,                                                          
+             File                                                              
+           "C:\Users\shawn\AppData\Roaming\uv\python\cpython-3.10-             
+           windows-x86_64-none\lib\subprocess.py", line 1456, in               
+           _execute_child                                                      
+               hp, ht, pid, tid =                                              
+           _winapi.CreateProcess(executable, args,                             
+           FileNotFoundError: [WinError 2] The system cannot find              
+           the file specified                                                  
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\brownie.py", line 82, in                   
+           compile                                                             
+               raise InvalidCompilation(error)                                 
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           [WinError 2] The system cannot find the file specified              
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-49-kcgkeibn\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-49-kcgkeibn\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-49-kcgkeibn\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           [WinError 2] The system cannot find the file specified              
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+[12/09/26 19:01:46] INFO     antlr4helper.callgraph: In         callgraph.py:21
+                             whitelist:                                        
+                             AccessControl.renounceRole(bytes32                
+                             ,address) returns()                               
+                    INFO     antlr4helper.callgraph: In         callgraph.py:21
+                             whitelist:                                        
+                             AccessControl._setRoleAdmin(bytes3                
+                             2,bytes32) returns()                              
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function setMarketInfo (                                                │
+│         address _market,                                                    │
+│         uint _marginMaintenance,                                            │
+│         uint _marginRewardRate,                                             │
+│         uint _maxLeverage                                                   │
+│     ) external onlyGovernor {                                               │
+│                                                                             │
+│         marketInfo[_market].marginMaintenance = _marginMaintenance;         │
+│         marketInfo[_market].marginRewardRate = _marginRewardRate;           │
+│         marketInfo[_market].maxLeverage = _maxLeverage;                     │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function disburse () public {                                           │
+│                                                                             │
+│         (   uint256 _marginBurnRate,                                        │
+│             uint256 _feeBurnRate,                                           │
+│             address _feeTo ) = mothership.getUpdateParams();                │
+│                                                                             │
+│         uint _feeForward = fees;                                            │
+│         uint _feeBurn = _feeForward.mulUp(_feeBurnRate);                    │
+│         _feeForward = _feeForward - _feeBurn;                               │
+│                                                                             │
+│         uint _liqForward = liquidations;                                    │
+│         uint _liqBurn = _liqForward.mulUp(_marginBurnRate);                 │
+│         _liqForward -= _liqBurn;                                            │
+│                                                                             │
+│         fees = 0;                                                           │
+│         liquidations = 0;                                                   │
+│                                                                             │
+│         emit Update(                                                        │
+│             _feeForward,                                                    │
+│             _feeBurn,                                                       │
+│             _liqForward,                                                    │
+│             _liqBurn                                                        │
+│         );                                                                  │
+│                                                                             │
+│         ovl.burn(address(this), _feeBurn + _liqBurn);                       │
+│         ovl.transfer(_feeTo, _feeForward + _liqForward);                    │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function unwind (                                                       │
+│         uint256 _positionId,                                                │
+│         uint256 _shares                                                     │
+│     ) external {                                                            │
+│                                                                             │
+│         require( 0 < _shares && _shares <= balanceOf(msg.sender,            │
+│ _positionId), "OVLV1:!shares");                                             │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         require(0 < pos.oiShares, "OVLV1:liquidated");                      │
+│                                                                             │
+│         {                                                                   │
+│                                                                             │
+│         (   uint _oi,                                                       │
+│             uint _oiShares,                                                 │
+│             uint _priceFrame ) = IOverlayV1Market(pos.market)               │
+│                 .exitData(                                                  │
+│                     pos.isLong,                                             │
+│                     pos.pricePoint                                          │
+│                 );                                                          │
+│                                                                             │
+│         uint _totalPosShares = totalSupply(_positionId);                    │
+│                                                                             │
+│         uint _userOiShares = _shares;                                       │
+│         uint _userNotional = _shares * pos.notional(_oi, _oiShares,         │
+│ _priceFrame) / _totalPosShares;                                             │
+│         uint _userDebt = _shares * pos.debt / _totalPosShares;              │
+│         uint _userCost = _shares * pos.cost / _totalPosShares;              │
+│         uint _userOi = _shares * pos.oi(_oi, _oiShares) / _totalPosShares;  │
+│                                                                             │
+│         emit Unwind(pos.market, _positionId, _userOi, _userDebt);           │
+│                                                                             │
+│         // TODO: think through edge case of underwater position ... and fee │
+│ adjustments ...                                                             │
+│         uint _feeAmount = _userNotional.mulUp(mothership.fee());            │
+│                                                                             │
+│         uint _userValueAdjusted = _userNotional - _feeAmount;               │
+│         if (_userValueAdjusted > _userDebt) _userValueAdjusted -=           │
+│ _userDebt;                                                                  │
+│         else _userValueAdjusted = 0;                                        │
+│                                                                             │
+│         fees += _feeAmount; // adds to fee pot, which is transferred on     │
+│ update                                                                      │
+│                                                                             │
+│         pos.debt -= _userDebt;                                              │
+│         pos.cost -= _userCost;                                              │
+│         pos.oiShares -= _userOiShares;                                      │
+│                                                                             │
+│         // ovl.transfer(msg.sender, _userCost);                             │
+│                                                                             │
+│         // mint/burn excess PnL = valueAdjusted - cost                      │
+│         if (_userCost < _userValueAdjusted) {                               │
+│                                                                             │
+│             ovl.transferMint(                                               │
+│                 msg.sender,                                                 │
+│                 _userCost,                                                  │
+│                 _userValueAdjusted - _userCost                              │
+│             );                                                              │
+│                                                                             │
+│         } else {                                                            │
+│                                                                             │
+│             ovl.transferBurn(                                               │
+│                 msg.sender,                                                 │
+│                 _userValueAdjusted,                                         │
+│                 _userCost - _userValueAdjusted                              │
+│             );                                                              │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│                                                                             │
+│         IOverlayV1Market(pos.market).exitOI(                                │
+│             pos.isLong,                                                     │
+│             _userOi,                                                        │
+│             _userOiShares,                                                  │
+│             _userCost < _userValueAdjusted ? _userValueAdjusted - _userCost │
+│ : 0,                                                                        │
+│             _userCost < _userValueAdjusted ? 0 : _userCost -                │
+│ _userValueAdjusted                                                          │
+│         );                                                                  │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│         _burn(msg.sender, _positionId, _shares);                            │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function unwind (                                                       │
+│         uint256 _positionId,                                                │
+│         uint256 _shares                                                     │
+│     ) external {                                                            │
+│                                                                             │
+│         require( 0 < _shares && _shares <= balanceOf(msg.sender,            │
+│ _positionId), "OVLV1:!shares");                                             │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         require(0 < pos.oiShares, "OVLV1:liquidated");                      │
+│                                                                             │
+│         {                                                                   │
+│                                                                             │
+│         (   uint _oi,                                                       │
+│             uint _oiShares,                                                 │
+│             uint _priceFrame ) = IOverlayV1Market(pos.market)               │
+│                 .exitData(                                                  │
+│                     pos.isLong,                                             │
+│                     pos.pricePoint                                          │
+│                 );                                                          │
+│                                                                             │
+│         uint _totalPosShares = totalSupply(_positionId);                    │
+│                                                                             │
+│         uint _userOiShares = _shares;                                       │
+│         uint _userNotional = _shares * pos.notional(_oi, _oiShares,         │
+│ _priceFrame) / _totalPosShares;                                             │
+│         uint _userDebt = _shares * pos.debt / _totalPosShares;              │
+│         uint _userCost = _shares * pos.cost / _totalPosShares;              │
+│         uint _userOi = _shares * pos.oi(_oi, _oiShares) / _totalPosShares;  │
+│                                                                             │
+│         emit Unwind(pos.market, _positionId, _userOi, _userDebt);           │
+│                                                                             │
+│         // TODO: think through edge case of underwater position ... and fee │
+│ adjustments ...                                                             │
+│         uint _feeAmount = _userNotional.mulUp(mothership.fee());            │
+│                                                                             │
+│         uint _userValueAdjusted = _userNotional - _feeAmount;               │
+│         if (_userValueAdjusted > _userDebt) _userValueAdjusted -=           │
+│ _userDebt;                                                                  │
+│         else _userValueAdjusted = 0;                                        │
+│                                                                             │
+│         fees += _feeAmount; // adds to fee pot, which is transferred on     │
+│ update                                                                      │
+│                                                                             │
+│         pos.debt -= _userDebt;                                              │
+│         pos.cost -= _userCost;                                              │
+│         pos.oiShares -= _userOiShares;                                      │
+│                                                                             │
+│         // ovl.transfer(msg.sender, _userCost);                             │
+│                                                                             │
+│         // mint/burn excess PnL = valueAdjusted - cost                      │
+│         if (_userCost < _userValueAdjusted) {                               │
+│                                                                             │
+│             ovl.transferMint(                                               │
+│                 msg.sender,                                                 │
+│                 _userCost,                                                  │
+│                 _userValueAdjusted - _userCost                              │
+│             );                                                              │
+│                                                                             │
+│         } else {                                                            │
+│                                                                             │
+│             ovl.transferBurn(                                               │
+│                 msg.sender,                                                 │
+│                 _userValueAdjusted,                                         │
+│                 _userCost - _userValueAdjusted                              │
+│             );                                                              │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│                                                                             │
+│         IOverlayV1Market(pos.market).exitOI(                                │
+│             pos.isLong,                                                     │
+│             _userOi,                                                        │
+│             _userOiShares,                                                  │
+│             _userCost < _userValueAdjusted ? _userValueAdjusted - _userCost │
+│ : 0,                                                                        │
+│             _userCost < _userValueAdjusted ? 0 : _userCost -                │
+│ _userValueAdjusted                                                          │
+│         );                                                                  │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│         _burn(msg.sender, _positionId, _shares);                            │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code calculates user values based on shares and position data, using    │
+│ totalSupply(_positionId) to proportionally allocate values like             │
+│ _userNotional, _userDebt, and _userCost. It uses balanceOf(msg.sender,      │
+│ _positionId) to check share ownership and totalSupply to scale              │
+│ calculations, which aligns with custom token                                │
+│ balanceOf/totalSupply/amount/liquidity calculations. There is no direct     │
+│ calculation from market reserves, AMM price, or exchange rate, but it does  │
+│ use totalSupply and balanceOf for value calculations.                       │
+│                                                                             │
+│ Answer: Yes                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function liquidate (                                                    │
+│         uint256 _positionId,                                                │
+│         address _rewardsTo                                                  │
+│     ) external {                                                            │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         require(0 < pos.oiShares, "OVLV1:liquidated");                      │
+│                                                                             │
+│         bool _isLong = pos.isLong;                                          │
+│                                                                             │
+│         (   uint _oi,                                                       │
+│             uint _oiShares,                                                 │
+│             uint _priceFrame ) = IOverlayV1Market(pos.market)               │
+│                 .exitData(                                                  │
+│                     _isLong,                                                │
+│                     pos.pricePoint                                          │
+│                 );                                                          │
+│                                                                             │
+│         MarketInfo memory _marketInfo = marketInfo;                         │
+│                                                                             │
+│         require(pos.isLiquidatable(                                         │
+│             _oi,                                                            │
+│             _oiShares,                                                      │
+│             _priceFrame,                                                    │
+│             _marketInfo.marginMaintenance                                   │
+│         ), "OVLV1:!liquidatable");                                          │
+│                                                                             │
+│         uint _value = pos.value(_oi, _oiShares, _priceFrame);               │
+│                                                                             │
+│         IOverlayV1Market(pos.market).exitOI(                                │
+│             _isLong,                                                        │
+│             pos.oi(_oi, _oiShares),                                         │
+│             pos.oiShares,                                                   │
+│             0,                                                              │
+│             pos.cost - _value                                               │
+│         );                                                                  │
+│                                                                             │
+│         // TODO: which is better on gas                                     │
+│         pos.oiShares = 0;                                                   │
+│         pos.debt = 0;                                                       │
+│         // positions.oiShares = 0;                                          │
+│                                                                             │
+│         uint _toReward = _value.mulUp(_marketInfo.marginRewardRate);        │
+│                                                                             │
+│         liquidations += _value - _toReward;                                 │
+│                                                                             │
+│         emit Liquidate(                                                     │
+│             _positionId,                                                    │
+│             _oi,                                                            │
+│             _toReward,                                                      │
+│             _rewardsTo                                                      │
+│         );                                                                  │
+│                                                                             │
+│         // ovl.burn(address(this), pos.cost - _value);                      │
+│         ovl.transferBurn(_rewardsTo, _toReward, pos.cost - _value);         │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function addOi(                                                         │
+│         bool _isLong,                                                       │
+│         uint256 _openInterest,                                              │
+│         uint256 _oiCap                                                      │
+│     ) internal {                                                            │
+│                                                                             │
+│         if (_isLong) {                                                      │
+│                                                                             │
+│             oiLongShares += _openInterest;                                  │
+│                                                                             │
+│             uint _oiLong = __oiLong__ + _openInterest;                      │
+│                                                                             │
+│             require(_oiLong <= _oiCap, "OVLV1:>cap");                       │
+│                                                                             │
+│             __oiLong__ = _oiLong;                                           │
+│                                                                             │
+│         } else {                                                            │
+│                                                                             │
+│             oiShortShares += _openInterest;                                 │
+│                                                                             │
+│             uint _oiShort = __oiShort__ + _openInterest;                    │
+│                                                                             │
+│             require(_oiShort <= _oiCap, "OVLV1:>cap");                      │
+│                                                                             │
+│             __oiShort__ = _oiShort;                                         │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function adjustGlobalParams(                                            │
+│         uint16 _fee,                                                        │
+│         uint16 _feeBurnRate,                                                │
+│         address _feeTo                                                      │
+│     ) external onlyGovernor {                                               │
+│         fee = _fee;                                                         │
+│         feeBurnRate = _feeBurnRate;                                         │
+│         feeTo = _feeTo;                                                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│     function transferBurn(                                                  │
+│         address recipient,                                                  │
+│         uint256 amount,                                                     │
+│         uint256 burnt                                                       │
+│     ) public override onlyBurner returns (                                  │
+│         bool                                                                │
+│     ) {                                                                     │
+│                                                                             │
+│         _transferBurn(msg.sender, recipient, amount, burnt);                │
+│                                                                             │
+│         return true;                                                        │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│     function transferMint(                                                  │
+│         address recipient,                                                  │
+│         uint256 amount,                                                     │
+│         uint256 minted                                                      │
+│     ) public override onlyMinter returns (                                  │
+│         bool success                                                        │
+│     ) {                                                                     │
+│                                                                             │
+│         _transferMint(msg.sender, recipient, amount, minted);               │
+│                                                                             │
+│         success = true;                                                     │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _mint(                                                         │
+│         address account,                                                    │
+│         uint256 amount                                                      │
+│     ) internal virtual {                                                    │
+│                                                                             │
+│         require(account != address(0), "ERC20: mint to the zero address");  │
+│                                                                             │
+│         _beforeTokenTransfer(address(0), account, amount);                  │
+│                                                                             │
+│         _totalSupply += amount;                                             │
+│         _balances += amount;                                                │
+│         emit Transfer(address(0), account, amount);                         │
+│                                                                             │
+│         _afterTokenTransfer(address(0), account, amount);                   │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function build (                                                        │
+│         address _market,                                                    │
+│         uint256 _collateral,                                                │
+│         uint256 _leverage,                                                  │
+│         bool _isLong,                                                       │
+│         uint256 _oiMinimum                                                  │
+│     ) external returns (                                                    │
+│         uint positionId_                                                    │
+│     ) {                                                                     │
+│                                                                             │
+│         require(mothership.marketActive(_market), "OVLV1:!market");         │
+│         require(_leverage <= marketInfo[_market].maxLeverage,               │
+│ "OVLV1:lev>max");                                                           │
+│                                                                             │
+│         (   uint _oiAdjusted,                                               │
+│             uint _collateralAdjusted,                                       │
+│             uint _debtAdjusted,                                             │
+│             uint _fee,                                                      │
+│             uint _impact,                                                   │
+│             uint _pricePointNext ) = IOverlayV1Market(_market)              │
+│                 .enterOI(                                                   │
+│                     _isLong,                                                │
+│                     _collateral,                                            │
+│                     _leverage                                               │
+│                 );                                                          │
+│                                                                             │
+│         require(_oiAdjusted >= _oiMinimum, "OVLV1:oi<min");                 │
+│                                                                             │
+│         uint _positionId = getCurrentBlockPositionId(                       │
+│             _market,                                                        │
+│             _isLong,                                                        │
+│             _leverage,                                                      │
+│             _pricePointNext                                                 │
+│         );                                                                  │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         pos.oiShares += _oiAdjusted;                                        │
+│         pos.cost += _collateralAdjusted;                                    │
+│         pos.debt += _debtAdjusted;                                          │
+│                                                                             │
+│         fees += _fee;                                                       │
+│                                                                             │
+│         emit Build(_market, _positionId, _oiAdjusted, _debtAdjusted);       │
+│                                                                             │
+│         ovl.transferFromBurn(msg.sender, address(this), _collateralAdjusted │
+│ + _fee, _impact);                                                           │
+│                                                                             │
+│         // ovl.burn(msg.sender, _impact);                                   │
+│                                                                             │
+│         _mint(msg.sender, _positionId, _oiAdjusted, ""); // WARNING: last   │
+│ b/c erc1155 callback                                                        │
+│                                                                             │
+│         positionId_ = _positionId;                                          │
+│                                                                             │
+│     }                                                                       │
+│     function _mint(                                                         │
+│         address account,                                                    │
+│         uint256 amount                                                      │
+│     ) internal virtual {                                                    │
+│                                                                             │
+│         require(account != address(0), "ERC20: mint to the zero address");  │
+│                                                                             │
+│         _beforeTokenTransfer(address(0), account, amount);                  │
+│                                                                             │
+│         _totalSupply += amount;                                             │
+│         _balances += amount;                                                │
+│         emit Transfer(address(0), account, amount);                         │
+│                                                                             │
+│         _afterTokenTransfer(address(0), account, amount);                   │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function build (                                                        │
+│         address _market,                                                    │
+│         uint256 _collateral,                                                │
+│         uint256 _leverage,                                                  │
+│         bool _isLong,                                                       │
+│         uint256 _oiMinimum                                                  │
+│     ) external returns (                                                    │
+│         uint positionId_                                                    │
+│     ) {                                                                     │
+│                                                                             │
+│         require(mothership.marketActive(_market), "OVLV1:!market");         │
+│         require(_leverage <= marketInfo[_market].maxLeverage,               │
+│ "OVLV1:lev>max");                                                           │
+│                                                                             │
+│         (   uint _oiAdjusted,                                               │
+│             uint _collateralAdjusted,                                       │
+│             uint _debtAdjusted,                                             │
+│             uint _fee,                                                      │
+│             uint _impact,                                                   │
+│             uint _pricePointNext ) = IOverlayV1Market(_market)              │
+│                 .enterOI(                                                   │
+│                     _isLong,                                                │
+│                     _collateral,                                            │
+│                     _leverage                                               │
+│                 );                                                          │
+│                                                                             │
+│         require(_oiAdjusted >= _oiMinimum, "OVLV1:oi<min");                 │
+│                                                                             │
+│         uint _positionId = getCurrentBlockPositionId(                       │
+│             _market,                                                        │
+│             _isLong,                                                        │
+│             _leverage,                                                      │
+│             _pricePointNext                                                 │
+│         );                                                                  │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         pos.oiShares += _oiAdjusted;                                        │
+│         pos.cost += _collateralAdjusted;                                    │
+│         pos.debt += _debtAdjusted;                                          │
+│                                                                             │
+│         fees += _fee;                                                       │
+│                                                                             │
+│         emit Build(_market, _positionId, _oiAdjusted, _debtAdjusted);       │
+│                                                                             │
+│         ovl.transferFromBurn(msg.sender, address(this), _collateralAdjusted │
+│ + _fee, _impact);                                                           │
+│                                                                             │
+│         // ovl.burn(msg.sender, _impact);                                   │
+│                                                                             │
+│         _mint(msg.sender, _positionId, _oiAdjusted, ""); // WARNING: last   │
+│ b/c erc1155 callback                                                        │
+│                                                                             │
+│         positionId_ = _positionId;                                          │
+│                                                                             │
+│     }                                                                       │
+│     function _mint(                                                         │
+│         address account,                                                    │
+│         uint256 amount                                                      │
+│     ) internal virtual {                                                    │
+│                                                                             │
+│         require(account != address(0), "ERC20: mint to the zero address");  │
+│                                                                             │
+│         _beforeTokenTransfer(address(0), account, amount);                  │
+│                                                                             │
+│         _totalSupply += amount;                                             │
+│         _balances += amount;                                                │
+│         emit Transfer(address(0), account, amount);                         │
+│                                                                             │
+│         _afterTokenTransfer(address(0), account, amount);                   │
+│                                                                             │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code calls _mint with _oiAdjusted as the amount, which increases        │
+│ _totalSupply and the balance of the account. However, there is no explicit  │
+│ liquidity pool or share calculation shown, nor is there a condition that    │
+│ sets total share to the first deposit amount when supply/liquidity is zero. │
+│ The minting simply increases supply and balance without special handling    │
+│ for the first deposit.                                                      │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _burn(                                                         │
+│         address account,                                                    │
+│         uint256 amount                                                      │
+│     ) internal virtual {                                                    │
+│                                                                             │
+│         require(account != address(0), "ERC20: burn from the zero           │
+│ address");                                                                  │
+│                                                                             │
+│         _beforeTokenTransfer(account, address(0), amount);                  │
+│                                                                             │
+│         uint256 accountBalance = _balances;                                 │
+│         require(accountBalance >= amount, "ERC20: burn amount exceeds       │
+│ balance");                                                                  │
+│         unchecked {                                                         │
+│             _balances = accountBalance - amount;                            │
+│         }                                                                   │
+│         _totalSupply -= amount;                                             │
+│                                                                             │
+│         emit Transfer(account, address(0), amount);                         │
+│                                                                             │
+│         _afterTokenTransfer(account, address(0), amount);                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function unwind (                                                       │
+│         uint256 _positionId,                                                │
+│         uint256 _shares                                                     │
+│     ) external {                                                            │
+│                                                                             │
+│         require( 0 < _shares && _shares <= balanceOf(msg.sender,            │
+│ _positionId), "OVLV1:!shares");                                             │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         require(0 < pos.oiShares, "OVLV1:liquidated");                      │
+│                                                                             │
+│         {                                                                   │
+│                                                                             │
+│         (   uint _oi,                                                       │
+│             uint _oiShares,                                                 │
+│             uint _priceFrame ) = IOverlayV1Market(pos.market)               │
+│                 .exitData(                                                  │
+│                     pos.isLong,                                             │
+│                     pos.pricePoint                                          │
+│                 );                                                          │
+│                                                                             │
+│         uint _totalPosShares = totalSupply(_positionId);                    │
+│                                                                             │
+│         uint _userOiShares = _shares;                                       │
+│         uint _userNotional = _shares * pos.notional(_oi, _oiShares,         │
+│ _priceFrame) / _totalPosShares;                                             │
+│         uint _userDebt = _shares * pos.debt / _totalPosShares;              │
+│         uint _userCost = _shares * pos.cost / _totalPosShares;              │
+│         uint _userOi = _shares * pos.oi(_oi, _oiShares) / _totalPosShares;  │
+│                                                                             │
+│         emit Unwind(pos.market, _positionId, _userOi, _userDebt);           │
+│                                                                             │
+│         // TODO: think through edge case of underwater position ... and fee │
+│ adjustments ...                                                             │
+│         uint _feeAmount = _userNotional.mulUp(mothership.fee());            │
+│                                                                             │
+│         uint _userValueAdjusted = _userNotional - _feeAmount;               │
+│         if (_userValueAdjusted > _userDebt) _userValueAdjusted -=           │
+│ _userDebt;                                                                  │
+│         else _userValueAdjusted = 0;                                        │
+│                                                                             │
+│         fees += _feeAmount; // adds to fee pot, which is transferred on     │
+│ update                                                                      │
+│                                                                             │
+│         pos.debt -= _userDebt;                                              │
+│         pos.cost -= _userCost;                                              │
+│         pos.oiShares -= _userOiShares;                                      │
+│                                                                             │
+│         // ovl.transfer(msg.sender, _userCost);                             │
+│                                                                             │
+│         // mint/burn excess PnL = valueAdjusted - cost                      │
+│         if (_userCost < _userValueAdjusted) {                               │
+│                                                                             │
+│             ovl.transferMint(                                               │
+│                 msg.sender,                                                 │
+│                 _userCost,                                                  │
+│                 _userValueAdjusted - _userCost                              │
+│             );                                                              │
+│                                                                             │
+│         } else {                                                            │
+│                                                                             │
+│             ovl.transferBurn(                                               │
+│                 msg.sender,                                                 │
+│                 _userValueAdjusted,                                         │
+│                 _userCost - _userValueAdjusted                              │
+│             );                                                              │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│                                                                             │
+│         IOverlayV1Market(pos.market).exitOI(                                │
+│             pos.isLong,                                                     │
+│             _userOi,                                                        │
+│             _userOiShares,                                                  │
+│             _userCost < _userValueAdjusted ? _userValueAdjusted - _userCost │
+│ : 0,                                                                        │
+│             _userCost < _userValueAdjusted ? 0 : _userCost -                │
+│ _userValueAdjusted                                                          │
+│         );                                                                  │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│         _burn(msg.sender, _positionId, _shares);                            │
+│                                                                             │
+│     }                                                                       │
+│     function _burn(                                                         │
+│         address account,                                                    │
+│         uint256 amount                                                      │
+│     ) internal virtual {                                                    │
+│                                                                             │
+│         require(account != address(0), "ERC20: burn from the zero           │
+│ address");                                                                  │
+│                                                                             │
+│         _beforeTokenTransfer(account, address(0), amount);                  │
+│                                                                             │
+│         uint256 accountBalance = _balances;                                 │
+│         require(accountBalance >= amount, "ERC20: burn amount exceeds       │
+│ balance");                                                                  │
+│         unchecked {                                                         │
+│             _balances = accountBalance - amount;                            │
+│         }                                                                   │
+│         _totalSupply -= amount;                                             │
+│                                                                             │
+│         emit Transfer(account, address(0), amount);                         │
+│                                                                             │
+│         _afterTokenTransfer(account, address(0), amount);                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function unwind (                                                       │
+│         uint256 _positionId,                                                │
+│         uint256 _shares                                                     │
+│     ) external {                                                            │
+│                                                                             │
+│         require( 0 < _shares && _shares <= balanceOf(msg.sender,            │
+│ _positionId), "OVLV1:!shares");                                             │
+│                                                                             │
+│         Position.Info storage pos = positions[_positionId];                 │
+│                                                                             │
+│         require(0 < pos.oiShares, "OVLV1:liquidated");                      │
+│                                                                             │
+│         {                                                                   │
+│                                                                             │
+│         (   uint _oi,                                                       │
+│             uint _oiShares,                                                 │
+│             uint _priceFrame ) = IOverlayV1Market(pos.market)               │
+│                 .exitData(                                                  │
+│                     pos.isLong,                                             │
+│                     pos.pricePoint                                          │
+│                 );                                                          │
+│                                                                             │
+│         uint _totalPosShares = totalSupply(_positionId);                    │
+│                                                                             │
+│         uint _userOiShares = _shares;                                       │
+│         uint _userNotional = _shares * pos.notional(_oi, _oiShares,         │
+│ _priceFrame) / _totalPosShares;                                             │
+│         uint _userDebt = _shares * pos.debt / _totalPosShares;              │
+│         uint _userCost = _shares * pos.cost / _totalPosShares;              │
+│         uint _userOi = _shares * pos.oi(_oi, _oiShares) / _totalPosShares;  │
+│                                                                             │
+│         emit Unwind(pos.market, _positionId, _userOi, _userDebt);           │
+│                                                                             │
+│         // TODO: think through edge case of underwater position ... and fee │
+│ adjustments ...                                                             │
+│         uint _feeAmount = _userNotional.mulUp(mothership.fee());            │
+│                                                                             │
+│         uint _userValueAdjusted = _userNotional - _feeAmount;               │
+│         if (_userValueAdjusted > _userDebt) _userValueAdjusted -=           │
+│ _userDebt;                                                                  │
+│         else _userValueAdjusted = 0;                                        │
+│                                                                             │
+│         fees += _feeAmount; // adds to fee pot, which is transferred on     │
+│ update                                                                      │
+│                                                                             │
+│         pos.debt -= _userDebt;                                              │
+│         pos.cost -= _userCost;                                              │
+│         pos.oiShares -= _userOiShares;                                      │
+│                                                                             │
+│         // ovl.transfer(msg.sender, _userCost);                             │
+│                                                                             │
+│         // mint/burn excess PnL = valueAdjusted - cost                      │
+│         if (_userCost < _userValueAdjusted) {                               │
+│                                                                             │
+│             ovl.transferMint(                                               │
+│                 msg.sender,                                                 │
+│                 _userCost,                                                  │
+│                 _userValueAdjusted - _userCost                              │
+│             );                                                              │
+│                                                                             │
+│         } else {                                                            │
+│                                                                             │
+│             ovl.transferBurn(                                               │
+│                 msg.sender,                                                 │
+│                 _userValueAdjusted,                                         │
+│                 _userCost - _userValueAdjusted                              │
+│             );                                                              │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│                                                                             │
+│         IOverlayV1Market(pos.market).exitOI(                                │
+│             pos.isLong,                                                     │
+│             _userOi,                                                        │
+│             _userOiShares,                                                  │
+│             _userCost < _userValueAdjusted ? _userValueAdjusted - _userCost │
+│ : 0,                                                                        │
+│             _userCost < _userValueAdjusted ? 0 : _userCost -                │
+│ _userValueAdjusted                                                          │
+│         );                                                                  │
+│                                                                             │
+│         }                                                                   │
+│                                                                             │
+│         _burn(msg.sender, _positionId, _shares);                            │
+│                                                                             │
+│     }                                                                       │
+│     function _burn(                                                         │
+│         address account,                                                    │
+│         uint256 amount                                                      │
+│     ) internal virtual {                                                    │
+│                                                                             │
+│         require(account != address(0), "ERC20: burn from the zero           │
+│ address");                                                                  │
+│                                                                             │
+│         _beforeTokenTransfer(account, address(0), amount);                  │
+│                                                                             │
+│         uint256 accountBalance = _balances;                                 │
+│         require(accountBalance >= amount, "ERC20: burn amount exceeds       │
+│ balance");                                                                  │
+│         unchecked {                                                         │
+│             _balances = accountBalance - amount;                            │
+│         }                                                                   │
+│         _totalSupply -= amount;                                             │
+│                                                                             │
+│         emit Transfer(account, address(0), amount);                         │
+│                                                                             │
+│         _afterTokenTransfer(account, address(0), amount);                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code calculates user-related values such as _userNotional, _userDebt,   │
+│ _userCost, and _userOi by scaling position data with the user's shares      │
+│ relative to totalSupply(_positionId). It uses totalSupply and balanceOf to  │
+│ proportionally compute these values, which relate to the position's value   │
+│ and cost. However, it does not explicitly calculate LP token price based on │
+│ market reserves, AMM price, exchange rate, or custom token                  │
+│ balanceOf/totalSupply/liquidity formulas.                                   │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"_oi":"market reserves/AMM price/exchange rate from           │
+│ exitData()"}, "VariableB":{"_userValueAdjusted":"calculated value/price of  │
+│ LP token adjusted for fees and debt"}}                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+      find_data_dependency       
+┌──────────┬────────────────────┐
+│ Argument │ Value              │
+├──────────┼────────────────────┤
+│ arg[0]   │ _oi                │
+│ arg[1]   │ _userValueAdjusted │
+└──────────┴────────────────────┘
+[12/09/26 19:02:04] WARNING  static_check: Falcon is not    static_check.py:116
+                             initialized, skipping data                        
+                             dependency check                                  
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                  Summary                   
+┌──────────────────────┬───────────────────┐
+│ Key                  │ Value             │
+├──────────────────────┼───────────────────┤
+│ Files                │ 50                │
+│ Contracts            │ 50                │
+│ Functions            │ 121               │
+│ Lines of Code        │ 7146              │
+│ Used Time            │ 20.81148362159729 │
+│ Estimated Cost (USD) │ 0.011881          │
+└──────────────────────┴───────────────────┘

@@ -1,0 +1,587 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[18:52:24] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-27-j_1ach46\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-27-j_1ach46\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-27-j_1ach46\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function makeCheckpoint(                                            │
+│                 ValsetArgs memory _valsetArgs,                              │
+│                 bytes32 _gravityId                                          │
+│         ) private pure returns (bytes32) {                                  │
+│                 // bytes32 encoding of the string "checkpoint"              │
+│                 bytes32 methodName =                                        │
+│ 0x636865636b706f696e7400000000000000000000000000000000000000000000;         │
+│                                                                             │
+│                 bytes32 checkpoint =                                        │
+│                         keccak256(abi.encode(_gravityId, methodName,        │
+│ _valsetArgs.valsetNonce, _valsetArgs.validators, _valsetArgs.powers,        │
+│ _valsetArgs.rewardAmount, _valsetArgs.rewardToken));                        │
+│                                                                             │
+│                 return checkpoint;                                          │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function updateValset(                                              │
+│                 // The new version of the validator set                     │
+│                 ValsetArgs memory _newValset,                               │
+│                 // The current validators that approve the change           │
+│                 ValsetArgs memory _currentValset,                           │
+│                 // These are arrays of the parts of the current validator's │
+│ signatures                                                                  │
+│                 uint8[] memory _v,                                          │
+│                 bytes32[] memory _r,                                        │
+│                 bytes32[] memory _s                                         │
+│         ) public nonReentrant {                                             │
+│                 // CHECKS                                                   │
+│                                                                             │
+│                 // Check that the valset nonce is greater than the old one  │
+│                 require(                                                    │
+│                         _newValset.valsetNonce >                            │
+│ _currentValset.valsetNonce,                                                 │
+│                         "New valset nonce must be greater than the current  │
+│ nonce"                                                                      │
+│                 );                                                          │
+│                                                                             │
+│                 // Check that new validators and powers set is well-formed  │
+│                 require(_newValset.validators.length ==                     │
+│ _newValset.powers.length, "Malformed new validator set");                   │
+│                                                                             │
+│                 // Check that current validators, powers, and signatures    │
+│ (v,r,s) set is well-formed                                                  │
+│                 require(                                                    │
+│                         _currentValset.validators.length ==                 │
+│ _currentValset.powers.length &&                                             │
+│                                 _currentValset.validators.length ==         │
+│ _v.length &&                                                                │
+│                                 _currentValset.validators.length ==         │
+│ _r.length &&                                                                │
+│                                 _currentValset.validators.length ==         │
+│ _s.length,                                                                  │
+│                         "Malformed current validator set"                   │
+│                 );                                                          │
+│                                                                             │
+│                 // Check that the supplied current validator set matches    │
+│ the saved checkpoint                                                        │
+│                 require(                                                    │
+│                         makeCheckpoint(                                     │
+│                                 _currentValset,                             │
+│                                 state_gravityId                             │
+│                         ) == state_lastValsetCheckpoint,                    │
+│                         "Supplied current validators and powers do not      │
+│ match checkpoint."                                                          │
+│                 );                                                          │
+│                                                                             │
+│                 // Check that enough current validators have signed off on  │
+│ the new validator set                                                       │
+│                 bytes32 newCheckpoint =                                     │
+│                         makeCheckpoint(_newValset, state_gravityId);        │
+│                                                                             │
+│                 checkValidatorSignatures(                                   │
+│                         _currentValset.validators,                          │
+│                         _currentValset.powers,                              │
+│                         _v,                                                 │
+│                         _r,                                                 │
+│                         _s,                                                 │
+│                         newCheckpoint,                                      │
+│                         state_powerThreshold                                │
+│                 );                                                          │
+│                                                                             │
+│                 // ACTIONS                                                  │
+│                                                                             │
+│                 // Stored to be used next time to validate that the valset  │
+│                 // supplied by the caller is correct.                       │
+│                 state_lastValsetCheckpoint = newCheckpoint;                 │
+│                                                                             │
+│                 // Store new nonce                                          │
+│                 state_lastValsetNonce = _newValset.valsetNonce;             │
+│                                                                             │
+│                 // Send submission reward to msg.sender if reward token is  │
+│ a valid value                                                               │
+│                 if (_newValset.rewardToken != address(0) &&                 │
+│ _newValset.rewardAmount != 0) {                                             │
+│                         IERC20(_newValset.rewardToken).safeTransfer(msg.sen │
+│ der, _newValset.rewardAmount);                                              │
+│                 }                                                           │
+│                                                                             │
+│                 // LOGS                                                     │
+│                                                                             │
+│                 state_lastEventNonce = state_lastEventNonce.add(1);         │
+│                 emit ValsetUpdatedEvent(_newValset.valsetNonce,             │
+│ state_lastEventNonce, _newValset.rewardAmount, _newValset.rewardToken,      │
+│ _newValset.validators, _newValset.powers);                                  │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function submitBatch(                                               │
+│                 // The validators that approve the batch                    │
+│                 ValsetArgs memory _currentValset,                           │
+│                 // These are arrays of the parts of the validators          │
+│ signatures                                                                  │
+│                 uint8[] memory _v,                                          │
+│                 bytes32[] memory _r,                                        │
+│                 bytes32[] memory _s,                                        │
+│                 // The batch of transactions                                │
+│                 uint256[] memory _amounts,                                  │
+│                 address[] memory _destinations,                             │
+│                 uint256[] memory _fees,                                     │
+│                 uint256 _batchNonce,                                        │
+│                 address _tokenContract,                                     │
+│                 // a block height beyond which this batch is not valid      │
+│                 // used to provide a fee-free timeout                       │
+│                 uint256 _batchTimeout                                       │
+│         ) public nonReentrant {                                             │
+│                 // CHECKS scoped to reduce stack depth                      │
+│                 {                                                           │
+│                         // Check that the batch nonce is higher than the    │
+│ last nonce for this token                                                   │
+│                         require(                                            │
+│                                 state_lastBatchNonces[_tokenContract] <     │
+│ _batchNonce,                                                                │
+│                                 "New batch nonce must be greater than the   │
+│ current nonce"                                                              │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that the block height is less than the     │
+│ timeout height                                                              │
+│                         require(                                            │
+│                                 block.number < _batchTimeout,               │
+│                                 "Batch timeout must be greater than the     │
+│ current block height"                                                       │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that current validators, powers, and       │
+│ signatures (v,r,s) set is well-formed                                       │
+│                         require(                                            │
+│                                 _currentValset.validators.length ==         │
+│ _currentValset.powers.length &&                                             │
+│                                         _currentValset.validators.length == │
+│ _v.length &&                                                                │
+│                                         _currentValset.validators.length == │
+│ _r.length &&                                                                │
+│                                         _currentValset.validators.length == │
+│ _s.length,                                                                  │
+│                                 "Malformed current validator set"           │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that the supplied current validator set    │
+│ matches the saved checkpoint                                                │
+│                         require(                                            │
+│                                 makeCheckpoint(                             │
+│                                         _currentValset,                     │
+│                                         state_gravityId                     │
+│                                 ) == state_lastValsetCheckpoint,            │
+│                                 "Supplied current validators and powers do  │
+│ not match checkpoint."                                                      │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that the transaction batch is well-formed  │
+│                         require(                                            │
+│                                 _amounts.length == _destinations.length &&  │
+│ _amounts.length == _fees.length,                                            │
+│                                 "Malformed batch of transactions"           │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that enough current validators have signed │
+│ off on the transaction batch and valset                                     │
+│                         checkValidatorSignatures(                           │
+│                                 _currentValset.validators,                  │
+│                                 _currentValset.powers,                      │
+│                                 _v,                                         │
+│                                 _r,                                         │
+│                                 _s,                                         │
+│                                 // Get hash of the transaction batch and    │
+│ checkpoint                                                                  │
+│                                 keccak256(                                  │
+│                                         abi.encode(                         │
+│                                                 state_gravityId,            │
+│                                                 // bytes32 encoding of      │
+│ "transactionBatch"                                                          │
+│                                                 0x7472616e73616374696f6e426 │
+│ 174636800000000000000000000000000000000,                                    │
+│                                                 _amounts,                   │
+│                                                 _destinations,              │
+│                                                 _fees,                      │
+│                                                 _batchNonce,                │
+│                                                 _tokenContract,             │
+│                                                 _batchTimeout               │
+│                                         )                                   │
+│                                 ),                                          │
+│                                 state_powerThreshold                        │
+│                         );                                                  │
+│                                                                             │
+│                         // ACTIONS                                          │
+│                                                                             │
+│                         // Store batch nonce                                │
+│                         state_lastBatchNonces[_tokenContract] =             │
+│ _batchNonce;                                                                │
+│                                                                             │
+│                         {                                                   │
+│                                 // Send transaction amounts to destinations │
+│                                 uint256 totalFee;                           │
+│                                 for (uint256 i = 0; i < _amounts.length;    │
+│ i++) {                                                                      │
+│                                         IERC20(_tokenContract).safeTransfer │
+│ (_destinations, _amounts);                                                  │
+│                                         totalFee = totalFee.add(_fees);     │
+│                                 }                                           │
+│                                                                             │
+│                                 // Send transaction fees to msg.sender      │
+│                                 IERC20(_tokenContract).safeTransfer(msg.sen │
+│ der, totalFee);                                                             │
+│                         }                                                   │
+│                 }                                                           │
+│                                                                             │
+│                 // LOGS scoped to reduce stack depth                        │
+│                 {                                                           │
+│                         state_lastEventNonce = state_lastEventNonce.add(1); │
+│                         emit TransactionBatchExecutedEvent(_batchNonce,     │
+│ _tokenContract, state_lastEventNonce);                                      │
+│                 }                                                           │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function submitLogicCall(                                           │
+│                 // The validators that approve the call                     │
+│                 ValsetArgs memory _currentValset,                           │
+│                 // These are arrays of the parts of the validators          │
+│ signatures                                                                  │
+│                 uint8[] memory _v,                                          │
+│                 bytes32[] memory _r,                                        │
+│                 bytes32[] memory _s,                                        │
+│                 LogicCallArgs memory _args                                  │
+│         ) public nonReentrant {                                             │
+│                 // CHECKS scoped to reduce stack depth                      │
+│                 {                                                           │
+│                         // Check that the call has not timed out            │
+│                         require(block.number < _args.timeOut, "Timed out"); │
+│                                                                             │
+│                         // Check that the invalidation nonce is higher than │
+│ the last nonce for this invalidation Id                                     │
+│                         require(                                            │
+│                                 state_invalidationMapping[_args.invalidatio │
+│ nId] < _args.invalidationNonce,                                             │
+│                                 "New invalidation nonce must be greater     │
+│ than the current nonce"                                                     │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that current validators, powers, and       │
+│ signatures (v,r,s) set is well-formed                                       │
+│                         require(                                            │
+│                             _currentValset.validators.length ==             │
+│ _currentValset.powers.length &&                                             │
+│                                         _currentValset.validators.length == │
+│ _v.length &&                                                                │
+│                                         _currentValset.validators.length == │
+│ _r.length &&                                                                │
+│                                         _currentValset.validators.length == │
+│ _s.length,                                                                  │
+│                                 "Malformed current validator set"           │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that the supplied current validator set    │
+│ matches the saved checkpoint                                                │
+│                         require(                                            │
+│                                 makeCheckpoint(                             │
+│                                         _currentValset,                     │
+│                                         state_gravityId                     │
+│                                 ) == state_lastValsetCheckpoint,            │
+│                                 "Supplied current validators and powers do  │
+│ not match checkpoint."                                                      │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that the token transfer list is            │
+│ well-formed                                                                 │
+│                         require(                                            │
+│                                 _args.transferAmounts.length ==             │
+│ _args.transferTokenContracts.length,                                        │
+│                                 "Malformed list of token transfers"         │
+│                         );                                                  │
+│                                                                             │
+│                         // Check that the fee list is well-formed           │
+│                         require(                                            │
+│                                 _args.feeAmounts.length ==                  │
+│ _args.feeTokenContracts.length,                                             │
+│                                 "Malformed list of fees"                    │
+│                         );                                                  │
+│                 }                                                           │
+│                                                                             │
+│                 bytes32 argsHash =                                          │
+│                         keccak256(                                          │
+│                                 abi.encode(                                 │
+│                                         state_gravityId,                    │
+│                                         // bytes32 encoding of "logicCall"  │
+│                                         0x6c6f67696343616c6c000000000000000 │
+│ 0000000000000000000000000000000,                                            │
+│                                         _args.transferAmounts,              │
+│                                         _args.transferTokenContracts,       │
+│                                         _args.feeAmounts,                   │
+│                                         _args.feeTokenContracts,            │
+│                                         _args.logicContractAddress,         │
+│                                         _args.payload,                      │
+│                                         _args.timeOut,                      │
+│                                         _args.invalidationId,               │
+│                                         _args.invalidationNonce             │
+│                                 )                                           │
+│                         );                                                  │
+│                                                                             │
+│                 {                                                           │
+│                         // Check that enough current validators have signed │
+│ off on the transaction batch and valset                                     │
+│                         checkValidatorSignatures(                           │
+│                                 _currentValset.validators,                  │
+│                                 _currentValset.powers,                      │
+│                                 _v,                                         │
+│                                 _r,                                         │
+│                                 _s,                                         │
+│                                 // Get hash of the transaction batch and    │
+│ checkpoint                                                                  │
+│                                 argsHash,                                   │
+│                                 state_powerThreshold                        │
+│                         );                                                  │
+│                 }                                                           │
+│                                                                             │
+│                 // ACTIONS                                                  │
+│                                                                             │
+│                 // Update invaldiation nonce                                │
+│                 state_invalidationMapping[_args.invalidationId] =           │
+│ _args.invalidationNonce;                                                    │
+│                                                                             │
+│                 // Send tokens to the logic contract                        │
+│                 for (uint256 i = 0; i < _args.transferAmounts.length; i++)  │
+│ {                                                                           │
+│                         IERC20(_args.transferTokenContracts).safeTransfer(  │
+│                                 _args.logicContractAddress,                 │
+│                                 _args.transferAmounts                       │
+│                         );                                                  │
+│                 }                                                           │
+│                                                                             │
+│                 // Make call to logic contract                              │
+│                 bytes memory returnData =                                   │
+│ Address.functionCall(_args.logicContractAddress, _args.payload);            │
+│                                                                             │
+│                 // Send fees to msg.sender                                  │
+│                 for (uint256 i = 0; i < _args.feeAmounts.length; i++) {     │
+│                         IERC20(_args.feeTokenContracts).safeTransfer(msg.se │
+│ nder, _args.feeAmounts);                                                    │
+│                 }                                                           │
+│                                                                             │
+│                 // LOGS scoped to reduce stack depth                        │
+│                 {                                                           │
+│                         state_lastEventNonce = state_lastEventNonce.add(1); │
+│                         emit LogicCallEvent(                                │
+│                                 _args.invalidationId,                       │
+│                                 _args.invalidationNonce,                    │
+│                                 returnData,                                 │
+│                                 state_lastEventNonce                        │
+│                         );                                                  │
+│                 }                                                           │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function IterativeHash(                                             │
+│                 address[] memory _validators,                               │
+│                 uint256[] memory _powers,                                   │
+│                 uint256 _valsetNonce,                                       │
+│                 bytes32 _gravityId                                          │
+│         ) public {                                                          │
+│                 // bytes32 encoding of the string "checkpoint"              │
+│                 bytes32 methodName =                                        │
+│ 0x636865636b706f696e7400000000000000000000000000000000000000000000;         │
+│                                                                             │
+│                 bytes32 checkpoint = keccak256(abi.encode(_gravityId,       │
+│ methodName, _valsetNonce));                                                 │
+│                                                                             │
+│                 // Iterative hashing of valset                              │
+│                 {                                                           │
+│                         for (uint256 i = 0; i < _validators.length; i =     │
+│ i.add(1)) {                                                                 │
+│                                 // Check that validator powers are          │
+│ decreasing or equal (this allows the next                                   │
+│                                 // caller to break out of signature         │
+│ evaluation ASAP to save more gas)                                           │
+│                                 if (i != 0) {                               │
+│                                         require(                            │
+│                                                 !(_powers > _powers),       │
+│                                                 "Validator power must not   │
+│ be higher than previous validator in batch"                                 │
+│                                         );                                  │
+│                                 }                                           │
+│                                 checkpoint =                                │
+│ keccak256(abi.encode(checkpoint, _validators, _powers));                    │
+│                         }                                                   │
+│                 }                                                           │
+│                                                                             │
+│                 lastCheckpoint = checkpoint;                                │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function ConcatHash(                                                │
+│                 address[] memory _validators,                               │
+│                 uint256[] memory _powers,                                   │
+│                 uint256 _valsetNonce,                                       │
+│                 bytes32 _gravityId                                          │
+│         ) public {                                                          │
+│                 // bytes32 encoding of the string "checkpoint"              │
+│                 bytes32 methodName =                                        │
+│ 0x636865636b706f696e7400000000000000000000000000000000000000000000;         │
+│                                                                             │
+│                 bytes32 idHash = keccak256(abi.encode(_gravityId,           │
+│ methodName, _valsetNonce));                                                 │
+│                                                                             │
+│                 bytes32 validatorHash = keccak256(abi.encode(_validators)); │
+│                                                                             │
+│                 bytes32 powersHash = keccak256(abi.encode(_powers));        │
+│                                                                             │
+│                 bytes32 checkpoint = keccak256(abi.encode(idHash,           │
+│ validatorHash, powersHash));                                                │
+│                                                                             │
+│                 lastCheckpoint = checkpoint;                                │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│         function ConcatHash2(                                               │
+│                 address[] memory _validators,                               │
+│                 uint256[] memory _powers,                                   │
+│                 uint256 _valsetNonce,                                       │
+│                 bytes32 _gravityId                                          │
+│         ) public {                                                          │
+│                 // bytes32 encoding of the string "checkpoint"              │
+│                 bytes32 methodName =                                        │
+│ 0x636865636b706f696e7400000000000000000000000000000000000000000000;         │
+│                                                                             │
+│                 bytes32 checkpoint = keccak256(                             │
+│                         abi.encode(_gravityId, methodName, _valsetNonce,    │
+│ _validators, _powers)                                                       │
+│                 );                                                          │
+│                                                                             │
+│                 lastCheckpoint = checkpoint;                                │
+│         }                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                   Summary                   
+┌──────────────────────┬────────────────────┐
+│ Key                  │ Value              │
+├──────────────────────┼────────────────────┤
+│ Files                │ 12                 │
+│ Contracts            │ 12                 │
+│ Functions            │ 14                 │
+│ Lines of Code        │ 1017               │
+│ Used Time            │ 11.576742172241211 │
+│ Estimated Cost (USD) │ 0.005727           │
+└──────────────────────┴────────────────────┘

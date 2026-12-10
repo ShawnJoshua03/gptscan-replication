@@ -1,0 +1,103 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\107\\contracts\\farming\\LPFarming.sol",
+                    "range": {
+                        "start": {
+                            "line": 288
+                        },
+                        "end": {
+                            "line": 311
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\107\\contracts\\farming\\LPFarming.sol",
+                    "range": {
+                        "start": {
+                            "line": 279
+                        },
+                        "end": {
+                            "line": 284
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\107\\contracts\\vaults\\yVault\\yVault.sol",
+                    "range": {
+                        "start": {
+                            "line": 142
+                        },
+                        "end": {
+                            "line": 157
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\107\\contracts\\vaults\\yVault\\yVault.sol",
+                    "range": {
+                        "start": {
+                            "line": 166
+                        },
+                        "end": {
+                            "line": 184
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\107\\contracts\\vaults\\yVault\\yVault.sol",
+                    "range": {
+                        "start": {
+                            "line": 193
+                        },
+                        "end": {
+                            "line": 197
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

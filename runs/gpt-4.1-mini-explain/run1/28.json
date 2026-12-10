@@ -1,0 +1,73 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\28\\contracts\\Auctions\\DutchAuction.sol",
+                    "range": {
+                        "start": {
+                            "line": 340
+                        },
+                        "end": {
+                            "line": 350
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\28\\contracts\\Auctions\\BatchAuction.sol",
+                    "range": {
+                        "start": {
+                            "line": 317
+                        },
+                        "end": {
+                            "line": 335
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\28\\contracts\\Farms\\MISOMasterChef.sol",
+                    "range": {
+                        "start": {
+                            "line": 257
+                        },
+                        "end": {
+                            "line": 275
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\28\\contracts\\Farms\\MISOMasterChef.sol",
+                    "range": {
+                        "start": {
+                            "line": 298
+                        },
+                        "end": {
+                            "line": 314
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

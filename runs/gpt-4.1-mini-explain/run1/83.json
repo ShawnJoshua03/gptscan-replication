@@ -1,0 +1,61 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\83\\contracts\\MasterChef.sol",
+                    "range": {
+                        "start": {
+                            "line": 113
+                        },
+                        "end": {
+                            "line": 124
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\83\\contracts\\MasterChef.sol",
+                    "range": {
+                        "start": {
+                            "line": 135
+                        },
+                        "end": {
+                            "line": 154
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\83\\contracts\\MasterChef.sol",
+                    "range": {
+                        "start": {
+                            "line": 127
+                        },
+                        "end": {
+                            "line": 132
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

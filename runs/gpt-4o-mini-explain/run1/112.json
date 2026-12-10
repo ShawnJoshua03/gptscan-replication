@@ -1,0 +1,103 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\112\\backd\\contracts\\CvxCrvRewardsLocker.sol",
+                    "range": {
+                        "start": {
+                            "line": 235
+                        },
+                        "end": {
+                            "line": 263
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\112\\backd\\contracts\\CvxCrvRewardsLocker.sol",
+                    "range": {
+                        "start": {
+                            "line": 211
+                        },
+                        "end": {
+                            "line": 215
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "wrong-order-checkpoint",
+            "severity": "HIGH",
+            "title": "MWE-208: Wrong Order for Checkpoint",
+            "description": "Invoking user checkpoint should be executed before calculating new balance, share, stake, loan or fee.",
+            "recommendation": "Check the business logic and move the statements about invoking user checkpoint forward.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\112\\backd\\contracts\\StakerVault.sol",
+                    "range": {
+                        "start": {
+                            "line": 105
+                        },
+                        "end": {
+                            "line": 123
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\112\\backd\\contracts\\tokenomics\\AmmConvexGauge.sol",
+                    "range": {
+                        "start": {
+                            "line": 185
+                        },
+                        "end": {
+                            "line": 212
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "wrong-order-interest",
+            "severity": "HIGH",
+            "title": "MWE-209: Wrong Order for Interest or ExchangeRate",
+            "description": "Update of interest or exchange rate should be executed before calculating new balance, share, stake, loan or fee.",
+            "recommendation": "Check the business logic and move the statements about updating exchange rate or interest forward.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\112\\backd\\contracts\\tokenomics\\LpGauge.sol",
+                    "range": {
+                        "start": {
+                            "line": 66
+                        },
+                        "end": {
+                            "line": 79
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

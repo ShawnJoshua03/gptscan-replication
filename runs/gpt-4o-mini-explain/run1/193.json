@@ -1,0 +1,505 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\src\\Pair.sol",
+                    "range": {
+                        "start": {
+                            "line": 417
+                        },
+                        "end": {
+                            "line": 428
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\src\\Pair.sol",
+                    "range": {
+                        "start": {
+                            "line": 63
+                        },
+                        "end": {
+                            "line": 99
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\src\\Pair.sol",
+                    "range": {
+                        "start": {
+                            "line": 435
+                        },
+                        "end": {
+                            "line": 441
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\src\\Pair.sol",
+                    "range": {
+                        "start": {
+                            "line": 107
+                        },
+                        "end": {
+                            "line": 141
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\src\\Pair.sol",
+                    "range": {
+                        "start": {
+                            "line": 447
+                        },
+                        "end": {
+                            "line": 459
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\src\\Pair.sol",
+                    "range": {
+                        "start": {
+                            "line": 182
+                        },
+                        "end": {
+                            "line": 207
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\integration\\AddBuySellRemove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 11
+                        },
+                        "end": {
+                            "line": 45
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Add.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 25
+                        },
+                        "end": {
+                            "line": 37
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Add.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 53
+                        },
+                        "end": {
+                            "line": 68
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Buy.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 47
+                        },
+                        "end": {
+                            "line": 64
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Buy.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 66
+                        },
+                        "end": {
+                            "line": 83
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Close.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 71
+                        },
+                        "end": {
+                            "line": 83
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\NftAdd.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 77
+                        },
+                        "end": {
+                            "line": 108
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\NftAdd.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 110
+                        },
+                        "end": {
+                            "line": 123
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\NftBuy.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 49
+                        },
+                        "end": {
+                            "line": 66
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\NftRemove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 68
+                        },
+                        "end": {
+                            "line": 90
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\NftRemove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 68
+                        },
+                        "end": {
+                            "line": 90
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\NftSell.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 48
+                        },
+                        "end": {
+                            "line": 66
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Price.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 12
+                        },
+                        "end": {
+                            "line": 37
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Remove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 30
+                        },
+                        "end": {
+                            "line": 45
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Remove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 65
+                        },
+                        "end": {
+                            "line": 88
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Remove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 90
+                        },
+                        "end": {
+                            "line": 113
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Remove.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 90
+                        },
+                        "end": {
+                            "line": 113
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Sell.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 48
+                        },
+                        "end": {
+                            "line": 65
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "unauthorized-transfer",
+            "severity": "HIGH",
+            "title": "MWE-207: Unauthorized Transfer",
+            "description": "The contract allows transferring tokens from an address different from the message sender without checking the approval of the address owner.",
+            "recommendation": "Check the business logic about the transfer and add the approval check if necessary.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\193\\test\\Pair\\unit\\Sell.t.sol",
+                    "range": {
+                        "start": {
+                            "line": 67
+                        },
+                        "end": {
+                            "line": 84
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

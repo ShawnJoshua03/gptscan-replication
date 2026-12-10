@@ -1,0 +1,593 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[19:15:02] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-114-24kruaio             
+           \src\tasks.py", line 152, in simple_cli                             
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-114-24kruaio             
+           \src\tasks.py", line 99, in compile_project                         
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-114-24kruaio             
+           \src\tasks.py", line 128, in _compile_relative                      
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│   function redeemToken(uint256 _redeemAmount) external override             │
+│ nonReentrant returns (uint256) {                                            │
+│     address _underlyingAssetAddress = _tokenAddress();                      │
+│     IERC20 _assetToken = IERC20(_underlyingAssetAddress);                   │
+│                                                                             │
+│     uint256 _shares = _tokenToShares(_redeemAmount);                        │
+│     _burn(msg.sender, _shares);                                             │
+│                                                                             │
+│     uint256 _beforeBalance = _assetToken.balanceOf(address(this));          │
+│     _pool().withdraw(_underlyingAssetAddress, _redeemAmount,                │
+│ address(this));                                                             │
+│     uint256 _afterBalance = _assetToken.balanceOf(address(this));           │
+│                                                                             │
+│     uint256 _balanceDiff = _afterBalance.sub(_beforeBalance);               │
+│     _assetToken.safeTransfer(msg.sender, _balanceDiff);                     │
+│                                                                             │
+│     emit RedeemedToken(msg.sender, _shares, _redeemAmount);                 │
+│     return _balanceDiff;                                                    │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The provided code calculates the number of shares based on the amount of    │
+│ tokens and the total supply of shares. It uses the balance of aToken, which │
+│ is likely tied to the liquidity or value of the underlying assets, to       │
+│ determine the conversion from tokens to shares. This indicates that the     │
+│ contract does involve a calculation related to token value based on         │
+│ reserves or balances.                                                       │
+│                                                                             │
+│ Answer: Yes                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function redeemToken(uint256 _redeemAmount) external override             │
+│ nonReentrant returns (uint256) {                                            │
+│     address _underlyingAssetAddress = _tokenAddress();                      │
+│     IERC20 _assetToken = IERC20(_underlyingAssetAddress);                   │
+│                                                                             │
+│     uint256 _shares = _tokenToShares(_redeemAmount);                        │
+│     _burn(msg.sender, _shares);                                             │
+│                                                                             │
+│     uint256 _beforeBalance = _assetToken.balanceOf(address(this));          │
+│     _pool().withdraw(_underlyingAssetAddress, _redeemAmount,                │
+│ address(this));                                                             │
+│     uint256 _afterBalance = _assetToken.balanceOf(address(this));           │
+│                                                                             │
+│     uint256 _balanceDiff = _afterBalance.sub(_beforeBalance);               │
+│     _assetToken.safeTransfer(msg.sender, _balanceDiff);                     │
+│                                                                             │
+│     emit RedeemedToken(msg.sender, _shares, _redeemAmount);                 │
+│     return _balanceDiff;                                                    │
+│   }                                                                         │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function redeemToken(uint256 _redeemAmount) external override             │
+│ nonReentrant returns (uint256) {                                            │
+│     address _underlyingAssetAddress = _tokenAddress();                      │
+│     IERC20 _assetToken = IERC20(_underlyingAssetAddress);                   │
+│                                                                             │
+│     uint256 _shares = _tokenToShares(_redeemAmount);                        │
+│     _burn(msg.sender, _shares);                                             │
+│                                                                             │
+│     uint256 _beforeBalance = _assetToken.balanceOf(address(this));          │
+│     _pool().withdraw(_underlyingAssetAddress, _redeemAmount,                │
+│ address(this));                                                             │
+│     uint256 _afterBalance = _assetToken.balanceOf(address(this));           │
+│                                                                             │
+│     uint256 _balanceDiff = _afterBalance.sub(_beforeBalance);               │
+│     _assetToken.safeTransfer(msg.sender, _balanceDiff);                     │
+│                                                                             │
+│     emit RedeemedToken(msg.sender, _shares, _redeemAmount);                 │
+│     return _balanceDiff;                                                    │
+│   }                                                                         │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The provided smart contract code includes a function that calculates the    │
+│ number of shares based on the amount of tokens being redeemed and the total │
+│ supply of shares. It uses the balance of a token held by the contract to    │
+│ determine how many tokens to transfer back to the user after redeeming      │
+│ shares. This indicates that the contract does involve calculations related  │
+│ to token value based on balances and supply.                                │
+│                                                                             │
+│ Answer: Yes                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function supplyTokenTo(uint256 _depositAmount, address _to) external      │
+│ override nonReentrant {                                                     │
+│     uint256 _shares = _tokenToShares(_depositAmount);                       │
+│     require(_shares > 0, "AaveV3YS/shares-gt-zero");                        │
+│                                                                             │
+│     address _underlyingAssetAddress = _tokenAddress();                      │
+│     IERC20(_underlyingAssetAddress).safeTransferFrom(msg.sender,            │
+│ address(this), _depositAmount);                                             │
+│     _pool().supply(_underlyingAssetAddress, _depositAmount, address(this),  │
+│ REFERRAL_CODE);                                                             │
+│                                                                             │
+│     _mint(_to, _shares);                                                    │
+│                                                                             │
+│     emit SuppliedTokenTo(msg.sender, _shares, _depositAmount, _to);         │
+│   }                                                                         │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "Yes",                                                               │
+│   "2": "Yes"                                                                │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function supplyTokenTo(uint256 _depositAmount, address _to) external      │
+│ override nonReentrant {                                                     │
+│     uint256 _shares = _tokenToShares(_depositAmount);                       │
+│     require(_shares > 0, "AaveV3YS/shares-gt-zero");                        │
+│                                                                             │
+│     address _underlyingAssetAddress = _tokenAddress();                      │
+│     IERC20(_underlyingAssetAddress).safeTransferFrom(msg.sender,            │
+│ address(this), _depositAmount);                                             │
+│     _pool().supply(_underlyingAssetAddress, _depositAmount, address(this),  │
+│ REFERRAL_CODE);                                                             │
+│                                                                             │
+│     _mint(_to, _shares);                                                    │
+│                                                                             │
+│     emit SuppliedTokenTo(msg.sender, _shares, _depositAmount, _to);         │
+│   }                                                                         │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code checks if the total supply of shares is zero and, if so, it        │
+│ calculates the shares directly based on the deposit amount. This means that │
+│ when the liquidity is zero, the total shares will be set to the amount of   │
+│ the first deposit. Therefore, the contract does indeed deposit/mint/add to  │
+│ the liquidity pool and set the total share to the number of the first       │
+│ deposit when the supply is zero.                                            │
+│                                                                             │
+│ Answer: Yes                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function supplyTokenTo(uint256 _depositAmount, address _to) external      │
+│ override nonReentrant {                                                     │
+│     uint256 _shares = _tokenToShares(_depositAmount);                       │
+│     require(_shares > 0, "AaveV3YS/shares-gt-zero");                        │
+│                                                                             │
+│     address _underlyingAssetAddress = _tokenAddress();                      │
+│     IERC20(_underlyingAssetAddress).safeTransferFrom(msg.sender,            │
+│ address(this), _depositAmount);                                             │
+│     _pool().supply(_underlyingAssetAddress, _depositAmount, address(this),  │
+│ REFERRAL_CODE);                                                             │
+│                                                                             │
+│     _mint(_to, _shares);                                                    │
+│                                                                             │
+│     emit SuppliedTokenTo(msg.sender, _shares, _depositAmount, _to);         │
+│   }                                                                         │
+│   function _tokenToShares(uint256 _tokens) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // shares = (tokens * totalShares) / yieldSourceATokenTotalSupply       │
+│     return _supply == 0 ? _tokens :                                         │
+│ _tokens.mul(_supply).div(aToken.balanceOf(address(this)));                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The provided smart contract code includes a function `_tokenToShares` that  │
+│ calculates the number of shares based on the amount of tokens supplied and  │
+│ the total supply of shares. This calculation involves the balance of an     │
+│ aToken, which is related to the liquidity and value of the underlying asset │
+│ in the context of an Automated Market Maker (AMM). Therefore, it does       │
+│ involve a calculation that relates to the value of tokens based on market   │
+│ reserves.                                                                   │
+│                                                                             │
+│ Answer: Yes                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function _sharesToToken(uint256 _shares) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // tokens = (shares * yieldSourceATokenTotalSupply) / totalShares       │
+│     return _supply == 0 ? _shares :                                         │
+│ _shares.mul(aToken.balanceOf(address(this))).div(_supply);                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function _sharesToToken(uint256 _shares) internal view returns (uint256)  │
+│ {                                                                           │
+│     uint256 _supply = totalSupply();                                        │
+│                                                                             │
+│     // tokens = (shares * yieldSourceATokenTotalSupply) / totalShares       │
+│     return _supply == 0 ? _shares :                                         │
+│ _shares.mul(aToken.balanceOf(address(this))).div(_supply);                  │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The provided code calculates the token amount based on the shares provided, │
+│ using the total supply of tokens and the balance of a specific token        │
+│ (aToken) held by the contract. This indicates that it is determining the    │
+│ value of tokens in relation to the shares and the total supply, which is a  │
+│ form of calculating the token's value based on liquidity. Therefore, it     │
+│ does involve a calculation related to token value based on reserves or      │
+│ supply.                                                                     │
+│                                                                             │
+│ Answer: Yes                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable                                                     │
+│ name":"aToken.balanceOf(address(this))","Description":"Holds the custom     │
+│ token balance used for liquidity calculation."}, "VariableB":{"Variable     │
+│ name":"_supply","Description":"Holds the calculated value/price of LP       │
+│ token."}}                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 19:15:18] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             114\aave-v3-yield-source\contracts\Aa             
+                             veV3YieldSource.sol, current                      
+                             function: _tokenToShares, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-114-24kruaio\src\tasks.py",                 
+                             line 226, in simple_cli                           
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_beforeBalance","Description":"Holds the     │
+│ balance of the asset token before the withdrawal from the                   │
+│ pool."},"VariableB":{"Variable name":"_shares","Description":"Holds the     │
+│ calculated value representing the LP token shares."}}                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 19:15:19] ERROR    tasks: Static analysis failed:        tasks.py:343
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:345
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             114\aave-v3-yield-source\contracts\Aa             
+                             veV3YieldSource.sol, current                      
+                             function: _tokenToShares, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:346
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-114-24kruaio\src\tasks.py",                 
+                             line 306, in simple_cli                           
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             validation")                                      
+                             Exception: The description of                     
+                             variable did not pass the validation              
+                                                                               
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_supply","Description":"Holds the value of   │
+│ total minted share or amount."},"VariableB":{"Variable                      │
+│ name":"_supply","Description":"Holds the total supply/liquidity and is used │
+│ by the conditional branch to determine if the supply/liquidity is           │
+│ 0."},"VariableC":{"Variable name":"_tokens","Description":"Holds the value  │
+│ of the deposit/mint/add amount."}}                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 19:15:20] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"_shares","Description":"Total minted share   │
+│ or amount"},"VariableB":{"Variable name":"_pool()","Description":"Holds the │
+│ total supply/liquidity and is used to determine if supply/liquidity is      │
+│ 0"},"VariableC":{"Variable name":"_depositAmount","Description":"Value of   │
+│ the deposit/mint/add amount"}}                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 19:15:22] WARNING  static_check: Falcon is not    static_check.py:123
+                             initialized, skipping first                       
+                             deposit check                                     
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"_shares":"Calculated shares based on the deposit             │
+│ amount."},"VariableB":{"_shares":"Calculated shares representing the value  │
+│ of the LP token."}}                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable                                                     │
+│ name":"aToken.balanceOf(address(this))","Description":"Holds the custom     │
+│ token balance of the contract."},"VariableB":{"Variable                     │
+│ name":"_supply","Description":"Holds the total supply of LP tokens."}}      │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 19:15:24] ERROR    tasks: Static analysis failed:        tasks.py:265
+                             Invalid args                                      
+                    ERROR    tasks: Current File:                  tasks.py:267
+                             C:\Users\shawn\gptscan\w3b\contracts\             
+                             114\aave-v3-yield-source\contracts\Aa             
+                             veV3YieldSource.sol, current                      
+                             function: _sharesToToken, current                 
+                             vul: price-manipulation                           
+                    ERROR    tasks: Traceback (most recent call    tasks.py:268
+                             last):                                            
+                               File                                            
+                             "C:\Users\shawn\AppData\Local\Temp\gp             
+                             tscan-114-24kruaio\src\tasks.py",                 
+                             line 226, in simple_cli                           
+                                 raise Exception("The description              
+                             of variable did not pass the                      
+                             `validate_description` validation")               
+                             Exception: The description of                     
+                             variable did not pass the                         
+                             `validate_description` validation                 
+                                                                               
+                                 Scan Results                                  
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│ Type                    │ Description             │ Affected Files          │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 357  │   fu… │ │
+│                         │                         │ │      │ -    │ _tok… │ │
+│                         │                         │ │      │ 362  │ _tok… │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │ view  │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ (uin… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _sup… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ shar… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (tok… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ yiel… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _sup… │ │
+│                         │                         │ │      │      │ == 0  │ │
+│                         │                         │ │      │      │ ?     │ │
+│                         │                         │ │      │      │ _tok… │ │
+│                         │                         │ │      │      │ :     │ │
+│                         │                         │ │      │      │ _tok… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │   }   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │ C:\… │ 231  │   fu… │ │
+│                         │                         │ │      │ -    │ supp… │ │
+│                         │                         │ │      │ 242  │ _dep… │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ _to)  │ │
+│                         │                         │ │      │      │ exte… │ │
+│                         │                         │ │      │      │ over… │ │
+│                         │                         │ │      │      │ nonR… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _sha… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _tok… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ > 0,  │ │
+│                         │                         │ │      │      │ "Aav… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _und… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _tok… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ _dep… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _dep… │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ REFE… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _sha… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Supp… │ │
+│                         │                         │ │      │      │ _sha… │ │
+│                         │                         │ │      │      │ _dep… │ │
+│                         │                         │ │      │      │ _to); │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │   }   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                   Summary                   
+┌──────────────────────┬────────────────────┐
+│ Key                  │ Value              │
+├──────────────────────┼────────────────────┤
+│ Files                │ 1                  │
+│ Contracts            │ 1                  │
+│ Functions            │ 8                  │
+│ Lines of Code        │ 402                │
+│ Used Time            │ 21.714878797531128 │
+│ Estimated Cost (USD) │ 0.0087665          │
+└──────────────────────┴────────────────────┘

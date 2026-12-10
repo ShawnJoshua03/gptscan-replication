@@ -1,0 +1,115 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\68\\contracts\\basket\\contracts\\facets\\Basket\\BasketFacet.sol",
+                    "range": {
+                        "start": {
+                            "line": 143
+                        },
+                        "end": {
+                            "line": 185
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\68\\contracts\\basket\\contracts\\facets\\Basket\\BasketFacet.sol",
+                    "range": {
+                        "start": {
+                            "line": 188
+                        },
+                        "end": {
+                            "line": 234
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\68\\contracts\\basket\\contracts\\singleJoinExit\\SingleNativeTokenExitV2.sol",
+                    "range": {
+                        "start": {
+                            "line": 59
+                        },
+                        "end": {
+                            "line": 88
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\68\\contracts\\basket\\contracts\\facets\\Basket\\BasketFacet.sol",
+                    "range": {
+                        "start": {
+                            "line": 332
+                        },
+                        "end": {
+                            "line": 362
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\68\\contracts\\basket\\contracts\\singleJoinExit\\SingleTokenJoin.sol",
+                    "range": {
+                        "start": {
+                            "line": 73
+                        },
+                        "end": {
+                            "line": 140
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\68\\contracts\\basket\\contracts\\singleJoinExit\\SingleTokenJoin.sol",
+                    "range": {
+                        "start": {
+                            "line": 47
+                        },
+                        "end": {
+                            "line": 71
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

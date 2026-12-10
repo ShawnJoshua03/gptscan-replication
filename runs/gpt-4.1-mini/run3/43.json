@@ -1,0 +1,73 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\43\\contracts\\DelegatedStaking.sol",
+                    "range": {
+                        "start": {
+                            "line": 119
+                        },
+                        "end": {
+                            "line": 131
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\43\\contracts\\DelegatedStaking.sol",
+                    "range": {
+                        "start": {
+                            "line": 172
+                        },
+                        "end": {
+                            "line": 214
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\43\\contracts\\DelegatedStaking.sol",
+                    "range": {
+                        "start": {
+                            "line": 134
+                        },
+                        "end": {
+                            "line": 157
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\43\\contracts\\DelegatedStaking.sol",
+                    "range": {
+                        "start": {
+                            "line": 217
+                        },
+                        "end": {
+                            "line": 256
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

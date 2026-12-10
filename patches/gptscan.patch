@@ -1,11 +1,20 @@
 diff --git a/src/analyze_pipeline.py b/src/analyze_pipeline.py
-index aed78c1..ffa3c58 100644
+index aed78c1..2036b1c 100644
 --- a/src/analyze_pipeline.py
 +++ b/src/analyze_pipeline.py
-@@ -18,20 +18,42 @@ import rich_utils
+@@ -18,20 +18,51 @@ import rich_utils
  logger = logging.getLogger(__name__)
  console = rich.get_console()
  
++def _is_yes(res):
++    # With GPTSCAN_PROMPT=explain the model reasons first and ends with "Answer: Yes/No".
++    if os.environ.get("GPTSCAN_PROMPT") == "explain":
++        found = re.findall(r"answer\s*:\s*\**\s*(yes|no)", res, re.IGNORECASE)
++        if found:
++            return found[-1].lower() == "yes"
++    return res.lower().startswith("yes")
++
++
 +def _log_llm_failure(reason, prompt):
 +    # Replication instrumentation: failed LLM calls are otherwise swallowed
 +    # by callers and look like "no vulnerability", which lowers recall.
@@ -53,6 +62,24 @@ index aed78c1..ffa3c58 100644
              # logger.info("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
              # logger.info(f"Received message: \n{res}")
              # logger.info("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
+@@ -320,7 +351,7 @@ def ask_whether_has_vul_with_scenario_v9(src_folder: str, rules: List[dict]) ->
+                                     console.print(rich_utils.make_prompt_panel(function_data["source"], has_property_rules[int_key-1]["property"][0]+" "+has_property_rules[int_key-1]["property"][1], "Single Choice Scenario"))
+                                     res = ask_with_timeout(prompt)
+                                     # process answer
+-                                    if res.lower().startswith("yes"):
++                                    if _is_yes(res):
+                                         meta_data["files_after_step_2"].add(file)
+                                         meta_data["contracts_after_step_2"].add(f"{file}!!!{contract}")
+                                         meta_data["functions_after_step_2"].add(f"{file}!!!{contract}!!!{func_}")
+@@ -427,7 +458,7 @@ def ask_whether_has_vul_with_scenario_v9(src_folder: str, rules: List[dict]) ->
+                                     console.print(rich_utils.make_prompt_panel(caller_c+"\n"+function_data["source"], rules_for_caller[int_key-1]["property"][0]+" "+rules_for_caller[int_key-1]["property"][1], "Single Choice Scenario"))
+                                     res = ask_with_timeout(prompt)
+                                     # process answer
+-                                    if res.lower().startswith("yes"):
++                                    if _is_yes(res):
+                                         meta_data["files_after_step_2"].add(file)
+                                         meta_data["contracts_after_step_2"].add(f"{file}!!!{contract}")
+                                         meta_data["functions_after_step_2"].add(f"{file}!!!{contract}!!!{func_}")
 diff --git a/src/chatgpt_api.py b/src/chatgpt_api.py
 index 1c895e1..20558b1 100644
 --- a/src/chatgpt_api.py
@@ -81,6 +108,28 @@ index 1c895e1..20558b1 100644
                          # model="gpt-3.5-turbo-0613",
                          # model="gpt-3.5-turbo",
                          # model="gpt-4",
+diff --git a/src/query_template.py b/src/query_template.py
+index 9321193..b6d1448 100644
+--- a/src/query_template.py
++++ b/src/query_template.py
+@@ -1,3 +1,4 @@
++import os
+ from typing import List, Dict
+ 
+ 
+@@ -357,6 +358,12 @@ When you do such semantic mapping, please strictly follow these three rules:
+ 
+ 
+ def prompt_single_yes_no_question(question:str, code:str) -> str:
++    if os.environ.get("GPTSCAN_PROMPT") == "explain":
++        return f"""Does the following smart contract code "{question}"?
++First explain your reasoning in at most three sentences, referring to the code. Then, on the last line, write exactly "Answer: Yes" or "Answer: No".
++
++{code}
++    """
+     question_template = f"""Does the following smart contract code "{question}"? Answer only "Yes" or "No".
+ 
+ {code}
 diff --git a/src/tasks.py b/src/tasks.py
 index 5f5dad2..5f0255d 100644
 --- a/src/tasks.py

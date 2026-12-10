@@ -107,6 +107,8 @@ def run_one(pid, args, outdir: Path, key: str):
         res["solc"] = v
     if args.dry_run:
         env["GPTSCAN_DRYRUN"] = "1"
+    if args.prompt != "default":
+        env["GPTSCAN_PROMPT"] = args.prompt
     t0 = time.time()
     with open(outdir / f"{pid}.log", "w", encoding="utf-8") as log:
         try:
@@ -143,6 +145,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--prompt", choices=["default", "explain"], default="default",
+                    help="property-question prompt; 'explain' asks for reasoning before the yes/no")
     ap.add_argument("ids", nargs="*")
     args = ap.parse_args()
     if args.dry_run:
@@ -152,7 +156,7 @@ def main():
         if not key.startswith("sk-"):
             raise SystemExit(f"{KEY_FILE} does not contain an OpenAI key (should start with sk-)")
     ids = args.ids or project_ids()
-    tag = args.model + ("-dryrun" if args.dry_run else "")
+    tag = args.model + ("-explain" if args.prompt == "explain" else "") + ("-dryrun" if args.dry_run else "")
     outdir = OUT_ROOT / tag / f"run{args.run}"
     outdir.mkdir(parents=True, exist_ok=True)
 

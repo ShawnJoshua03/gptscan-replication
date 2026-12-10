@@ -1,0 +1,1320 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[18:56:42] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-54-b796yfy2\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-54-b796yfy2\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-54-b796yfy2\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function recordKeyPurchase(                                               │
+│     uint _value,                                                            │
+│     address _referrer                                                       │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyFromDeployedLock()                                                  │
+│   {                                                                         │
+│     if(_value > 0) {                                                        │
+│       uint valueInETH;                                                      │
+│       address tokenAddress = IPublicLock(msg.sender).tokenAddress();        │
+│       if(tokenAddress != address(0) && tokenAddress != weth) {              │
+│         // If priced in an ERC-20 token, find the supported uniswap oracle  │
+│         IUniswapOracle oracle = uniswapOracles;                             │
+│         if(address(oracle) != address(0)) {                                 │
+│           valueInETH = oracle.updateAndConsult(tokenAddress, _value, weth); │
+│         }                                                                   │
+│       }                                                                     │
+│       else {                                                                │
+│         // If priced in ETH (or value is 0), no conversion is required      │
+│         valueInETH = _value;                                                │
+│       }                                                                     │
+│                                                                             │
+│       grossNetworkProduct = grossNetworkProduct + valueInETH;               │
+│       // If GNP does not overflow, the lock totalSales should be safe       │
+│       locks.totalSales += valueInETH;                                       │
+│                                                                             │
+│       // Mint UDT                                                           │
+│       if(_referrer != address(0))                                           │
+│       {                                                                     │
+│         IUniswapOracle udtOracle = uniswapOracles;                          │
+│         if(address(udtOracle) != address(0))                                │
+│         {                                                                   │
+│           // Get the value of 1 UDT (w/ 18 decimals) in ETH                 │
+│           uint udtPrice = udtOracle.updateAndConsult(udt, 10 ** 18, weth);  │
+│                                                                             │
+│           // tokensToDistribute is either == to the gas cost times 1.25 to  │
+│ cover the 20% dev cut                                                       │
+│           uint tokensToDistribute = (estimatedGasForPurchase * tx.gasprice) │
+│ * (125 * 10 ** 18) / 100 / udtPrice;                                        │
+│                                                                             │
+│           // or tokensToDistribute is capped by network GDP growth          │
+│           uint maxTokens = 0;                                               │
+│           if (chainId > 1)                                                  │
+│           {                                                                 │
+│             // non mainnet: we distribute tokens using asymptotic curve     │
+│ between 0 and 0.5                                                           │
+│             // maxTokens =                                                  │
+│ IMintableERC20(udt).balanceOf(address(this)).mul((valueInETH /              │
+│ grossNetworkProduct) / (2 + 2 * valueInETH / grossNetworkProduct));         │
+│             maxTokens = IMintableERC20(udt).balanceOf(address(this)) *      │
+│ valueInETH / (2 + 2 * valueInETH / grossNetworkProduct) /                   │
+│ grossNetworkProduct;                                                        │
+│           } else {                                                          │
+│             // Mainnet: we mint new token using log curve                   │
+│             maxTokens = IMintableERC20(udt).totalSupply() * valueInETH / 2  │
+│ / grossNetworkProduct;                                                      │
+│           }                                                                 │
+│                                                                             │
+│           // cap to GDP growth!                                             │
+│           if(tokensToDistribute > maxTokens)                                │
+│           {                                                                 │
+│             tokensToDistribute = maxTokens;                                 │
+│           }                                                                 │
+│                                                                             │
+│           if(tokensToDistribute > 0)                                        │
+│           {                                                                 │
+│             // 80% goes to the referrer, 20% to the Unlock dev - round in   │
+│ favor of the referrer                                                       │
+│             uint devReward = tokensToDistribute * 20 / 100;                 │
+│             if (chainId > 1)                                                │
+│             {                                                               │
+│               uint balance = IMintableERC20(udt).balanceOf(address(this));  │
+│               if (balance > tokensToDistribute) {                           │
+│                 // Only distribute if there are enough tokens               │
+│                 IMintableERC20(udt).transfer(_referrer, tokensToDistribute  │
+│ - devReward);                                                               │
+│                 IMintableERC20(udt).transfer(owner(), devReward);           │
+│               }                                                             │
+│             } else {                                                        │
+│               // No distribnution                                           │
+│               IMintableERC20(udt).mint(_referrer, tokensToDistribute -      │
+│ devReward);                                                                 │
+│               IMintableERC20(udt).mint(owner(), devReward);                 │
+│             }                                                               │
+│           }                                                                 │
+│         }                                                                   │
+│       }                                                                     │
+│     }                                                                       │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "Yes",                                                               │
+│   "2": "Yes"                                                                │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│   function recordKeyPurchase(                                               │
+│     uint _value,                                                            │
+│     address _referrer                                                       │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyFromDeployedLock()                                                  │
+│   {                                                                         │
+│     if(_value > 0) {                                                        │
+│       uint valueInETH;                                                      │
+│       address tokenAddress = IPublicLock(msg.sender).tokenAddress();        │
+│       if(tokenAddress != address(0) && tokenAddress != weth) {              │
+│         // If priced in an ERC-20 token, find the supported uniswap oracle  │
+│         IUniswapOracle oracle = uniswapOracles;                             │
+│         if(address(oracle) != address(0)) {                                 │
+│           valueInETH = oracle.updateAndConsult(tokenAddress, _value, weth); │
+│         }                                                                   │
+│       }                                                                     │
+│       else {                                                                │
+│         // If priced in ETH (or value is 0), no conversion is required      │
+│         valueInETH = _value;                                                │
+│       }                                                                     │
+│                                                                             │
+│       grossNetworkProduct = grossNetworkProduct + valueInETH;               │
+│       // If GNP does not overflow, the lock totalSales should be safe       │
+│       locks.totalSales += valueInETH;                                       │
+│                                                                             │
+│       // Mint UDT                                                           │
+│       if(_referrer != address(0))                                           │
+│       {                                                                     │
+│         IUniswapOracle udtOracle = uniswapOracles;                          │
+│         if(address(udtOracle) != address(0))                                │
+│         {                                                                   │
+│           // Get the value of 1 UDT (w/ 18 decimals) in ETH                 │
+│           uint udtPrice = udtOracle.updateAndConsult(udt, 10 ** 18, weth);  │
+│                                                                             │
+│           // tokensToDistribute is either == to the gas cost times 1.25 to  │
+│ cover the 20% dev cut                                                       │
+│           uint tokensToDistribute = (estimatedGasForPurchase * tx.gasprice) │
+│ * (125 * 10 ** 18) / 100 / udtPrice;                                        │
+│                                                                             │
+│           // or tokensToDistribute is capped by network GDP growth          │
+│           uint maxTokens = 0;                                               │
+│           if (chainId > 1)                                                  │
+│           {                                                                 │
+│             // non mainnet: we distribute tokens using asymptotic curve     │
+│ between 0 and 0.5                                                           │
+│             // maxTokens =                                                  │
+│ IMintableERC20(udt).balanceOf(address(this)).mul((valueInETH /              │
+│ grossNetworkProduct) / (2 + 2 * valueInETH / grossNetworkProduct));         │
+│             maxTokens = IMintableERC20(udt).balanceOf(address(this)) *      │
+│ valueInETH / (2 + 2 * valueInETH / grossNetworkProduct) /                   │
+│ grossNetworkProduct;                                                        │
+│           } else {                                                          │
+│             // Mainnet: we mint new token using log curve                   │
+│             maxTokens = IMintableERC20(udt).totalSupply() * valueInETH / 2  │
+│ / grossNetworkProduct;                                                      │
+│           }                                                                 │
+│                                                                             │
+│           // cap to GDP growth!                                             │
+│           if(tokensToDistribute > maxTokens)                                │
+│           {                                                                 │
+│             tokensToDistribute = maxTokens;                                 │
+│           }                                                                 │
+│                                                                             │
+│           if(tokensToDistribute > 0)                                        │
+│           {                                                                 │
+│             // 80% goes to the referrer, 20% to the Unlock dev - round in   │
+│ favor of the referrer                                                       │
+│             uint devReward = tokensToDistribute * 20 / 100;                 │
+│             if (chainId > 1)                                                │
+│             {                                                               │
+│               uint balance = IMintableERC20(udt).balanceOf(address(this));  │
+│               if (balance > tokensToDistribute) {                           │
+│                 // Only distribute if there are enough tokens               │
+│                 IMintableERC20(udt).transfer(_referrer, tokensToDistribute  │
+│ - devReward);                                                               │
+│                 IMintableERC20(udt).transfer(owner(), devReward);           │
+│               }                                                             │
+│             } else {                                                        │
+│               // No distribnution                                           │
+│               IMintableERC20(udt).mint(_referrer, tokensToDistribute -      │
+│ devReward);                                                                 │
+│               IMintableERC20(udt).mint(owner(), devReward);                 │
+│             }                                                               │
+│           }                                                                 │
+│         }                                                                   │
+│       }                                                                     │
+│     }                                                                       │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│   function recordKeyPurchase(                                               │
+│     uint _value,                                                            │
+│     address _referrer                                                       │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyFromDeployedLock()                                                  │
+│   {                                                                         │
+│     if(_value > 0) {                                                        │
+│       uint valueInETH;                                                      │
+│       address tokenAddress = IPublicLock(msg.sender).tokenAddress();        │
+│       if(tokenAddress != address(0) && tokenAddress != weth) {              │
+│         // If priced in an ERC-20 token, find the supported uniswap oracle  │
+│         IUniswapOracle oracle = uniswapOracles;                             │
+│         if(address(oracle) != address(0)) {                                 │
+│           valueInETH = oracle.updateAndConsult(tokenAddress, _value, weth); │
+│         }                                                                   │
+│       }                                                                     │
+│       else {                                                                │
+│         // If priced in ETH (or value is 0), no conversion is required      │
+│         valueInETH = _value;                                                │
+│       }                                                                     │
+│                                                                             │
+│       grossNetworkProduct = grossNetworkProduct + valueInETH;               │
+│       // If GNP does not overflow, the lock totalSales should be safe       │
+│       locks.totalSales += valueInETH;                                       │
+│                                                                             │
+│       // Mint UDT                                                           │
+│       if(_referrer != address(0))                                           │
+│       {                                                                     │
+│         IUniswapOracle udtOracle = uniswapOracles;                          │
+│         if(address(udtOracle) != address(0))                                │
+│         {                                                                   │
+│           // Get the value of 1 UDT (w/ 18 decimals) in ETH                 │
+│           uint udtPrice = udtOracle.updateAndConsult(udt, 10 ** 18, weth);  │
+│                                                                             │
+│           // tokensToDistribute is either == to the gas cost times 1.25 to  │
+│ cover the 20% dev cut                                                       │
+│           uint tokensToDistribute = (estimatedGasForPurchase * tx.gasprice) │
+│ * (125 * 10 ** 18) / 100 / udtPrice;                                        │
+│                                                                             │
+│           // or tokensToDistribute is capped by network GDP growth          │
+│           uint maxTokens = 0;                                               │
+│           if (chainId > 1)                                                  │
+│           {                                                                 │
+│             // non mainnet: we distribute tokens using asymptotic curve     │
+│ between 0 and 0.5                                                           │
+│             // maxTokens =                                                  │
+│ IMintableERC20(udt).balanceOf(address(this)).mul((valueInETH /              │
+│ grossNetworkProduct) / (2 + 2 * valueInETH / grossNetworkProduct));         │
+│             maxTokens = IMintableERC20(udt).balanceOf(address(this)) *      │
+│ valueInETH / (2 + 2 * valueInETH / grossNetworkProduct) /                   │
+│ grossNetworkProduct;                                                        │
+│           } else {                                                          │
+│             // Mainnet: we mint new token using log curve                   │
+│             maxTokens = IMintableERC20(udt).totalSupply() * valueInETH / 2  │
+│ / grossNetworkProduct;                                                      │
+│           }                                                                 │
+│                                                                             │
+│           // cap to GDP growth!                                             │
+│           if(tokensToDistribute > maxTokens)                                │
+│           {                                                                 │
+│             tokensToDistribute = maxTokens;                                 │
+│           }                                                                 │
+│                                                                             │
+│           if(tokensToDistribute > 0)                                        │
+│           {                                                                 │
+│             // 80% goes to the referrer, 20% to the Unlock dev - round in   │
+│ favor of the referrer                                                       │
+│             uint devReward = tokensToDistribute * 20 / 100;                 │
+│             if (chainId > 1)                                                │
+│             {                                                               │
+│               uint balance = IMintableERC20(udt).balanceOf(address(this));  │
+│               if (balance > tokensToDistribute) {                           │
+│                 // Only distribute if there are enough tokens               │
+│                 IMintableERC20(udt).transfer(_referrer, tokensToDistribute  │
+│ - devReward);                                                               │
+│                 IMintableERC20(udt).transfer(owner(), devReward);           │
+│               }                                                             │
+│             } else {                                                        │
+│               // No distribnution                                           │
+│               IMintableERC20(udt).mint(_referrer, tokensToDistribute -      │
+│ devReward);                                                                 │
+│               IMintableERC20(udt).mint(owner(), devReward);                 │
+│             }                                                               │
+│           }                                                                 │
+│         }                                                                   │
+│       }                                                                     │
+│     }                                                                       │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│   function withdraw(                                                        │
+│     address _tokenAddress,                                                  │
+│     uint _amount                                                            │
+│   ) external                                                                │
+│     onlyLockManagerOrBeneficiary                                            │
+│   {                                                                         │
+│                                                                             │
+│     // get balance                                                          │
+│     uint balance;                                                           │
+│     if(_tokenAddress == address(0)) {                                       │
+│       balance = address(this).balance;                                      │
+│     } else {                                                                │
+│       balance = IERC20Upgradeable(_tokenAddress).balanceOf(address(this));  │
+│     }                                                                       │
+│                                                                             │
+│     uint amount;                                                            │
+│     if(_amount == 0 || _amount > balance)                                   │
+│     {                                                                       │
+│       require(balance > 0, 'NOT_ENOUGH_FUNDS');                             │
+│       amount = balance;                                                     │
+│     }                                                                       │
+│     else                                                                    │
+│     {                                                                       │
+│       amount = _amount;                                                     │
+│     }                                                                       │
+│                                                                             │
+│     emit Withdrawal(msg.sender, _tokenAddress, beneficiary, amount);        │
+│     // Security: re-entrancy not a risk as this is the last line of an      │
+│ external function                                                           │
+│     _transfer(_tokenAddress, beneficiary, amount);                          │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│   function updateKeyPricing(                                                │
+│     uint _keyPrice,                                                         │
+│     address _tokenAddress                                                   │
+│   )                                                                         │
+│     external                                                                │
+│     onlyLockManager                                                         │
+│     onlyIfAlive                                                             │
+│   {                                                                         │
+│     uint oldKeyPrice = keyPrice;                                            │
+│     address oldTokenAddress = tokenAddress;                                 │
+│     require(                                                                │
+│       _tokenAddress == address(0) ||                                        │
+│ IERC20Upgradeable(_tokenAddress).totalSupply() > 0,                         │
+│       'INVALID_TOKEN'                                                       │
+│     );                                                                      │
+│     keyPrice = _keyPrice;                                                   │
+│     tokenAddress = _tokenAddress;                                           │
+│     emit PricingChanged(oldKeyPrice, keyPrice, oldTokenAddress,             │
+│ tokenAddress);                                                              │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│   "1": "No",                                                                │
+│   "2": "No"                                                                 │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer,                                                                   │
+│ involve transfering token from an address different from message sender     │
+│ Code:                                                                       │
+│   function transferFrom(                                                    │
+│     address _from,                                                          │
+│     address _recipient,                                                     │
+│     uint _tokenId                                                           │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyIfAlive                                                             │
+│     hasValidKey(_from)                                                      │
+│     onlyKeyManagerOrApproved(_tokenId)                                      │
+│   {                                                                         │
+│     require(ownerOf(_tokenId) == _from, 'TRANSFER_FROM: NOT_KEY_OWNER');    │
+│     require(transferFeeBasisPoints < BASIS_POINTS_DEN,                      │
+│ 'KEY_TRANSFERS_DISABLED');                                                  │
+│     require(_recipient != address(0), 'INVALID_ADDRESS');                   │
+│     uint fee = getTransferFee(_from, 0);                                    │
+│                                                                             │
+│     Key storage fromKey = keyByOwner[_from];                                │
+│     Key storage toKey = keyByOwner[_recipient];                             │
+│                                                                             │
+│     uint previousExpiration = toKey.expirationTimestamp;                    │
+│     // subtract the fee from the senders key before the transfer            │
+│     _timeMachine(_tokenId, fee, false);                                     │
+│                                                                             │
+│     if (toKey.tokenId == 0) {                                               │
+│       toKey.tokenId = _tokenId;                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│       // Clear any previous approvals                                       │
+│       _clearApproval(_tokenId);                                             │
+│     }                                                                       │
+│                                                                             │
+│     if (previousExpiration <= block.timestamp) {                            │
+│       // The recipient did not have a key, or had a key but it expired. The │
+│ new expiration is the sender's key expiration                               │
+│       // An expired key is no longer a valid key, so the new tokenID is the │
+│ sender's tokenID                                                            │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp;              │
+│       toKey.tokenId = _tokenId;                                             │
+│                                                                             │
+│       // Reset the key Manager to the key owner                             │
+│       _setKeyManagerOf(_tokenId, address(0));                               │
+│                                                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│     } else {                                                                │
+│       // The recipient has a non expired key. We just add them the          │
+│ corresponding remaining time                                                │
+│       // SafeSub is not required since the if confirms `previousExpiration  │
+│ - block.timestamp` cannot underflow                                         │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp +             │
+│ previousExpiration - block.timestamp;                                       │
+│     }                                                                       │
+│                                                                             │
+│     // Effectively expiring the key for the previous owner                  │
+│     fromKey.expirationTimestamp = block.timestamp;                          │
+│                                                                             │
+│     // Set the tokenID to 0 for the previous owner to avoid duplicates      │
+│     fromKey.tokenId = 0;                                                    │
+│                                                                             │
+│     // trigger event                                                        │
+│     emit Transfer(                                                          │
+│       _from,                                                                │
+│       _recipient,                                                           │
+│       _tokenId                                                              │
+│     );                                                                      │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "Yes"}                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer, and there is no clear/reset of the approval when the transfer     │
+│ finishes its main branch or encounters exceptions                           │
+│ Code:                                                                       │
+│   function transferFrom(                                                    │
+│     address _from,                                                          │
+│     address _recipient,                                                     │
+│     uint _tokenId                                                           │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyIfAlive                                                             │
+│     hasValidKey(_from)                                                      │
+│     onlyKeyManagerOrApproved(_tokenId)                                      │
+│   {                                                                         │
+│     require(ownerOf(_tokenId) == _from, 'TRANSFER_FROM: NOT_KEY_OWNER');    │
+│     require(transferFeeBasisPoints < BASIS_POINTS_DEN,                      │
+│ 'KEY_TRANSFERS_DISABLED');                                                  │
+│     require(_recipient != address(0), 'INVALID_ADDRESS');                   │
+│     uint fee = getTransferFee(_from, 0);                                    │
+│                                                                             │
+│     Key storage fromKey = keyByOwner[_from];                                │
+│     Key storage toKey = keyByOwner[_recipient];                             │
+│                                                                             │
+│     uint previousExpiration = toKey.expirationTimestamp;                    │
+│     // subtract the fee from the senders key before the transfer            │
+│     _timeMachine(_tokenId, fee, false);                                     │
+│                                                                             │
+│     if (toKey.tokenId == 0) {                                               │
+│       toKey.tokenId = _tokenId;                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│       // Clear any previous approvals                                       │
+│       _clearApproval(_tokenId);                                             │
+│     }                                                                       │
+│                                                                             │
+│     if (previousExpiration <= block.timestamp) {                            │
+│       // The recipient did not have a key, or had a key but it expired. The │
+│ new expiration is the sender's key expiration                               │
+│       // An expired key is no longer a valid key, so the new tokenID is the │
+│ sender's tokenID                                                            │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp;              │
+│       toKey.tokenId = _tokenId;                                             │
+│                                                                             │
+│       // Reset the key Manager to the key owner                             │
+│       _setKeyManagerOf(_tokenId, address(0));                               │
+│                                                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│     } else {                                                                │
+│       // The recipient has a non expired key. We just add them the          │
+│ corresponding remaining time                                                │
+│       // SafeSub is not required since the if confirms `previousExpiration  │
+│ - block.timestamp` cannot underflow                                         │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp +             │
+│ previousExpiration - block.timestamp;                                       │
+│     }                                                                       │
+│                                                                             │
+│     // Effectively expiring the key for the previous owner                  │
+│     fromKey.expirationTimestamp = block.timestamp;                          │
+│                                                                             │
+│     // Set the tokenID to 0 for the previous owner to avoid duplicates      │
+│     fromKey.tokenId = 0;                                                    │
+│                                                                             │
+│     // trigger event                                                        │
+│     emit Transfer(                                                          │
+│       _from,                                                                │
+│       _recipient,                                                           │
+│       _tokenId                                                              │
+│     );                                                                      │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender and there is no check of allowance/approval from the address owner   │
+│ Code:                                                                       │
+│   function transferFrom(                                                    │
+│     address _from,                                                          │
+│     address _recipient,                                                     │
+│     uint _tokenId                                                           │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyIfAlive                                                             │
+│     hasValidKey(_from)                                                      │
+│     onlyKeyManagerOrApproved(_tokenId)                                      │
+│   {                                                                         │
+│     require(ownerOf(_tokenId) == _from, 'TRANSFER_FROM: NOT_KEY_OWNER');    │
+│     require(transferFeeBasisPoints < BASIS_POINTS_DEN,                      │
+│ 'KEY_TRANSFERS_DISABLED');                                                  │
+│     require(_recipient != address(0), 'INVALID_ADDRESS');                   │
+│     uint fee = getTransferFee(_from, 0);                                    │
+│                                                                             │
+│     Key storage fromKey = keyByOwner[_from];                                │
+│     Key storage toKey = keyByOwner[_recipient];                             │
+│                                                                             │
+│     uint previousExpiration = toKey.expirationTimestamp;                    │
+│     // subtract the fee from the senders key before the transfer            │
+│     _timeMachine(_tokenId, fee, false);                                     │
+│                                                                             │
+│     if (toKey.tokenId == 0) {                                               │
+│       toKey.tokenId = _tokenId;                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│       // Clear any previous approvals                                       │
+│       _clearApproval(_tokenId);                                             │
+│     }                                                                       │
+│                                                                             │
+│     if (previousExpiration <= block.timestamp) {                            │
+│       // The recipient did not have a key, or had a key but it expired. The │
+│ new expiration is the sender's key expiration                               │
+│       // An expired key is no longer a valid key, so the new tokenID is the │
+│ sender's tokenID                                                            │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp;              │
+│       toKey.tokenId = _tokenId;                                             │
+│                                                                             │
+│       // Reset the key Manager to the key owner                             │
+│       _setKeyManagerOf(_tokenId, address(0));                               │
+│                                                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│     } else {                                                                │
+│       // The recipient has a non expired key. We just add them the          │
+│ corresponding remaining time                                                │
+│       // SafeSub is not required since the if confirms `previousExpiration  │
+│ - block.timestamp` cannot underflow                                         │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp +             │
+│ previousExpiration - block.timestamp;                                       │
+│     }                                                                       │
+│                                                                             │
+│     // Effectively expiring the key for the previous owner                  │
+│     fromKey.expirationTimestamp = block.timestamp;                          │
+│                                                                             │
+│     // Set the tokenID to 0 for the previous owner to avoid duplicates      │
+│     fromKey.tokenId = 0;                                                    │
+│                                                                             │
+│     // trigger event                                                        │
+│     emit Transfer(                                                          │
+│       _from,                                                                │
+│       _recipient,                                                           │
+│       _tokenId                                                              │
+│     );                                                                      │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: add or check approval via require/if statements before the token │
+│ transfer,                                                                   │
+│ Code:                                                                       │
+│   function transfer(                                                        │
+│     address _to,                                                            │
+│     uint _value                                                             │
+│   ) public                                                                  │
+│     returns (bool success)                                                  │
+│   {                                                                         │
+│     uint maxTimeToSend = _value * expirationDuration;                       │
+│     Key storage fromKey = keyByOwner;                                       │
+│     uint timeRemaining = fromKey.expirationTimestamp - block.timestamp;     │
+│     if(maxTimeToSend < timeRemaining)                                       │
+│     {                                                                       │
+│       shareKey(_to, fromKey.tokenId, maxTimeToSend);                        │
+│     }                                                                       │
+│     else                                                                    │
+│     {                                                                       │
+│       transferFrom(msg.sender, _to, fromKey.tokenId);                       │
+│     }                                                                       │
+│                                                                             │
+│     // Errors will cause a revert                                           │
+│     return true;                                                            │
+│   }                                                                         │
+│   function transferFrom(                                                    │
+│     address _from,                                                          │
+│     address _recipient,                                                     │
+│     uint _tokenId                                                           │
+│   )                                                                         │
+│     public                                                                  │
+│     onlyIfAlive                                                             │
+│     hasValidKey(_from)                                                      │
+│     onlyKeyManagerOrApproved(_tokenId)                                      │
+│   {                                                                         │
+│     require(ownerOf(_tokenId) == _from, 'TRANSFER_FROM: NOT_KEY_OWNER');    │
+│     require(transferFeeBasisPoints < BASIS_POINTS_DEN,                      │
+│ 'KEY_TRANSFERS_DISABLED');                                                  │
+│     require(_recipient != address(0), 'INVALID_ADDRESS');                   │
+│     uint fee = getTransferFee(_from, 0);                                    │
+│                                                                             │
+│     Key storage fromKey = keyByOwner[_from];                                │
+│     Key storage toKey = keyByOwner[_recipient];                             │
+│                                                                             │
+│     uint previousExpiration = toKey.expirationTimestamp;                    │
+│     // subtract the fee from the senders key before the transfer            │
+│     _timeMachine(_tokenId, fee, false);                                     │
+│                                                                             │
+│     if (toKey.tokenId == 0) {                                               │
+│       toKey.tokenId = _tokenId;                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│       // Clear any previous approvals                                       │
+│       _clearApproval(_tokenId);                                             │
+│     }                                                                       │
+│                                                                             │
+│     if (previousExpiration <= block.timestamp) {                            │
+│       // The recipient did not have a key, or had a key but it expired. The │
+│ new expiration is the sender's key expiration                               │
+│       // An expired key is no longer a valid key, so the new tokenID is the │
+│ sender's tokenID                                                            │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp;              │
+│       toKey.tokenId = _tokenId;                                             │
+│                                                                             │
+│       // Reset the key Manager to the key owner                             │
+│       _setKeyManagerOf(_tokenId, address(0));                               │
+│                                                                             │
+│       _recordOwner(_recipient, _tokenId);                                   │
+│     } else {                                                                │
+│       // The recipient has a non expired key. We just add them the          │
+│ corresponding remaining time                                                │
+│       // SafeSub is not required since the if confirms `previousExpiration  │
+│ - block.timestamp` cannot underflow                                         │
+│       toKey.expirationTimestamp = fromKey.expirationTimestamp +             │
+│ previousExpiration - block.timestamp;                                       │
+│     }                                                                       │
+│                                                                             │
+│     // Effectively expiring the key for the previous owner                  │
+│     fromKey.expirationTimestamp = block.timestamp;                          │
+│                                                                             │
+│     // Set the tokenID to 0 for the previous owner to avoid duplicates      │
+│     fromKey.tokenId = 0;                                                    │
+│                                                                             │
+│     // trigger event                                                        │
+│     emit Transfer(                                                          │
+│       _from,                                                                │
+│       _recipient,                                                           │
+│       _tokenId                                                              │
+│     );                                                                      │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "Yes"}                                                                │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 18:56:52] ERROR    analyze_pipeline: Error    analyze_pipeline.py:431
+                             when parsing answer:                              
+                             transferFrom                                      
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:433
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-54-b796yf                        
+                             y2\src\analyze_pipeline.py                        
+                             ", line 424, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│   function transfer(                                                        │
+│     address _to,                                                            │
+│     uint _value                                                             │
+│   ) public                                                                  │
+│     returns (bool success)                                                  │
+│   {                                                                         │
+│     uint maxTimeToSend = _value * expirationDuration;                       │
+│     Key storage fromKey = keyByOwner;                                       │
+│     uint timeRemaining = fromKey.expirationTimestamp - block.timestamp;     │
+│     if(maxTimeToSend < timeRemaining)                                       │
+│     {                                                                       │
+│       shareKey(_to, fromKey.tokenId, maxTimeToSend);                        │
+│     }                                                                       │
+│     else                                                                    │
+│     {                                                                       │
+│       transferFrom(msg.sender, _to, fromKey.tokenId);                       │
+│     }                                                                       │
+│                                                                             │
+│     // Errors will cause a revert                                           │
+│     return true;                                                            │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender and there is no check of allowance/approval from the address owner   │
+│ Code:                                                                       │
+│   function transfer(                                                        │
+│     address _to,                                                            │
+│     uint _value                                                             │
+│   ) public                                                                  │
+│     returns (bool success)                                                  │
+│   {                                                                         │
+│     uint maxTimeToSend = _value * expirationDuration;                       │
+│     Key storage fromKey = keyByOwner;                                       │
+│     uint timeRemaining = fromKey.expirationTimestamp - block.timestamp;     │
+│     if(maxTimeToSend < timeRemaining)                                       │
+│     {                                                                       │
+│       shareKey(_to, fromKey.tokenId, maxTimeToSend);                        │
+│     }                                                                       │
+│     else                                                                    │
+│     {                                                                       │
+│       transferFrom(msg.sender, _to, fromKey.tokenId);                       │
+│     }                                                                       │
+│                                                                             │
+│     // Errors will cause a revert                                           │
+│     return true;                                                            │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: involve transfering token from an address different from message │
+│ sender                                                                      │
+│ Code:                                                                       │
+│   function getTransferFee(                                                  │
+│     address _keyOwner,                                                      │
+│     uint _time                                                              │
+│   )                                                                         │
+│     public view                                                             │
+│     returns (uint)                                                          │
+│   {                                                                         │
+│     if(! getHasValidKey(_keyOwner)) {                                       │
+│       return 0;                                                             │
+│     } else {                                                                │
+│       Key storage key = keyByOwner[_keyOwner];                              │
+│       uint timeToTransfer;                                                  │
+│       uint fee;                                                             │
+│       // Math: safeSub is not required since `hasValidKey` confirms         │
+│ timeToTransfer is positive                                                  │
+│       // this is for standard key transfers                                 │
+│       if(_time == 0) {                                                      │
+│         timeToTransfer = key.expirationTimestamp - block.timestamp;         │
+│       } else {                                                              │
+│         timeToTransfer = _time;                                             │
+│       }                                                                     │
+│       fee = timeToTransfer * transferFeeBasisPoints / BASIS_POINTS_DEN;     │
+│       return fee;                                                           │
+│     }                                                                       │
+│   }                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"VariableA":{"Variable name":"grossNetworkProduct","Description":"Holds    │
+│ the total gross network product value in ETH."},"VariableB":{"Variable      │
+│ name":"udtPrice","Description":"Holds the calculated value of 1 UDT in      │
+│ ETH."}}                                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                 Scan Results                                  
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│ Type                    │ Description             │ Affected Files          │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Insecure LP Token Value │ Liquidity token         │ ┌──────┬──────┬───────┐ │
+│ Calculation             │ value/price can be      │ │ File │ Line │       │ │
+│                         │ manipulated to cause    │ │ Path │ Ran… │ Code  │ │
+│                         │ flashloan attacks.      │ ├──────┼──────┼───────┤ │
+│                         │                         │ │ C:\… │ 289  │   fu… │ │
+│                         │                         │ │      │ -    │ reco… │ │
+│                         │                         │ │      │ 366  │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _val… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ _ref… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │   )   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │   {   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ > 0)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IPub… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ &&    │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ weth) │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ If    │ │
+│                         │                         │ │      │      │ pric… │ │
+│                         │                         │ │      │      │ in an │ │
+│                         │                         │ │      │      │ ERC-… │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ find  │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ supp… │ │
+│                         │                         │ │      │      │ unis… │ │
+│                         │                         │ │      │      │ orac… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ orac… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ unis… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ orac… │ │
+│                         │                         │ │      │      │ _val… │ │
+│                         │                         │ │      │      │ weth… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ If    │ │
+│                         │                         │ │      │      │ pric… │ │
+│                         │                         │ │      │      │ in    │ │
+│                         │                         │ │      │      │ ETH   │ │
+│                         │                         │ │      │      │ (or   │ │
+│                         │                         │ │      │      │ value │ │
+│                         │                         │ │      │      │ is    │ │
+│                         │                         │ │      │      │ 0),   │ │
+│                         │                         │ │      │      │ no    │ │
+│                         │                         │ │      │      │ conv… │ │
+│                         │                         │ │      │      │ is    │ │
+│                         │                         │ │      │      │ requ… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _val… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ gros… │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ If    │ │
+│                         │                         │ │      │      │ GNP   │ │
+│                         │                         │ │      │      │ does  │ │
+│                         │                         │ │      │      │ not   │ │
+│                         │                         │ │      │      │ over… │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ lock  │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │ shou… │ │
+│                         │                         │ │      │      │ be    │ │
+│                         │                         │ │      │      │ safe  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ +=    │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Mint  │ │
+│                         │                         │ │      │      │ UDT   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ udtO… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ unis… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Get   │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ value │ │
+│                         │                         │ │      │      │ of 1  │ │
+│                         │                         │ │      │      │ UDT   │ │
+│                         │                         │ │      │      │ (w/   │ │
+│                         │                         │ │      │      │ 18    │ │
+│                         │                         │ │      │      │ deci… │ │
+│                         │                         │ │      │      │ in    │ │
+│                         │                         │ │      │      │ ETH   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ udtP… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ udtO… │ │
+│                         │                         │ │      │      │ 10 ** │ │
+│                         │                         │ │      │      │ 18,   │ │
+│                         │                         │ │      │      │ weth… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ is    │ │
+│                         │                         │ │      │      │ eith… │ │
+│                         │                         │ │      │      │ == to │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ gas   │ │
+│                         │                         │ │      │      │ cost  │ │
+│                         │                         │ │      │      │ times │ │
+│                         │                         │ │      │      │ 1.25  │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ cover │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ 20%   │ │
+│                         │                         │ │      │      │ dev   │ │
+│                         │                         │ │      │      │ cut   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (est… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ tx.g… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ (125  │ │
+│                         │                         │ │      │      │ * 10  │ │
+│                         │                         │ │      │      │ **    │ │
+│                         │                         │ │      │      │ 18) / │ │
+│                         │                         │ │      │      │ 100 / │ │
+│                         │                         │ │      │      │ udtP… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ or    │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ is    │ │
+│                         │                         │ │      │      │ capp… │ │
+│                         │                         │ │      │      │ by    │ │
+│                         │                         │ │      │      │ netw… │ │
+│                         │                         │ │      │      │ GDP   │ │
+│                         │                         │ │      │      │ grow… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ maxT… │ │
+│                         │                         │ │      │      │ = 0;  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (cha… │ │
+│                         │                         │ │      │      │ > 1)  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ non   │ │
+│                         │                         │ │      │      │ main… │ │
+│                         │                         │ │      │      │ we    │ │
+│                         │                         │ │      │      │ dist… │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ using │ │
+│                         │                         │ │      │      │ asym… │ │
+│                         │                         │ │      │      │ curve │ │
+│                         │                         │ │      │      │ betw… │ │
+│                         │                         │ │      │      │ 0 and │ │
+│                         │                         │ │      │      │ 0.5   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ maxT… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IMin… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ gros… │ │
+│                         │                         │ │      │      │ / (2  │ │
+│                         │                         │ │      │      │ + 2 * │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ gros… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IMin… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │ / (2  │ │
+│                         │                         │ │      │      │ + 2 * │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ gros… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ gros… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ else  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Main… │ │
+│                         │                         │ │      │      │ we    │ │
+│                         │                         │ │      │      │ mint  │ │
+│                         │                         │ │      │      │ new   │ │
+│                         │                         │ │      │      │ token │ │
+│                         │                         │ │      │      │ using │ │
+│                         │                         │ │      │      │ log   │ │
+│                         │                         │ │      │      │ curve │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IMin… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ valu… │ │
+│                         │                         │ │      │      │ / 2 / │ │
+│                         │                         │ │      │      │ gros… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ cap   │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ GDP   │ │
+│                         │                         │ │      │      │ grow… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ >     │ │
+│                         │                         │ │      │      │ maxT… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ maxT… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ > 0)  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ 80%   │ │
+│                         │                         │ │      │      │ goes  │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ refe… │ │
+│                         │                         │ │      │      │ 20%   │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ Unlo… │ │
+│                         │                         │ │      │      │ dev - │ │
+│                         │                         │ │      │      │ round │ │
+│                         │                         │ │      │      │ in    │ │
+│                         │                         │ │      │      │ favor │ │
+│                         │                         │ │      │      │ of    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ refe… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ devR… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ * 20  │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ 100;  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (cha… │ │
+│                         │                         │ │      │      │ > 1)  │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ bala… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IMin… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (bal… │ │
+│                         │                         │ │      │      │ >     │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Only  │ │
+│                         │                         │ │      │      │ dist… │ │
+│                         │                         │ │      │      │ if    │ │
+│                         │                         │ │      │      │ there │ │
+│                         │                         │ │      │      │ are   │ │
+│                         │                         │ │      │      │ enou… │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ devR… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ devR… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ else  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ No    │ │
+│                         │                         │ │      │      │ dist… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ toke… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ devR… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ devR… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │   }   │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                   Summary                   
+┌──────────────────────┬────────────────────┐
+│ Key                  │ Value              │
+├──────────────────────┼────────────────────┤
+│ Files                │ 35                 │
+│ Contracts            │ 36                 │
+│ Functions            │ 42                 │
+│ Lines of Code        │ 3837               │
+│ Used Time            │ 12.977861166000366 │
+│ Estimated Cost (USD) │ 0.011569           │
+└──────────────────────┴────────────────────┘

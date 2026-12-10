@@ -1,0 +1,2021 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[18:54:00] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-34-qj3urt6e\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-34-qj3urt6e\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-34-qj3urt6e\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function _getNormalizedBalancesAt(                                      │
+│         address _user,                                                      │
+│         IDrawBeacon.Draw[] memory _draws,                                   │
+│         IPrizeDistributionBuffer.PrizeDistribution[] memory                 │
+│ _prizeDistributions                                                         │
+│     ) internal view returns (uint256[] memory) {                            │
+│         uint64[] memory _timestampsWithStartCutoffTimes = new               │
+│ uint64[](_draws.length);                                                    │
+│         uint64[] memory _timestampsWithEndCutoffTimes = new                 │
+│ uint64[](_draws.length);                                                    │
+│                                                                             │
+│         // generate timestamps with draw cutoff offsets included            │
+│         for (uint32 i = 0; i < _draws.length; i++) {                        │
+│             unchecked {                                                     │
+│                 _timestampsWithStartCutoffTimes =                           │
+│                     _draws.timestamp -                                      │
+│ _prizeDistributions.startTimestampOffset;                                   │
+│                 _timestampsWithEndCutoffTimes =                             │
+│                     _draws.timestamp -                                      │
+│ _prizeDistributions.endTimestampOffset;                                     │
+│             }                                                               │
+│         }                                                                   │
+│                                                                             │
+│         uint256[] memory balances = ticket.getAverageBalancesBetween(       │
+│             _user,                                                          │
+│             _timestampsWithStartCutoffTimes,                                │
+│             _timestampsWithEndCutoffTimes                                   │
+│         );                                                                  │
+│                                                                             │
+│         uint256[] memory totalSupplies =                                    │
+│ ticket.getAverageTotalSuppliesBetween(                                      │
+│             _timestampsWithStartCutoffTimes,                                │
+│             _timestampsWithEndCutoffTimes                                   │
+│         );                                                                  │
+│                                                                             │
+│         uint256[] memory normalizedBalances = new uint256[](_draws.length); │
+│                                                                             │
+│         // divide balances by total supplies (normalize)                    │
+│         for (uint256 i = 0; i < _draws.length; i++) {                       │
+│             require(totalSupplies > 0, "DrawCalc/total-supply-zero");       │
+│             normalizedBalances = (balances * 1 ether) / totalSupplies;      │
+│         }                                                                   │
+│                                                                             │
+│         return normalizedBalances;                                          │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function calculate(                                                     │
+│         address _user,                                                      │
+│         uint32[] calldata _drawIds,                                         │
+│         bytes calldata _pickIndicesForDraws                                 │
+│     ) external view override returns (uint256[] memory, bytes memory) {     │
+│         uint64[][] memory pickIndices = abi.decode(_pickIndicesForDraws,    │
+│ (uint64 [][]));                                                             │
+│         require(pickIndices.length == _drawIds.length,                      │
+│ "DrawCalc/invalid-pick-indices-length");                                    │
+│                                                                             │
+│         // READ list of IDrawBeacon.Draw using the drawIds from drawBuffer  │
+│         IDrawBeacon.Draw[] memory draws = drawBuffer.getDraws(_drawIds);    │
+│                                                                             │
+│         // READ list of IPrizeDistributionBuffer.PrizeDistribution using    │
+│ the drawIds                                                                 │
+│         IPrizeDistributionBuffer.PrizeDistribution[] memory                 │
+│ _prizeDistributions = prizeDistributionBuffer                               │
+│             .getPrizeDistributions(_drawIds);                               │
+│                                                                             │
+│         // The userBalances are fractions representing their portion of the │
+│ liquidity for a draw.                                                       │
+│         uint256[] memory userBalances = _getNormalizedBalancesAt(_user,     │
+│ draws, _prizeDistributions);                                                │
+│                                                                             │
+│         // The users address is hashed once.                                │
+│         bytes32 _userRandomNumber = keccak256(abi.encodePacked(_user));     │
+│                                                                             │
+│         return _calculatePrizesAwardable(                                   │
+│                 userBalances,                                               │
+│                 _userRandomNumber,                                          │
+│                 draws,                                                      │
+│                 pickIndices,                                                │
+│                 _prizeDistributions                                         │
+│             );                                                              │
+│     }                                                                       │
+│     function _getNormalizedBalancesAt(                                      │
+│         address _user,                                                      │
+│         IDrawBeacon.Draw[] memory _draws,                                   │
+│         IPrizeDistributionBuffer.PrizeDistribution[] memory                 │
+│ _prizeDistributions                                                         │
+│     ) internal view returns (uint256[] memory) {                            │
+│         uint64[] memory _timestampsWithStartCutoffTimes = new               │
+│ uint64[](_draws.length);                                                    │
+│         uint64[] memory _timestampsWithEndCutoffTimes = new                 │
+│ uint64[](_draws.length);                                                    │
+│                                                                             │
+│         // generate timestamps with draw cutoff offsets included            │
+│         for (uint32 i = 0; i < _draws.length; i++) {                        │
+│             unchecked {                                                     │
+│                 _timestampsWithStartCutoffTimes =                           │
+│                     _draws.timestamp -                                      │
+│ _prizeDistributions.startTimestampOffset;                                   │
+│                 _timestampsWithEndCutoffTimes =                             │
+│                     _draws.timestamp -                                      │
+│ _prizeDistributions.endTimestampOffset;                                     │
+│             }                                                               │
+│         }                                                                   │
+│                                                                             │
+│         uint256[] memory balances = ticket.getAverageBalancesBetween(       │
+│             _user,                                                          │
+│             _timestampsWithStartCutoffTimes,                                │
+│             _timestampsWithEndCutoffTimes                                   │
+│         );                                                                  │
+│                                                                             │
+│         uint256[] memory totalSupplies =                                    │
+│ ticket.getAverageTotalSuppliesBetween(                                      │
+│             _timestampsWithStartCutoffTimes,                                │
+│             _timestampsWithEndCutoffTimes                                   │
+│         );                                                                  │
+│                                                                             │
+│         uint256[] memory normalizedBalances = new uint256[](_draws.length); │
+│                                                                             │
+│         // divide balances by total supplies (normalize)                    │
+│         for (uint256 i = 0; i < _draws.length; i++) {                       │
+│             require(totalSupplies > 0, "DrawCalc/total-supply-zero");       │
+│             normalizedBalances = (balances * 1 ether) / totalSupplies;      │
+│         }                                                                   │
+│                                                                             │
+│         return normalizedBalances;                                          │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 18:54:06] ERROR    analyze_pipeline: Error    analyze_pipeline.py:431
+                             when parsing answer:                              
+                             _getNormalizedBalancesAt                          
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:433
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-34-qj3urt                        
+                             6e\src\analyze_pipeline.py                        
+                             ", line 424, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function getNormalizedBalancesForDrawIds(address _user, uint32[]        │
+│ calldata _drawIds)                                                          │
+│         external                                                            │
+│         view                                                                │
+│         override                                                            │
+│         returns (uint256[] memory)                                          │
+│     {                                                                       │
+│         IDrawBeacon.Draw[] memory _draws = drawBuffer.getDraws(_drawIds);   │
+│         IPrizeDistributionBuffer.PrizeDistribution[] memory                 │
+│ _prizeDistributions = prizeDistributionBuffer                               │
+│             .getPrizeDistributions(_drawIds);                               │
+│                                                                             │
+│         return _getNormalizedBalancesAt(_user, _draws,                      │
+│ _prizeDistributions);                                                       │
+│     }                                                                       │
+│     function _getNormalizedBalancesAt(                                      │
+│         address _user,                                                      │
+│         IDrawBeacon.Draw[] memory _draws,                                   │
+│         IPrizeDistributionBuffer.PrizeDistribution[] memory                 │
+│ _prizeDistributions                                                         │
+│     ) internal view returns (uint256[] memory) {                            │
+│         uint64[] memory _timestampsWithStartCutoffTimes = new               │
+│ uint64[](_draws.length);                                                    │
+│         uint64[] memory _timestampsWithEndCutoffTimes = new                 │
+│ uint64[](_draws.length);                                                    │
+│                                                                             │
+│         // generate timestamps with draw cutoff offsets included            │
+│         for (uint32 i = 0; i < _draws.length; i++) {                        │
+│             unchecked {                                                     │
+│                 _timestampsWithStartCutoffTimes =                           │
+│                     _draws.timestamp -                                      │
+│ _prizeDistributions.startTimestampOffset;                                   │
+│                 _timestampsWithEndCutoffTimes =                             │
+│                     _draws.timestamp -                                      │
+│ _prizeDistributions.endTimestampOffset;                                     │
+│             }                                                               │
+│         }                                                                   │
+│                                                                             │
+│         uint256[] memory balances = ticket.getAverageBalancesBetween(       │
+│             _user,                                                          │
+│             _timestampsWithStartCutoffTimes,                                │
+│             _timestampsWithEndCutoffTimes                                   │
+│         );                                                                  │
+│                                                                             │
+│         uint256[] memory totalSupplies =                                    │
+│ ticket.getAverageTotalSuppliesBetween(                                      │
+│             _timestampsWithStartCutoffTimes,                                │
+│             _timestampsWithEndCutoffTimes                                   │
+│         );                                                                  │
+│                                                                             │
+│         uint256[] memory normalizedBalances = new uint256[](_draws.length); │
+│                                                                             │
+│         // divide balances by total supplies (normalize)                    │
+│         for (uint256 i = 0; i < _draws.length; i++) {                       │
+│             require(totalSupplies > 0, "DrawCalc/total-supply-zero");       │
+│             normalizedBalances = (balances * 1 ether) / totalSupplies;      │
+│         }                                                                   │
+│                                                                             │
+│         return normalizedBalances;                                          │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 18:54:07] ERROR    analyze_pipeline: Error    analyze_pipeline.py:431
+                             when parsing answer:                              
+                             _getNormalizedBalancesAt                          
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:433
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-34-qj3urt                        
+                             6e\src\analyze_pipeline.py                        
+                             ", line 424, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function claim(                                                         │
+│         address _user,                                                      │
+│         uint32[] calldata _drawIds,                                         │
+│         bytes calldata _data                                                │
+│     ) external override returns (uint256) {                                 │
+│                                                                             │
+│         uint256 totalPayout;                                                │
+│                                                                             │
+│         (uint256[] memory drawPayouts, ) = drawCalculator.calculate(_user,  │
+│ _drawIds, _data); // neglect the prizeCounts since we are not interested in │
+│ them here                                                                   │
+│                                                                             │
+│         for (uint256 payoutIndex = 0; payoutIndex < drawPayouts.length;     │
+│ payoutIndex++) {                                                            │
+│             uint32 drawId = _drawIds;                                       │
+│             uint256 payout = drawPayouts;                                   │
+│             uint256 oldPayout = _getDrawPayoutBalanceOf(_user, drawId);     │
+│             uint256 payoutDiff = 0;                                         │
+│                                                                             │
+│             if (payout > oldPayout) {                                       │
+│                 payoutDiff = payout - oldPayout;                            │
+│                 _setDrawPayoutBalanceOf(_user, drawId, payout);             │
+│             }                                                               │
+│                                                                             │
+│             // helpfully short-circuit, in case the user screwed something  │
+│ up.                                                                         │
+│             require(payoutDiff > 0, "PrizeDistributor/zero-payout");        │
+│                                                                             │
+│             totalPayout += payoutDiff;                                      │
+│                                                                             │
+│             emit ClaimedDraw(_user, drawId, payoutDiff);                    │
+│         }                                                                   │
+│                                                                             │
+│         _awardPayout(_user, totalPayout);                                   │
+│                                                                             │
+│         return totalPayout;                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "No",                                                              │
+│     "2": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│     function withdrawTo(address _recipient, uint256 _amount) external       │
+│ override onlyManagerOrOwner {                                               │
+│         _checkpoint();                                                      │
+│                                                                             │
+│         withdrawAccumulator += uint224(_amount);                            │
+│                                                                             │
+│         token.safeTransfer(_recipient, _amount);                            │
+│                                                                             │
+│         emit Withdrawn(_recipient, _amount);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint, and     │
+│ have inside code statements that calculate/assigns/distribute the           │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function withdrawTo(address _recipient, uint256 _amount) external       │
+│ override onlyManagerOrOwner {                                               │
+│         _checkpoint();                                                      │
+│                                                                             │
+│         withdrawAccumulator += uint224(_amount);                            │
+│                                                                             │
+│         token.safeTransfer(_recipient, _amount);                            │
+│                                                                             │
+│         emit Withdrawn(_recipient, _amount);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint,         │
+│ Code:                                                                       │
+│     function _getReserveAccumulatedAt(                                      │
+│         ObservationLib.Observation memory _newestObservation,               │
+│         ObservationLib.Observation memory _oldestObservation,               │
+│         uint24 _cardinality,                                                │
+│         uint32 _timestamp                                                   │
+│     ) internal view returns (uint224) {                                     │
+│         uint32 timeNow = uint32(block.timestamp);                           │
+│                                                                             │
+│         // IF empty ring buffer exit early.                                 │
+│         if (_cardinality == 0) return 0;                                    │
+│                                                                             │
+│         /**                                                                 │
+│          * Ring Buffer Search Optimization                                  │
+│          * Before performing binary search on the ring buffer check         │
+│          * to see if timestamp is within range of  by comparing             │
+│          * the target timestamp to the oldest/newest observation.timestamps │
+│          * IF the timestamp is out of the ring buffer range avoid starting  │
+│          * a binary search, because we can return NULL or                   │
+│ oldestObservation.amount                                                    │
+│          */                                                                 │
+│                                                                             │
+│         /**                                                                 │
+│          * IF oldestObservation.timestamp is after timestamp: T             │
+│          * the Reserve did NOT have a balance or the ring buffer            │
+│          * no longer contains that timestamp checkpoint.                    │
+│          */                                                                 │
+│         if (_oldestObservation.timestamp > _timestamp) {                    │
+│             return 0;                                                       │
+│         }                                                                   │
+│                                                                             │
+│         /**                                                                 │
+│          * IF newestObservation.timestamp is before timestamp: [ new]T      │
+│          * return _newestObservation.amount since observation               │
+│          * contains the highest checkpointed reserveAccumulator.            │
+│          */                                                                 │
+│         if (_newestObservation.timestamp <= _timestamp) {                   │
+│             return _newestObservation.amount;                               │
+│         }                                                                   │
+│                                                                             │
+│         // IF the timestamp is witin range of ring buffer start/end:        │
+│         // FIND the closest observation to the left(or exact) of timestamp: │
+│ [OT ]                                                                       │
+│         (                                                                   │
+│             ObservationLib.Observation memory beforeOrAt,                   │
+│             ObservationLib.Observation memory atOrAfter                     │
+│         ) = ObservationLib.binarySearch(                                    │
+│                 reserveAccumulators,                                        │
+│                 _cardinality - 1,                                           │
+│                 0,                                                          │
+│                 _timestamp,                                                 │
+│                 _cardinality,                                               │
+│                 timeNow                                                     │
+│             );                                                              │
+│                                                                             │
+│         // IF target timestamp is EXACT match for atOrAfter.timestamp       │
+│ observation return amount.                                                  │
+│         // NOT having an exact match with atOrAfter means values will       │
+│ contain accumulator value AFTER the searchable range.                       │
+│         // ELSE return observation.totalDepositedAccumulator closest to     │
+│ LEFT of target timestamp.                                                   │
+│         if (atOrAfter.timestamp == _timestamp) {                            │
+│             return atOrAfter.amount;                                        │
+│         } else {                                                            │
+│             return beforeOrAt.amount;                                       │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```json                                                                     │
+│ {"1": "No"}                                                                 │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+[12/09/26 18:54:10] ERROR    analyze_pipeline: Error    analyze_pipeline.py:376
+                             when parsing function:                            
+                             _getReserveAccumulatedAt                          
+                    ERROR    analyze_pipeline:          analyze_pipeline.py:378
+                             Traceback (most recent                            
+                             call last):                                       
+                               File                                            
+                             "C:\Users\shawn\AppData\Lo                        
+                             cal\Temp\gptscan-34-qj3urt                        
+                             6e\src\analyze_pipeline.py                        
+                             ", line 334, in                                   
+                             ask_whether_has_vul_with_s                        
+                             cenario_v9                                        
+                                 answer =                                      
+                             json.loads(res.split("}")[                        
+                             0]+"}")                                           
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\__init__.py", line                          
+                             346, in loads                                     
+                                 return                                        
+                             _default_decoder.decode(s)                        
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             337, in decode                                    
+                                 obj, end =                                    
+                             self.raw_decode(s,                                
+                             idx=_w(s, 0).end())                               
+                               File                                            
+                             "C:\Users\shawn\AppData\Ro                        
+                             aming\uv\python\cpython-3.                        
+                             10-windows-x86_64-none\lib                        
+                             \json\decoder.py", line                           
+                             355, in raw_decode                                
+                                 raise                                         
+                             JSONDecodeError("Expecting                        
+                             value", s, err.value) from                        
+                             None                                              
+                             json.decoder.JSONDecodeErr                        
+                             or: Expecting value: line                         
+                             1 column 1 (char 0)                               
+                                                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that invoke user checkpoint,                    │
+│ Code:                                                                       │
+│     function _checkpoint() internal {                                       │
+│         uint24 _cardinality = cardinality;                                  │
+│         uint256 _balanceOfReserve = token.balanceOf(address(this));         │
+│         uint224 _withdrawAccumulator = withdrawAccumulator; //sload         │
+│         ObservationLib.Observation memory _newestObservation =              │
+│ _getNewestObservation(_cardinality);                                        │
+│                                                                             │
+│         /**                                                                 │
+│          * IF tokens have been deposited into Reserve contract since the    │
+│ last checkpoint                                                             │
+│          * create a new Reserve balance checkpoint. The will will update    │
+│ multiple times in a single block.                                           │
+│          */                                                                 │
+│         if (_balanceOfReserve + _withdrawAccumulator >                      │
+│ _newestObservation.amount) {                                                │
+│             uint32 nowTime = uint32(block.timestamp);                       │
+│                                                                             │
+│             // checkpointAccumulator = currentBalance + totalWithdraws      │
+│             uint224 newReserveAccumulator = uint224(_balanceOfReserve) +    │
+│ _withdrawAccumulator;                                                       │
+│                                                                             │
+│             // IF _newestObservation IS NOT in the current block.           │
+│             // CREATE observation in the accumulators ring buffer.          │
+│             if (_newestObservation.timestamp != nowTime) {                  │
+│                 reserveAccumulators[_cardinality] =                         │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│                                                                             │
+│                 cardinality++;                                              │
+│             }                                                               │
+│             // ELSE IF _newestObservation IS in the current block.          │
+│             // UPDATE the checkpoint previously created in block history.   │
+│             else {                                                          │
+│                 reserveAccumulators[_cardinality - 1] =                     │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│             }                                                               │
+│                                                                             │
+│             emit Checkpoint(newReserveAccumulator, _withdrawAccumulator);   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "No",                                                              │
+│     "2": "Yes"                                                              │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint, and     │
+│ have inside code statements that calculate/assigns/distribute the           │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function _checkpoint() internal {                                       │
+│         uint24 _cardinality = cardinality;                                  │
+│         uint256 _balanceOfReserve = token.balanceOf(address(this));         │
+│         uint224 _withdrawAccumulator = withdrawAccumulator; //sload         │
+│         ObservationLib.Observation memory _newestObservation =              │
+│ _getNewestObservation(_cardinality);                                        │
+│                                                                             │
+│         /**                                                                 │
+│          * IF tokens have been deposited into Reserve contract since the    │
+│ last checkpoint                                                             │
+│          * create a new Reserve balance checkpoint. The will will update    │
+│ multiple times in a single block.                                           │
+│          */                                                                 │
+│         if (_balanceOfReserve + _withdrawAccumulator >                      │
+│ _newestObservation.amount) {                                                │
+│             uint32 nowTime = uint32(block.timestamp);                       │
+│                                                                             │
+│             // checkpointAccumulator = currentBalance + totalWithdraws      │
+│             uint224 newReserveAccumulator = uint224(_balanceOfReserve) +    │
+│ _withdrawAccumulator;                                                       │
+│                                                                             │
+│             // IF _newestObservation IS NOT in the current block.           │
+│             // CREATE observation in the accumulators ring buffer.          │
+│             if (_newestObservation.timestamp != nowTime) {                  │
+│                 reserveAccumulators[_cardinality] =                         │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│                                                                             │
+│                 cardinality++;                                              │
+│             }                                                               │
+│             // ELSE IF _newestObservation IS in the current block.          │
+│             // UPDATE the checkpoint previously created in block history.   │
+│             else {                                                          │
+│                 reserveAccumulators[_cardinality - 1] =                     │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│             }                                                               │
+│                                                                             │
+│             emit Checkpoint(newReserveAccumulator, _withdrawAccumulator);   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function withdrawTo(address _recipient, uint256 _amount) external       │
+│ override onlyManagerOrOwner {                                               │
+│         _checkpoint();                                                      │
+│                                                                             │
+│         withdrawAccumulator += uint224(_amount);                            │
+│                                                                             │
+│         token.safeTransfer(_recipient, _amount);                            │
+│                                                                             │
+│         emit Withdrawn(_recipient, _amount);                                │
+│     }                                                                       │
+│     function _checkpoint() internal {                                       │
+│         uint24 _cardinality = cardinality;                                  │
+│         uint256 _balanceOfReserve = token.balanceOf(address(this));         │
+│         uint224 _withdrawAccumulator = withdrawAccumulator; //sload         │
+│         ObservationLib.Observation memory _newestObservation =              │
+│ _getNewestObservation(_cardinality);                                        │
+│                                                                             │
+│         /**                                                                 │
+│          * IF tokens have been deposited into Reserve contract since the    │
+│ last checkpoint                                                             │
+│          * create a new Reserve balance checkpoint. The will will update    │
+│ multiple times in a single block.                                           │
+│          */                                                                 │
+│         if (_balanceOfReserve + _withdrawAccumulator >                      │
+│ _newestObservation.amount) {                                                │
+│             uint32 nowTime = uint32(block.timestamp);                       │
+│                                                                             │
+│             // checkpointAccumulator = currentBalance + totalWithdraws      │
+│             uint224 newReserveAccumulator = uint224(_balanceOfReserve) +    │
+│ _withdrawAccumulator;                                                       │
+│                                                                             │
+│             // IF _newestObservation IS NOT in the current block.           │
+│             // CREATE observation in the accumulators ring buffer.          │
+│             if (_newestObservation.timestamp != nowTime) {                  │
+│                 reserveAccumulators[_cardinality] =                         │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│                                                                             │
+│                 cardinality++;                                              │
+│             }                                                               │
+│             // ELSE IF _newestObservation IS in the current block.          │
+│             // UPDATE the checkpoint previously created in block history.   │
+│             else {                                                          │
+│                 reserveAccumulators[_cardinality - 1] =                     │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│             }                                                               │
+│                                                                             │
+│             emit Checkpoint(newReserveAccumulator, _withdrawAccumulator);   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function getTotalSuppliesAt(uint64[] calldata _targets)                 │
+│         external                                                            │
+│         view                                                                │
+│         override                                                            │
+│         returns (uint256[] memory)                                          │
+│     {                                                                       │
+│         uint256 length = _targets.length;                                   │
+│         uint256[] memory totalSupplies = new uint256[](length);             │
+│                                                                             │
+│         TwabLib.AccountDetails memory details = totalSupplyTwab.details;    │
+│                                                                             │
+│         for (uint256 i = 0; i < length; i++) {                              │
+│             totalSupplies = TwabLib.getBalanceAt(                           │
+│                 totalSupplyTwab.twabs,                                      │
+│                 details,                                                    │
+│                 uint32(_targets),                                           │
+│                 uint32(block.timestamp)                                     │
+│             );                                                              │
+│         }                                                                   │
+│                                                                             │
+│         return totalSupplies;                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "Yes"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price based on the market reserves/AMMprice/exchangeRate OR the       │
+│ custom token balanceOf/totalSupply/amount/liquidity calculation             │
+│ Code:                                                                       │
+│     function getTotalSuppliesAt(uint64[] calldata _targets)                 │
+│         external                                                            │
+│         view                                                                │
+│         override                                                            │
+│         returns (uint256[] memory)                                          │
+│     {                                                                       │
+│         uint256 length = _targets.length;                                   │
+│         uint256[] memory totalSupplies = new uint256[](length);             │
+│                                                                             │
+│         TwabLib.AccountDetails memory details = totalSupplyTwab.details;    │
+│                                                                             │
+│         for (uint256 i = 0; i < length; i++) {                              │
+│             totalSupplies = TwabLib.getBalanceAt(                           │
+│                 totalSupplyTwab.twabs,                                      │
+│                 details,                                                    │
+│                 uint32(_targets),                                           │
+│                 uint32(block.timestamp)                                     │
+│             );                                                              │
+│         }                                                                   │
+│                                                                             │
+│         return totalSupplies;                                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _delegate(address _user, address _to) internal {               │
+│         uint256 balance = balanceOf(_user);                                 │
+│         address currentDelegate = delegates[_user];                         │
+│                                                                             │
+│         if (currentDelegate == _to) {                                       │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         delegates[_user] = _to;                                             │
+│                                                                             │
+│         _transferTwab(currentDelegate, _to, balance);                       │
+│                                                                             │
+│         emit Delegated(_user, _to);                                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function delegateWithSignature(                                         │
+│         address _user,                                                      │
+│         address _newDelegate,                                               │
+│         uint256 _deadline,                                                  │
+│         uint8 _v,                                                           │
+│         bytes32 _r,                                                         │
+│         bytes32 _s                                                          │
+│     ) external virtual override {                                           │
+│         require(block.timestamp <= _deadline,                               │
+│ "Ticket/delegate-expired-deadline");                                        │
+│                                                                             │
+│         bytes32 structHash = keccak256(abi.encode(_DELEGATE_TYPEHASH,       │
+│ _user, _newDelegate, _useNonce(_user), _deadline));                         │
+│                                                                             │
+│         bytes32 hash = _hashTypedDataV4(structHash);                        │
+│                                                                             │
+│         address signer = ECDSA.recover(hash, _v, _r, _s);                   │
+│         require(signer == _user, "Ticket/delegate-invalid-signature");      │
+│                                                                             │
+│         _delegate(_user, _newDelegate);                                     │
+│     }                                                                       │
+│     function _delegate(address _user, address _to) internal {               │
+│         uint256 balance = balanceOf(_user);                                 │
+│         address currentDelegate = delegates[_user];                         │
+│                                                                             │
+│         if (currentDelegate == _to) {                                       │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         delegates[_user] = _to;                                             │
+│                                                                             │
+│         _transferTwab(currentDelegate, _to, balance);                       │
+│                                                                             │
+│         emit Delegated(_user, _to);                                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _delegate(address _user, address _to) internal {               │
+│         uint256 balance = balanceOf(_user);                                 │
+│         address currentDelegate = delegates[_user];                         │
+│                                                                             │
+│         if (currentDelegate == _to) {                                       │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         delegates[_user] = _to;                                             │
+│                                                                             │
+│         _transferTwab(currentDelegate, _to, balance);                       │
+│                                                                             │
+│         emit Delegated(_user, _to);                                         │
+│     }                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _beforeTokenTransfer(address _from, address _to, uint256       │
+│ _amount) internal override {                                                │
+│         if (_from == _to) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         address _fromDelegate;                                              │
+│         if (_from != address(0)) {                                          │
+│             _fromDelegate = delegates[_from];                               │
+│         }                                                                   │
+│                                                                             │
+│         address _toDelegate;                                                │
+│         if (_to != address(0)) {                                            │
+│             _toDelegate = delegates[_to];                                   │
+│         }                                                                   │
+│                                                                             │
+│         _transferTwab(_fromDelegate, _toDelegate, _amount);                 │
+│     }                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function _beforeTokenTransfer(address _from, address _to, uint256       │
+│ _amount) internal override {                                                │
+│         if (_from == _to) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         address _fromDelegate;                                              │
+│         if (_from != address(0)) {                                          │
+│             _fromDelegate = delegates[_from];                               │
+│         }                                                                   │
+│                                                                             │
+│         address _toDelegate;                                                │
+│         if (_to != address(0)) {                                            │
+│             _toDelegate = delegates[_to];                                   │
+│         }                                                                   │
+│                                                                             │
+│         _transferTwab(_fromDelegate, _toDelegate, _amount);                 │
+│     }                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _decreaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory tsTwab,                       │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.decreaseBalance(                                        │
+│                 totalSupplyTwab,                                            │
+│                 _amount.toUint208(),                                        │
+│                 "Ticket/burn-amount-exceeds-total-supply-twab",             │
+│                 uint32(block.timestamp)                                     │
+│             );                                                              │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(tsTwab);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+│     function _decreaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory tsTwab,                       │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.decreaseBalance(                                        │
+│                 totalSupplyTwab,                                            │
+│                 _amount.toUint208(),                                        │
+│                 "Ticket/burn-amount-exceeds-total-supply-twab",             │
+│                 uint32(block.timestamp)                                     │
+│             );                                                              │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(tsTwab);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "Yes",                                                             │
+│     "2": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+│     function _decreaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory tsTwab,                       │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.decreaseBalance(                                        │
+│                 totalSupplyTwab,                                            │
+│                 _amount.toUint208(),                                        │
+│                 "Ticket/burn-amount-exceeds-total-supply-twab",             │
+│                 uint32(block.timestamp)                                     │
+│             );                                                              │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(tsTwab);                                │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _increaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory _totalSupply,                 │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.increaseBalance(totalSupplyTwab, _amount.toUint208(),   │
+│ uint32(block.timestamp));                                                   │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(_totalSupply);                          │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function _increaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory _totalSupply,                 │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.increaseBalance(totalSupplyTwab, _amount.toUint208(),   │
+│ uint32(block.timestamp));                                                   │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(_totalSupply);                          │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+│     function _increaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory _totalSupply,                 │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.increaseBalance(totalSupplyTwab, _amount.toUint208(),   │
+│ uint32(block.timestamp));                                                   │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(_totalSupply);                          │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "Yes",                                                             │
+│     "2": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function _transferTwab(address _from, address _to, uint256 _amount)     │
+│ internal {                                                                  │
+│         // If we are transferring tokens from an undelegated account to a   │
+│ delegated account                                                           │
+│         if (_from == address(0) && _to != address(0)) {                     │
+│             _increaseTotalSupplyTwab(_amount);                              │
+│         } else // if we are transferring tokens from a delegated account to │
+│ an undelegated account                                                      │
+│         if (_from != address(0) && _to == address(0)) {                     │
+│             _decreaseTotalSupplyTwab(_amount);                              │
+│         } // otherwise if the to delegate is set, then increase their twab  │
+│                                                                             │
+│         if (_from != address(0)) {                                          │
+│             _decreaseUserTwab(_from, _amount);                              │
+│         }                                                                   │
+│                                                                             │
+│         if (_to != address(0)) {                                            │
+│             _increaseUserTwab(_to, _amount);                                │
+│         }                                                                   │
+│     }                                                                       │
+│     function _increaseTotalSupplyTwab(uint256 _amount) internal {           │
+│         if (_amount == 0) {                                                 │
+│             return;                                                         │
+│         }                                                                   │
+│                                                                             │
+│         (                                                                   │
+│             TwabLib.AccountDetails memory accountDetails,                   │
+│             ObservationLib.Observation memory _totalSupply,                 │
+│             bool tsIsNew                                                    │
+│         ) = TwabLib.increaseBalance(totalSupplyTwab, _amount.toUint208(),   │
+│ uint32(block.timestamp));                                                   │
+│                                                                             │
+│         totalSupplyTwab.details = accountDetails;                           │
+│                                                                             │
+│         if (tsIsNew) {                                                      │
+│             emit NewTotalSupplyTwab(_totalSupply);                          │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function captureAwardBalance() external override nonReentrant returns   │
+│ (uint256) {                                                                 │
+│         uint256 ticketTotalSupply = _ticketTotalSupply();                   │
+│         uint256 currentAwardBalance = _currentAwardBalance; //sload         │
+│                                                                             │
+│         // it's possible for the balance to be slightly less due to         │
+│ rounding errors in the underlying yield source                              │
+│         uint256 currentBalance = _balance();                                │
+│         uint256 totalInterest = (currentBalance > ticketTotalSupply)        │
+│             ? currentBalance - ticketTotalSupply                            │
+│             : 0;                                                            │
+│                                                                             │
+│         uint256 unaccountedPrizeBalance = (totalInterest >                  │
+│ currentAwardBalance)                                                        │
+│             ? totalInterest - currentAwardBalance                           │
+│             : 0;                                                            │
+│                                                                             │
+│         if (unaccountedPrizeBalance > 0) {                                  │
+│             currentAwardBalance = currentAwardBalance +                     │
+│ unaccountedPrizeBalance;                                                    │
+│             _currentAwardBalance = currentAwardBalance; //sstore            │
+│                                                                             │
+│             emit AwardCaptured(unaccountedPrizeBalance);                    │
+│         }                                                                   │
+│                                                                             │
+│         return currentAwardBalance;                                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No", "3": "Yes"}                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate, and have inside code statements that calculate/assign/distribute the  │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function captureAwardBalance() external override nonReentrant returns   │
+│ (uint256) {                                                                 │
+│         uint256 ticketTotalSupply = _ticketTotalSupply();                   │
+│         uint256 currentAwardBalance = _currentAwardBalance; //sload         │
+│                                                                             │
+│         // it's possible for the balance to be slightly less due to         │
+│ rounding errors in the underlying yield source                              │
+│         uint256 currentBalance = _balance();                                │
+│         uint256 totalInterest = (currentBalance > ticketTotalSupply)        │
+│             ? currentBalance - ticketTotalSupply                            │
+│             : 0;                                                            │
+│                                                                             │
+│         uint256 unaccountedPrizeBalance = (totalInterest >                  │
+│ currentAwardBalance)                                                        │
+│             ? totalInterest - currentAwardBalance                           │
+│             : 0;                                                            │
+│                                                                             │
+│         if (unaccountedPrizeBalance > 0) {                                  │
+│             currentAwardBalance = currentAwardBalance +                     │
+│ unaccountedPrizeBalance;                                                    │
+│             _currentAwardBalance = currentAwardBalance; //sstore            │
+│                                                                             │
+│             emit AwardCaptured(unaccountedPrizeBalance);                    │
+│         }                                                                   │
+│                                                                             │
+│         return currentAwardBalance;                                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _canDeposit(address _user, uint256 _amount) internal view      │
+│ returns (bool) {                                                            │
+│         ITicket _ticket = ticket;                                           │
+│         uint256 _balanceCap = balanceCap;                                   │
+│                                                                             │
+│         if (_balanceCap == type(uint256).max) return true;                  │
+│                                                                             │
+│         return (_ticket.balanceOf(_user) + _amount <= _balanceCap);         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _depositTo(address _operator, address _to, uint256 _amount)    │
+│ internal                                                                    │
+│     {                                                                       │
+│         require(_canDeposit(_to, _amount),                                  │
+│ "PrizePool/exceeds-balance-cap");                                           │
+│                                                                             │
+│         ITicket _ticket = ticket;                                           │
+│                                                                             │
+│         _mint(_to, _amount, _ticket);                                       │
+│                                                                             │
+│         _token().safeTransferFrom(_operator, address(this), _amount);       │
+│         _supply(_amount);                                                   │
+│                                                                             │
+│         emit Deposited(_operator, _to, _ticket, _amount);                   │
+│     }                                                                       │
+│     function _canDeposit(address _user, uint256 _amount) internal view      │
+│ returns (bool) {                                                            │
+│         ITicket _ticket = ticket;                                           │
+│         uint256 _balanceCap = balanceCap;                                   │
+│                                                                             │
+│         if (_balanceCap == type(uint256).max) return true;                  │
+│                                                                             │
+│         return (_ticket.balanceOf(_user) + _amount <= _balanceCap);         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have code statements that get or calculate LP token's value/price           │
+│ Code:                                                                       │
+│     function _canAddLiquidity(uint256 _amount) internal view returns (bool) │
+│ {                                                                           │
+│         uint256 _liquidityCap = liquidityCap;                               │
+│         if (_liquidityCap == type(uint256).max) return true;                │
+│         return (_ticketTotalSupply() + _amount <= _liquidityCap);           │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No", "2": "No"}                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ have inside code statements that invoke user checkpoint,                    │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function flush() external override onlyManagerOrOwner returns (bool) {  │
+│         // Captures interest from PrizePool and distributes funds using a   │
+│ PrizeSplitStrategy.                                                         │
+│         strategy.distribute();                                              │
+│                                                                             │
+│         // After funds are distributed using PrizeSplitStrategy we EXPECT   │
+│ funds to be located in the Reserve.                                         │
+│         IReserve _reserve = reserve;                                        │
+│         IERC20 _token = _reserve.getToken();                                │
+│         uint256 _amount = _token.balanceOf(address(_reserve));              │
+│                                                                             │
+│         // IF the tokens were succesfully moved to the Reserve, now move    │
+│ them to the destination (PrizeDistributor) address.                         │
+│         if (_amount > 0) {                                                  │
+│             address _destination = destination;                             │
+│                                                                             │
+│             // Create checkpoint and transfers new total balance to         │
+│ PrizeDistributor                                                            │
+│             _reserve.withdrawTo(_destination, _amount);                     │
+│                                                                             │
+│             emit Flushed(_destination, _amount);                            │
+│             return true;                                                    │
+│         }                                                                   │
+│                                                                             │
+│         return false;                                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {                                                                           │
+│     "1": "No",                                                              │
+│     "2": "Yes",                                                             │
+│     "3": "No"                                                               │
+│ }                                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that invoke user checkpoint, and     │
+│ have inside code statements that calculate/assigns/distribute the           │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function flush() external override onlyManagerOrOwner returns (bool) {  │
+│         // Captures interest from PrizePool and distributes funds using a   │
+│ PrizeSplitStrategy.                                                         │
+│         strategy.distribute();                                              │
+│                                                                             │
+│         // After funds are distributed using PrizeSplitStrategy we EXPECT   │
+│ funds to be located in the Reserve.                                         │
+│         IReserve _reserve = reserve;                                        │
+│         IERC20 _token = _reserve.getToken();                                │
+│         uint256 _amount = _token.balanceOf(address(_reserve));              │
+│                                                                             │
+│         // IF the tokens were succesfully moved to the Reserve, now move    │
+│ them to the destination (PrizeDistributor) address.                         │
+│         if (_amount > 0) {                                                  │
+│             address _destination = destination;                             │
+│                                                                             │
+│             // Create checkpoint and transfers new total balance to         │
+│ PrizeDistributor                                                            │
+│             _reserve.withdrawTo(_destination, _amount);                     │
+│                                                                             │
+│             emit Flushed(_destination, _amount);                            │
+│             return true;                                                    │
+│         }                                                                   │
+│                                                                             │
+│         return false;                                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to invoke user checkpoint? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function withdrawTo(address _recipient, uint256 _amount) external       │
+│ override onlyManagerOrOwner {                                               │
+│         _checkpoint();                                                      │
+│                                                                             │
+│         withdrawAccumulator += uint224(_amount);                            │
+│                                                                             │
+│         token.safeTransfer(_recipient, _amount);                            │
+│                                                                             │
+│         emit Withdrawn(_recipient, _amount);                                │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ZERO                                                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+   order_first_b    
+┌──────────┬───────┐
+│ Argument │ Value │
+├──────────┼───────┤
+│ arg[0]   │ []    │
+│ arg[1]   │ []    │
+└──────────┴───────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to invoke user checkpoint? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function _checkpoint() internal {                                       │
+│         uint24 _cardinality = cardinality;                                  │
+│         uint256 _balanceOfReserve = token.balanceOf(address(this));         │
+│         uint224 _withdrawAccumulator = withdrawAccumulator; //sload         │
+│         ObservationLib.Observation memory _newestObservation =              │
+│ _getNewestObservation(_cardinality);                                        │
+│                                                                             │
+│         /**                                                                 │
+│          * IF tokens have been deposited into Reserve contract since the    │
+│ last checkpoint                                                             │
+│          * create a new Reserve balance checkpoint. The will will update    │
+│ multiple times in a single block.                                           │
+│          */                                                                 │
+│         if (_balanceOfReserve + _withdrawAccumulator >                      │
+│ _newestObservation.amount) {                                                │
+│             uint32 nowTime = uint32(block.timestamp);                       │
+│                                                                             │
+│             // checkpointAccumulator = currentBalance + totalWithdraws      │
+│             uint224 newReserveAccumulator = uint224(_balanceOfReserve) +    │
+│ _withdrawAccumulator;                                                       │
+│                                                                             │
+│             // IF _newestObservation IS NOT in the current block.           │
+│             // CREATE observation in the accumulators ring buffer.          │
+│             if (_newestObservation.timestamp != nowTime) {                  │
+│                 reserveAccumulators[_cardinality] =                         │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│                                                                             │
+│                 cardinality++;                                              │
+│             }                                                               │
+│             // ELSE IF _newestObservation IS in the current block.          │
+│             // UPDATE the checkpoint previously created in block history.   │
+│             else {                                                          │
+│                 reserveAccumulators[_cardinality - 1] =                     │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│             }                                                               │
+│                                                                             │
+│             emit Checkpoint(newReserveAccumulator, _withdrawAccumulator);   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```                                                                         │
+│ if (_balanceOfReserve + _withdrawAccumulator > _newestObservation.amount) { │
+│ ```                                                                         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to calculate/assign/distribute the                                │
+│ balance/share/stake/fee/loan/reward? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function _checkpoint() internal {                                       │
+│         uint24 _cardinality = cardinality;                                  │
+│         uint256 _balanceOfReserve = token.balanceOf(address(this));         │
+│         uint224 _withdrawAccumulator = withdrawAccumulator; //sload         │
+│         ObservationLib.Observation memory _newestObservation =              │
+│ _getNewestObservation(_cardinality);                                        │
+│                                                                             │
+│         /**                                                                 │
+│          * IF tokens have been deposited into Reserve contract since the    │
+│ last checkpoint                                                             │
+│          * create a new Reserve balance checkpoint. The will will update    │
+│ multiple times in a single block.                                           │
+│          */                                                                 │
+│         if (_balanceOfReserve + _withdrawAccumulator >                      │
+│ _newestObservation.amount) {                                                │
+│             uint32 nowTime = uint32(block.timestamp);                       │
+│                                                                             │
+│             // checkpointAccumulator = currentBalance + totalWithdraws      │
+│             uint224 newReserveAccumulator = uint224(_balanceOfReserve) +    │
+│ _withdrawAccumulator;                                                       │
+│                                                                             │
+│             // IF _newestObservation IS NOT in the current block.           │
+│             // CREATE observation in the accumulators ring buffer.          │
+│             if (_newestObservation.timestamp != nowTime) {                  │
+│                 reserveAccumulators[_cardinality] =                         │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│                                                                             │
+│                 cardinality++;                                              │
+│             }                                                               │
+│             // ELSE IF _newestObservation IS in the current block.          │
+│             // UPDATE the checkpoint previously created in block history.   │
+│             else {                                                          │
+│                 reserveAccumulators[_cardinality - 1] =                     │
+│ ObservationLib.Observation({                                                │
+│                     amount: newReserveAccumulator,                          │
+│                     timestamp: nowTime                                      │
+│                 });                                                         │
+│             }                                                               │
+│                                                                             │
+│             emit Checkpoint(newReserveAccumulator, _withdrawAccumulator);   │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```                                                                         │
+│ uint224 newReserveAccumulator = uint224(_balanceOfReserve) +                │
+│ _withdrawAccumulator;                                                       │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                 order_first_b                                 
+┌──────────┬──────────────────────────────────────────────────────────────────┐
+│ Argument │ Value                                                            │
+├──────────┼──────────────────────────────────────────────────────────────────┤
+│ arg[0]   │ [uint224 newReserveAccumulator = uint224(_balanceOfReserve) +    │
+│          │ _withdrawAccumulator;]                                           │
+│ arg[1]   │ [if (_balanceOfReserve + _withdrawAccumulator >                  │
+│          │ _newestObservation.amount) {]                                    │
+└──────────┴──────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to update/accrue interest/exchange rate? Answer only ZERO or ONE  │
+│ statement, cover the code with backquotes.                                  │
+│ Code:                                                                       │
+│     function captureAwardBalance() external override nonReentrant returns   │
+│ (uint256) {                                                                 │
+│         uint256 ticketTotalSupply = _ticketTotalSupply();                   │
+│         uint256 currentAwardBalance = _currentAwardBalance; //sload         │
+│                                                                             │
+│         // it's possible for the balance to be slightly less due to         │
+│ rounding errors in the underlying yield source                              │
+│         uint256 currentBalance = _balance();                                │
+│         uint256 totalInterest = (currentBalance > ticketTotalSupply)        │
+│             ? currentBalance - ticketTotalSupply                            │
+│             : 0;                                                            │
+│                                                                             │
+│         uint256 unaccountedPrizeBalance = (totalInterest >                  │
+│ currentAwardBalance)                                                        │
+│             ? totalInterest - currentAwardBalance                           │
+│             : 0;                                                            │
+│                                                                             │
+│         if (unaccountedPrizeBalance > 0) {                                  │
+│             currentAwardBalance = currentAwardBalance +                     │
+│ unaccountedPrizeBalance;                                                    │
+│             _currentAwardBalance = currentAwardBalance; //sstore            │
+│                                                                             │
+│             emit AwardCaptured(unaccountedPrizeBalance);                    │
+│         }                                                                   │
+│                                                                             │
+│         return currentAwardBalance;                                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```                                                                         │
+│ _currentAwardBalance = currentAwardBalance; //sstore                        │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to calculate/assign/distribute the                                │
+│ balance/share/stake/fee/loan/reward? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function captureAwardBalance() external override nonReentrant returns   │
+│ (uint256) {                                                                 │
+│         uint256 ticketTotalSupply = _ticketTotalSupply();                   │
+│         uint256 currentAwardBalance = _currentAwardBalance; //sload         │
+│                                                                             │
+│         // it's possible for the balance to be slightly less due to         │
+│ rounding errors in the underlying yield source                              │
+│         uint256 currentBalance = _balance();                                │
+│         uint256 totalInterest = (currentBalance > ticketTotalSupply)        │
+│             ? currentBalance - ticketTotalSupply                            │
+│             : 0;                                                            │
+│                                                                             │
+│         uint256 unaccountedPrizeBalance = (totalInterest >                  │
+│ currentAwardBalance)                                                        │
+│             ? totalInterest - currentAwardBalance                           │
+│             : 0;                                                            │
+│                                                                             │
+│         if (unaccountedPrizeBalance > 0) {                                  │
+│             currentAwardBalance = currentAwardBalance +                     │
+│ unaccountedPrizeBalance;                                                    │
+│             _currentAwardBalance = currentAwardBalance; //sstore            │
+│                                                                             │
+│             emit AwardCaptured(unaccountedPrizeBalance);                    │
+│         }                                                                   │
+│                                                                             │
+│         return currentAwardBalance;                                         │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```                                                                         │
+│ uint256 totalInterest = (currentBalance > ticketTotalSupply)                │
+│             ? currentBalance - ticketTotalSupply                            │
+│             : 0;                                                            │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                order_first_b                                
+┌──────────┬────────────────────────────────────────────────────────────────┐
+│ Argument │ Value                                                          │
+├──────────┼────────────────────────────────────────────────────────────────┤
+│ arg[0]   │ [uint256 totalInterest = (currentBalance > ticketTotalSupply)] │
+│ arg[1]   │ [_currentAwardBalance = currentAwardBalance; //sstore]         │
+└──────────┴────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to invoke user checkpoint? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function flush() external override onlyManagerOrOwner returns (bool) {  │
+│         // Captures interest from PrizePool and distributes funds using a   │
+│ PrizeSplitStrategy.                                                         │
+│         strategy.distribute();                                              │
+│                                                                             │
+│         // After funds are distributed using PrizeSplitStrategy we EXPECT   │
+│ funds to be located in the Reserve.                                         │
+│         IReserve _reserve = reserve;                                        │
+│         IERC20 _token = _reserve.getToken();                                │
+│         uint256 _amount = _token.balanceOf(address(_reserve));              │
+│                                                                             │
+│         // IF the tokens were succesfully moved to the Reserve, now move    │
+│ them to the destination (PrizeDistributor) address.                         │
+│         if (_amount > 0) {                                                  │
+│             address _destination = destination;                             │
+│                                                                             │
+│             // Create checkpoint and transfers new total balance to         │
+│ PrizeDistributor                                                            │
+│             _reserve.withdrawTo(_destination, _amount);                     │
+│                                                                             │
+│             emit Flushed(_destination, _amount);                            │
+│             return true;                                                    │
+│         }                                                                   │
+│                                                                             │
+│         return false;                                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ `_reserve.withdrawTo(_destination, _amount);`                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to calculate/assign/distribute the                                │
+│ balance/share/stake/fee/loan/reward? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function flush() external override onlyManagerOrOwner returns (bool) {  │
+│         // Captures interest from PrizePool and distributes funds using a   │
+│ PrizeSplitStrategy.                                                         │
+│         strategy.distribute();                                              │
+│                                                                             │
+│         // After funds are distributed using PrizeSplitStrategy we EXPECT   │
+│ funds to be located in the Reserve.                                         │
+│         IReserve _reserve = reserve;                                        │
+│         IERC20 _token = _reserve.getToken();                                │
+│         uint256 _amount = _token.balanceOf(address(_reserve));              │
+│                                                                             │
+│         // IF the tokens were succesfully moved to the Reserve, now move    │
+│ them to the destination (PrizeDistributor) address.                         │
+│         if (_amount > 0) {                                                  │
+│             address _destination = destination;                             │
+│                                                                             │
+│             // Create checkpoint and transfers new total balance to         │
+│ PrizeDistributor                                                            │
+│             _reserve.withdrawTo(_destination, _amount);                     │
+│                                                                             │
+│             emit Flushed(_destination, _amount);                            │
+│             return true;                                                    │
+│         }                                                                   │
+│                                                                             │
+│         return false;                                                       │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ ```                                                                         │
+│ _strategy.distribute();                                                     │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+                       order_first_b                        
+┌──────────┬───────────────────────────────────────────────┐
+│ Argument │ Value                                         │
+├──────────┼───────────────────────────────────────────────┤
+│ arg[0]   │ []                                            │
+│ arg[1]   │ [_reserve.withdrawTo(_destination, _amount);] │
+└──────────┴───────────────────────────────────────────────┘
+                                 Scan Results                                  
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│ Type                    │ Description             │ Affected Files          │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Wrong Order for         │ Update of interest or   │ ┌──────┬──────┬───────┐ │
+│ Interest or             │ exchange rate should be │ │ File │ Line │       │ │
+│ ExchangeRate            │ executed before         │ │ Path │ Ran… │ Code  │ │
+│                         │ calculating new         │ ├──────┼──────┼───────┤ │
+│                         │ balance, share, stake,  │ │ C:\… │ 124  │     … │ │
+│                         │ loan or fee.            │ │      │ -    │ capt… │ │
+│                         │                         │ │      │ 146  │ exte… │ │
+│                         │                         │ │      │      │ over… │ │
+│                         │                         │ │      │      │ nonR… │ │
+│                         │                         │ │      │      │ retu… │ │
+│                         │                         │ │      │      │ (uin… │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ tick… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _tic… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _cur… │ │
+│                         │                         │ │      │      │ //sl… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ it's  │ │
+│                         │                         │ │      │      │ poss… │ │
+│                         │                         │ │      │      │ for   │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ bala… │ │
+│                         │                         │ │      │      │ to be │ │
+│                         │                         │ │      │      │ slig… │ │
+│                         │                         │ │      │      │ less  │ │
+│                         │                         │ │      │      │ due   │ │
+│                         │                         │ │      │      │ to    │ │
+│                         │                         │ │      │      │ roun… │ │
+│                         │                         │ │      │      │ erro… │ │
+│                         │                         │ │      │      │ in    │ │
+│                         │                         │ │      │      │ the   │ │
+│                         │                         │ │      │      │ unde… │ │
+│                         │                         │ │      │      │ yield │ │
+│                         │                         │ │      │      │ sour… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _bal… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (cur… │ │
+│                         │                         │ │      │      │ >     │ │
+│                         │                         │ │      │      │ tick… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ tick… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ 0;    │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ unac… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (tot… │ │
+│                         │                         │ │      │      │ >     │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ tota… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ 0;    │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (una… │ │
+│                         │                         │ │      │      │ > 0)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │ unac… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ //ss… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Awar… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                    Summary                    
+┌──────────────────────┬──────────────────────┐
+│ Key                  │ Value                │
+├──────────────────────┼──────────────────────┤
+│ Files                │ 43                   │
+│ Contracts            │ 43                   │
+│ Functions            │ 86                   │
+│ Lines of Code        │ 5924                 │
+│ Used Time            │ 35.66114020347595    │
+│ Estimated Cost (USD) │ 0.022370499999999998 │
+└──────────────────────┴──────────────────────┘

@@ -1,0 +1,178 @@
+{
+    "version": "1.1.0",
+    "success": true,
+    "message": null,
+    "results": [
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\actions\\topup\\TopUpAction.sol",
+                    "range": {
+                        "start": {
+                            "line": 84
+                        },
+                        "end": {
+                            "line": 95
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\pool\\LiquidityPool.sol",
+                    "range": {
+                        "start": {
+                            "line": 504
+                        },
+                        "end": {
+                            "line": 525
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\pool\\LiquidityPool.sol",
+                    "range": {
+                        "start": {
+                            "line": 533
+                        },
+                        "end": {
+                            "line": 559
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\pool\\LiquidityPool.sol",
+                    "range": {
+                        "start": {
+                            "line": 608
+                        },
+                        "end": {
+                            "line": 616
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\pool\\LiquidityPool.sol",
+                    "range": {
+                        "start": {
+                            "line": 711
+                        },
+                        "end": {
+                            "line": 737
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\tokenomics\\AmmConvexGauge.sol",
+                    "range": {
+                        "start": {
+                            "line": 184
+                        },
+                        "end": {
+                            "line": 210
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\tokenomics\\InflationManager.sol",
+                    "range": {
+                        "start": {
+                            "line": 595
+                        },
+                        "end": {
+                            "line": 607
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        },
+        {
+            "code": "price-manipulation",
+            "severity": "HIGH",
+            "title": "MWE-200: Insecure LP Token Value Calculation",
+            "description": "Liquidity token value/price can be manipulated to cause flashloan attacks.",
+            "recommendation": "Do not use AMM pool or custom liquidity calculation to caculate LP token value/price.",
+            "affectedFiles": [
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\utils\\CvxMintAmount.sol",
+                    "range": {
+                        "start": {
+                            "line": 16
+                        },
+                        "end": {
+                            "line": 36
+                        }
+                    },
+                    "highlights": []
+                },
+                {
+                    "filePath": "C:\\Users\\shawn\\gptscan\\w3b\\contracts\\131\\protocol\\contracts\\strategies\\ConvexStrategyBase.sol",
+                    "range": {
+                        "start": {
+                            "line": 310
+                        },
+                        "end": {
+                            "line": 330
+                        }
+                    },
+                    "highlights": []
+                }
+            ]
+        }
+    ]
+}

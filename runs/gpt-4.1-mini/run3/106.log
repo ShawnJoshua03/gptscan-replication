@@ -1,0 +1,1316 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[19:03:50] Loaded 10 rules                                         tasks.py:147
+[12/09/26 19:03:50] ERROR    CryticCompile: Cannot execute     subprocess.py:38
+                             `forge`, is it installed and in                   
+                             PATH?                                             
+                    ERROR    CryticCompile: Cannot execute     subprocess.py:38
+                             `forge`, is it installed and in                   
+                             PATH?                                             
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\foundry.py", line 67, in                   
+           compile                                                             
+               hardhat_like_parsing(crytic_compile, self._target,              
+           build_directory, self._target)                                      
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 52, in                   
+           hardhat_like_parsing                                                
+               raise InvalidCompilation(txt)                                   
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           Compilation failed. Can you run build command?                      
+           out\build-info is not a directory.                                  
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-106-vsie6nbm             
+           \src\tasks.py", line 152, in simple_cli                             
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-106-vsie6nbm             
+           \src\tasks.py", line 99, in compile_project                         
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-106-vsie6nbm             
+           \src\tasks.py", line 128, in _compile_relative                      
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           Compilation failed. Can you run build command?                      
+           out\build-info is not a directory.                                  
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _transfer(                                                     │
+│         address from,                                                       │
+│         address to,                                                         │
+│         uint256 id                                                          │
+│     ) internal {                                                            │
+│         require(from == ownerOf, "WRONG_FROM");                             │
+│                                                                             │
+│         require(to != address(0), "INVALID_RECIPIENT");                     │
+│                                                                             │
+│         // Underflow of the sender's balance is impossible because we check │
+│ for                                                                         │
+│         // ownership above and the recipient's balance can't realistically  │
+│ overflow.                                                                   │
+│         unchecked {                                                         │
+│             balanceOf--;                                                    │
+│                                                                             │
+│             balanceOf++;                                                    │
+│         }                                                                   │
+│                                                                             │
+│         ownerOf = to;                                                       │
+│                                                                             │
+│         delete getApproved;                                                 │
+│                                                                             │
+│         emit Transfer(from, to, id);                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function transfer(address recipient, uint256 amount)                    │
+│         public                                                              │
+│         virtual                                                             │
+│         override                                                            │
+│         returns (bool)                                                      │
+│     {                                                                       │
+│         _transfer(_msgSender(), recipient, amount);                         │
+│         nftLoanFacilitator.closeLoan(1, address(this));                     │
+│         return true;                                                        │
+│     }                                                                       │
+│     function _transfer(                                                     │
+│         address from,                                                       │
+│         address to,                                                         │
+│         uint256 id                                                          │
+│     ) internal {                                                            │
+│         require(from == ownerOf, "WRONG_FROM");                             │
+│                                                                             │
+│         require(to != address(0), "INVALID_RECIPIENT");                     │
+│                                                                             │
+│         // Underflow of the sender's balance is impossible because we check │
+│ for                                                                         │
+│         // ownership above and the recipient's balance can't realistically  │
+│ overflow.                                                                   │
+│         unchecked {                                                         │
+│             balanceOf--;                                                    │
+│                                                                             │
+│             balanceOf++;                                                    │
+│         }                                                                   │
+│                                                                             │
+│         ownerOf = to;                                                       │
+│                                                                             │
+│         delete getApproved;                                                 │
+│                                                                             │
+│         emit Transfer(from, to, id);                                        │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function createLoan(                                                    │
+│         uint256 collateralTokenId,                                          │
+│         address collateralContractAddress,                                  │
+│         uint16 maxPerAnumInterest,                                          │
+│         uint128 minLoanAmount,                                              │
+│         address loanAssetContractAddress,                                   │
+│         uint32 minDurationSeconds,                                          │
+│         address mintBorrowTicketTo                                          │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         returns (uint256 id)                                                │
+│     {                                                                       │
+│         require(minDurationSeconds != 0, 'NFTLoanFacilitator: 0 duration'); │
+│         require(minLoanAmount != 0, 'NFTLoanFacilitator: 0 loan amount');   │
+│         require(collateralContractAddress != lendTicketContract,            │
+│         'NFTLoanFacilitator: cannot use tickets as collateral');            │
+│         require(collateralContractAddress != borrowTicketContract,          │
+│         'NFTLoanFacilitator: cannot use tickets as collateral');            │
+│                                                                             │
+│         IERC721(collateralContractAddress).transferFrom(msg.sender,         │
+│ address(this), collateralTokenId);                                          │
+│                                                                             │
+│         unchecked {                                                         │
+│             id = _nonce++;                                                  │
+│         }                                                                   │
+│                                                                             │
+│         Loan storage loan = loanInfo;                                       │
+│         loan.loanAssetContractAddress = loanAssetContractAddress;           │
+│         loan.loanAmount = minLoanAmount;                                    │
+│         loan.collateralTokenId = collateralTokenId;                         │
+│         loan.collateralContractAddress = collateralContractAddress;         │
+│         loan.perAnumInterestRate = maxPerAnumInterest;                      │
+│         loan.durationSeconds = minDurationSeconds;                          │
+│                                                                             │
+│         IERC721Mintable(borrowTicketContract).mint(mintBorrowTicketTo, id); │
+│         emit CreateLoan(                                                    │
+│             id,                                                             │
+│             msg.sender,                                                     │
+│             collateralTokenId,                                              │
+│             collateralContractAddress,                                      │
+│             maxPerAnumInterest,                                             │
+│             loanAssetContractAddress,                                       │
+│             minLoanAmount,                                                  │
+│             minDurationSeconds                                              │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function lend(                                                          │
+│         uint256 loanId,                                                     │
+│         uint16 interestRate,                                                │
+│         uint128 amount,                                                     │
+│         uint32 durationSeconds,                                             │
+│         address sendLendTicketTo                                            │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         notClosed(loanId)                                                   │
+│     {                                                                       │
+│         Loan storage loan = loanInfo;                                       │
+│                                                                             │
+│         if (loan.lastAccumulatedTimestamp == 0) {                           │
+│             address loanAssetContractAddress =                              │
+│ loan.loanAssetContractAddress;                                              │
+│             require(loanAssetContractAddress != address(0),                 │
+│ "NFTLoanFacilitator: invalid loan");                                        │
+│                                                                             │
+│             require(interestRate <= loan.perAnumInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│             require(durationSeconds >= loan.durationSeconds,                │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│             require(amount >= loan.loanAmount, 'NFTLoanFacilitator: amount  │
+│ too low');                                                                  │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│                                                                             │
+│             ERC20(loanAssetContractAddress).safeTransferFrom(msg.sender,    │
+│ address(this), amount);                                                     │
+│             uint256 facilitatorTake = amount * originationFeeRate / SCALAR; │
+│             ERC20(loanAssetContractAddress).safeTransfer(                   │
+│                 IERC721(borrowTicketContract).ownerOf(loanId),              │
+│                 amount - facilitatorTake                                    │
+│             );                                                              │
+│             IERC721Mintable(lendTicketContract).mint(sendLendTicketTo,      │
+│ loanId);                                                                    │
+│         } else {                                                            │
+│             uint256 previousLoanAmount = loan.loanAmount;                   │
+│             // will underflow if amount < previousAmount                    │
+│             uint256 amountIncrease = amount - previousLoanAmount;           │
+│                                                                             │
+│             {                                                               │
+│                 uint256 previousInterestRate = loan.perAnumInterestRate;    │
+│                 uint256 previousDurationSeconds = loan.durationSeconds;     │
+│                                                                             │
+│                 require(interestRate <= previousInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│                 require(durationSeconds >= previousDurationSeconds,         │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│                                                                             │
+│                 require((previousLoanAmount * requiredImprovementRate /     │
+│ SCALAR) <= amountIncrease                                                   │
+│                 || previousDurationSeconds + (previousDurationSeconds *     │
+│ requiredImprovementRate / SCALAR) <= durationSeconds                        │
+│                 || (previousInterestRate != 0 // do not allow rate          │
+│ improvement if rate already 0                                               │
+│                     && previousInterestRate - (previousInterestRate *       │
+│ requiredImprovementRate / SCALAR) >= interestRate),                         │
+│                 "NFTLoanFacilitator: proposed terms must be better than     │
+│ existing terms");                                                           │
+│             }                                                               │
+│                                                                             │
+│             uint256 accumulatedInterest = _interestOwed(                    │
+│                 previousLoanAmount,                                         │
+│                 loan.lastAccumulatedTimestamp,                              │
+│                 loan.perAnumInterestRate,                                   │
+│                 loan.accumulatedInterest                                    │
+│             );                                                              │
+│                                                                             │
+│             require(accumulatedInterest <= type(uint128).max,               │
+│             "NFTLoanFacilitator: accumulated interest exceeds uint128");    │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│             loan.accumulatedInterest = uint128(accumulatedInterest);        │
+│                                                                             │
+│             address currentLoanOwner =                                      │
+│ IERC721(lendTicketContract).ownerOf(loanId);                                │
+│             if (amountIncrease > 0) {                                       │
+│                 address loanAssetContractAddress =                          │
+│ loan.loanAssetContractAddress;                                              │
+│                 ERC20(loanAssetContractAddress).safeTransferFrom(           │
+│                     msg.sender,                                             │
+│                     address(this),                                          │
+│                     amount + accumulatedInterest                            │
+│                 );                                                          │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│                 uint256 facilitatorTake = (amountIncrease *                 │
+│ originationFeeRate / SCALAR);                                               │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     IERC721(borrowTicketContract).ownerOf(loanId),          │
+│                     amountIncrease - facilitatorTake                        │
+│                 );                                                          │
+│             } else {                                                        │
+│                 ERC20(loan.loanAssetContractAddress).safeTransferFrom(      │
+│                     msg.sender,                                             │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│             }                                                               │
+│             ILendTicket(lendTicketContract).loanFacilitatorTransfer(current │
+│ LoanOwner, sendLendTicketTo, loanId);                                       │
+│                                                                             │
+│             emit BuyoutLender(loanId, msg.sender, currentLoanOwner,         │
+│ accumulatedInterest, previousLoanAmount);                                   │
+│         }                                                                   │
+│                                                                             │
+│         emit Lend(loanId, msg.sender, interestRate, amount,                 │
+│ durationSeconds);                                                           │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate, and have inside code statements that calculate/assign/distribute the  │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function lend(                                                          │
+│         uint256 loanId,                                                     │
+│         uint16 interestRate,                                                │
+│         uint128 amount,                                                     │
+│         uint32 durationSeconds,                                             │
+│         address sendLendTicketTo                                            │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         notClosed(loanId)                                                   │
+│     {                                                                       │
+│         Loan storage loan = loanInfo;                                       │
+│                                                                             │
+│         if (loan.lastAccumulatedTimestamp == 0) {                           │
+│             address loanAssetContractAddress =                              │
+│ loan.loanAssetContractAddress;                                              │
+│             require(loanAssetContractAddress != address(0),                 │
+│ "NFTLoanFacilitator: invalid loan");                                        │
+│                                                                             │
+│             require(interestRate <= loan.perAnumInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│             require(durationSeconds >= loan.durationSeconds,                │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│             require(amount >= loan.loanAmount, 'NFTLoanFacilitator: amount  │
+│ too low');                                                                  │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│                                                                             │
+│             ERC20(loanAssetContractAddress).safeTransferFrom(msg.sender,    │
+│ address(this), amount);                                                     │
+│             uint256 facilitatorTake = amount * originationFeeRate / SCALAR; │
+│             ERC20(loanAssetContractAddress).safeTransfer(                   │
+│                 IERC721(borrowTicketContract).ownerOf(loanId),              │
+│                 amount - facilitatorTake                                    │
+│             );                                                              │
+│             IERC721Mintable(lendTicketContract).mint(sendLendTicketTo,      │
+│ loanId);                                                                    │
+│         } else {                                                            │
+│             uint256 previousLoanAmount = loan.loanAmount;                   │
+│             // will underflow if amount < previousAmount                    │
+│             uint256 amountIncrease = amount - previousLoanAmount;           │
+│                                                                             │
+│             {                                                               │
+│                 uint256 previousInterestRate = loan.perAnumInterestRate;    │
+│                 uint256 previousDurationSeconds = loan.durationSeconds;     │
+│                                                                             │
+│                 require(interestRate <= previousInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│                 require(durationSeconds >= previousDurationSeconds,         │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│                                                                             │
+│                 require((previousLoanAmount * requiredImprovementRate /     │
+│ SCALAR) <= amountIncrease                                                   │
+│                 || previousDurationSeconds + (previousDurationSeconds *     │
+│ requiredImprovementRate / SCALAR) <= durationSeconds                        │
+│                 || (previousInterestRate != 0 // do not allow rate          │
+│ improvement if rate already 0                                               │
+│                     && previousInterestRate - (previousInterestRate *       │
+│ requiredImprovementRate / SCALAR) >= interestRate),                         │
+│                 "NFTLoanFacilitator: proposed terms must be better than     │
+│ existing terms");                                                           │
+│             }                                                               │
+│                                                                             │
+│             uint256 accumulatedInterest = _interestOwed(                    │
+│                 previousLoanAmount,                                         │
+│                 loan.lastAccumulatedTimestamp,                              │
+│                 loan.perAnumInterestRate,                                   │
+│                 loan.accumulatedInterest                                    │
+│             );                                                              │
+│                                                                             │
+│             require(accumulatedInterest <= type(uint128).max,               │
+│             "NFTLoanFacilitator: accumulated interest exceeds uint128");    │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│             loan.accumulatedInterest = uint128(accumulatedInterest);        │
+│                                                                             │
+│             address currentLoanOwner =                                      │
+│ IERC721(lendTicketContract).ownerOf(loanId);                                │
+│             if (amountIncrease > 0) {                                       │
+│                 address loanAssetContractAddress =                          │
+│ loan.loanAssetContractAddress;                                              │
+│                 ERC20(loanAssetContractAddress).safeTransferFrom(           │
+│                     msg.sender,                                             │
+│                     address(this),                                          │
+│                     amount + accumulatedInterest                            │
+│                 );                                                          │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│                 uint256 facilitatorTake = (amountIncrease *                 │
+│ originationFeeRate / SCALAR);                                               │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     IERC721(borrowTicketContract).ownerOf(loanId),          │
+│                     amountIncrease - facilitatorTake                        │
+│                 );                                                          │
+│             } else {                                                        │
+│                 ERC20(loan.loanAssetContractAddress).safeTransferFrom(      │
+│                     msg.sender,                                             │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│             }                                                               │
+│             ILendTicket(lendTicketContract).loanFacilitatorTransfer(current │
+│ LoanOwner, sendLendTicketTo, loanId);                                       │
+│                                                                             │
+│             emit BuyoutLender(loanId, msg.sender, currentLoanOwner,         │
+│ accumulatedInterest, previousLoanAmount);                                   │
+│         }                                                                   │
+│                                                                             │
+│         emit Lend(loanId, msg.sender, interestRate, amount,                 │
+│ durationSeconds);                                                           │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ Yes                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function repayAndCloseLoan(uint256 loanId) external override            │
+│ notClosed(loanId) {                                                         │
+│         Loan storage loan = loanInfo;                                       │
+│                                                                             │
+│         uint256 interest = _interestOwed(                                   │
+│             loan.loanAmount,                                                │
+│             loan.lastAccumulatedTimestamp,                                  │
+│             loan.perAnumInterestRate,                                       │
+│             loan.accumulatedInterest                                        │
+│         );                                                                  │
+│         address lender = IERC721(lendTicketContract).ownerOf(loanId);       │
+│         loan.closed = true;                                                 │
+│         ERC20(loan.loanAssetContractAddress).safeTransferFrom(msg.sender,   │
+│ lender, interest + loan.loanAmount);                                        │
+│         IERC721(loan.collateralContractAddress).safeTransferFrom(           │
+│             address(this),                                                  │
+│             IERC721(borrowTicketContract).ownerOf(loanId),                  │
+│             loan.collateralTokenId                                          │
+│         );                                                                  │
+│                                                                             │
+│         emit Repay(loanId, msg.sender, lender, interest, loan.loanAmount);  │
+│         emit Close(loanId);                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate, and have inside code statements that calculate/assign/distribute the  │
+│ balance/share/stake/fee/loan/reward                                         │
+│ Code:                                                                       │
+│     function repayAndCloseLoan(uint256 loanId) external override            │
+│ notClosed(loanId) {                                                         │
+│         Loan storage loan = loanInfo;                                       │
+│                                                                             │
+│         uint256 interest = _interestOwed(                                   │
+│             loan.loanAmount,                                                │
+│             loan.lastAccumulatedTimestamp,                                  │
+│             loan.perAnumInterestRate,                                       │
+│             loan.accumulatedInterest                                        │
+│         );                                                                  │
+│         address lender = IERC721(lendTicketContract).ownerOf(loanId);       │
+│         loan.closed = true;                                                 │
+│         ERC20(loan.loanAssetContractAddress).safeTransferFrom(msg.sender,   │
+│ lender, interest + loan.loanAmount);                                        │
+│         IERC721(loan.collateralContractAddress).safeTransferFrom(           │
+│             address(this),                                                  │
+│             IERC721(borrowTicketContract).ownerOf(loanId),                  │
+│             loan.collateralTokenId                                          │
+│         );                                                                  │
+│                                                                             │
+│         emit Repay(loanId, msg.sender, lender, interest, loan.loanAmount);  │
+│         emit Close(loanId);                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ No                                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function totalOwed(uint256 loanId) external view override returns       │
+│ (uint256) {                                                                 │
+│         Loan storage loan = loanInfo;                                       │
+│         if (loan.closed || loan.lastAccumulatedTimestamp == 0) return 0;    │
+│                                                                             │
+│         return loanInfo.loanAmount + _interestOwed(                         │
+│             loan.loanAmount,                                                │
+│             loan.lastAccumulatedTimestamp,                                  │
+│             loan.perAnumInterestRate,                                       │
+│             loan.accumulatedInterest                                        │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function interestOwed(uint256 loanId) external view override returns    │
+│ (uint256) {                                                                 │
+│         Loan storage loan = loanInfo;                                       │
+│         if(loan.closed || loan.lastAccumulatedTimestamp == 0) return 0;     │
+│                                                                             │
+│         return _interestOwed(                                               │
+│             loan.loanAmount,                                                │
+│             loan.lastAccumulatedTimestamp,                                  │
+│             loan.perAnumInterestRate,                                       │
+│             loan.accumulatedInterest                                        │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function uri(NFTLoanFacilitator nftLoanFacilitator, uint256 id)         │
+│         external                                                            │
+│         view                                                                │
+│         returns (string memory)                                             │
+│     {                                                                       │
+│         NFTLoanTicketSVG.SVGParams memory svgParams;                        │
+│         svgParams.nftType = nftType;                                        │
+│         svgParams = PopulateSVGParams.populate(svgParams,                   │
+│ nftLoanFacilitator, id);                                                    │
+│                                                                             │
+│         return generateDescriptor(svgParams);                               │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function generateDescriptor(NFTLoanTicketSVG.SVGParams memory           │
+│ svgParams)                                                                  │
+│         private                                                             │
+│         view                                                                │
+│         returns (string memory)                                             │
+│     {                                                                       │
+│         return string.concat(                                               │
+│             'data:application/json;base64,',                                │
+│             Base64.encode(                                                  │
+│                 bytes(                                                      │
+│                     string.concat(                                          │
+│                         '{"name":"',                                        │
+│                         svgParams.nftType,                                  │
+│                         ' ticket',                                          │
+│                         ' #',                                               │
+│                         svgParams.id,                                       │
+│                         '", "description":"',                               │
+│                         generateDescription(svgParams.id),                  │
+│                         generateDescriptionDetails(                         │
+│                             svgParams.loanAssetContract,                    │
+│                             svgParams.loanAssetSymbol,                      │
+│                             svgParams.collateralContract,                   │
+│                             svgParams.collateralAssetSymbol,                │
+│                             svgParams.collateralId),                        │
+│                         '", "image": "',                                    │
+│                         'data:image/svg+xml;base64,',                       │
+│                         Base64.encode(bytes(NFTLoanTicketSVG.generateSVG(sv │
+│ gParams, svgHelper))),                                                      │
+│                         '"}'                                                │
+│                     )                                                       │
+│                 )                                                           │
+│             )                                                               │
+│         );                                                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to update/accrue interest/exchange rate? Answer only ZERO or ONE  │
+│ statement, cover the code with backquotes.                                  │
+│ Code:                                                                       │
+│     function lend(                                                          │
+│         uint256 loanId,                                                     │
+│         uint16 interestRate,                                                │
+│         uint128 amount,                                                     │
+│         uint32 durationSeconds,                                             │
+│         address sendLendTicketTo                                            │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         notClosed(loanId)                                                   │
+│     {                                                                       │
+│         Loan storage loan = loanInfo;                                       │
+│                                                                             │
+│         if (loan.lastAccumulatedTimestamp == 0) {                           │
+│             address loanAssetContractAddress =                              │
+│ loan.loanAssetContractAddress;                                              │
+│             require(loanAssetContractAddress != address(0),                 │
+│ "NFTLoanFacilitator: invalid loan");                                        │
+│                                                                             │
+│             require(interestRate <= loan.perAnumInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│             require(durationSeconds >= loan.durationSeconds,                │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│             require(amount >= loan.loanAmount, 'NFTLoanFacilitator: amount  │
+│ too low');                                                                  │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│                                                                             │
+│             ERC20(loanAssetContractAddress).safeTransferFrom(msg.sender,    │
+│ address(this), amount);                                                     │
+│             uint256 facilitatorTake = amount * originationFeeRate / SCALAR; │
+│             ERC20(loanAssetContractAddress).safeTransfer(                   │
+│                 IERC721(borrowTicketContract).ownerOf(loanId),              │
+│                 amount - facilitatorTake                                    │
+│             );                                                              │
+│             IERC721Mintable(lendTicketContract).mint(sendLendTicketTo,      │
+│ loanId);                                                                    │
+│         } else {                                                            │
+│             uint256 previousLoanAmount = loan.loanAmount;                   │
+│             // will underflow if amount < previousAmount                    │
+│             uint256 amountIncrease = amount - previousLoanAmount;           │
+│                                                                             │
+│             {                                                               │
+│                 uint256 previousInterestRate = loan.perAnumInterestRate;    │
+│                 uint256 previousDurationSeconds = loan.durationSeconds;     │
+│                                                                             │
+│                 require(interestRate <= previousInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│                 require(durationSeconds >= previousDurationSeconds,         │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│                                                                             │
+│                 require((previousLoanAmount * requiredImprovementRate /     │
+│ SCALAR) <= amountIncrease                                                   │
+│                 || previousDurationSeconds + (previousDurationSeconds *     │
+│ requiredImprovementRate / SCALAR) <= durationSeconds                        │
+│                 || (previousInterestRate != 0 // do not allow rate          │
+│ improvement if rate already 0                                               │
+│                     && previousInterestRate - (previousInterestRate *       │
+│ requiredImprovementRate / SCALAR) >= interestRate),                         │
+│                 "NFTLoanFacilitator: proposed terms must be better than     │
+│ existing terms");                                                           │
+│             }                                                               │
+│                                                                             │
+│             uint256 accumulatedInterest = _interestOwed(                    │
+│                 previousLoanAmount,                                         │
+│                 loan.lastAccumulatedTimestamp,                              │
+│                 loan.perAnumInterestRate,                                   │
+│                 loan.accumulatedInterest                                    │
+│             );                                                              │
+│                                                                             │
+│             require(accumulatedInterest <= type(uint128).max,               │
+│             "NFTLoanFacilitator: accumulated interest exceeds uint128");    │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│             loan.accumulatedInterest = uint128(accumulatedInterest);        │
+│                                                                             │
+│             address currentLoanOwner =                                      │
+│ IERC721(lendTicketContract).ownerOf(loanId);                                │
+│             if (amountIncrease > 0) {                                       │
+│                 address loanAssetContractAddress =                          │
+│ loan.loanAssetContractAddress;                                              │
+│                 ERC20(loanAssetContractAddress).safeTransferFrom(           │
+│                     msg.sender,                                             │
+│                     address(this),                                          │
+│                     amount + accumulatedInterest                            │
+│                 );                                                          │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│                 uint256 facilitatorTake = (amountIncrease *                 │
+│ originationFeeRate / SCALAR);                                               │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     IERC721(borrowTicketContract).ownerOf(loanId),          │
+│                     amountIncrease - facilitatorTake                        │
+│                 );                                                          │
+│             } else {                                                        │
+│                 ERC20(loan.loanAssetContractAddress).safeTransferFrom(      │
+│                     msg.sender,                                             │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│             }                                                               │
+│             ILendTicket(lendTicketContract).loanFacilitatorTransfer(current │
+│ LoanOwner, sendLendTicketTo, loanId);                                       │
+│                                                                             │
+│             emit BuyoutLender(loanId, msg.sender, currentLoanOwner,         │
+│ accumulatedInterest, previousLoanAmount);                                   │
+│         }                                                                   │
+│                                                                             │
+│         emit Lend(loanId, msg.sender, interestRate, amount,                 │
+│ durationSeconds);                                                           │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ `uint256 accumulatedInterest = _interestOwed(                               │
+│                 previousLoanAmount,                                         │
+│                 loan.lastAccumulatedTimestamp,                              │
+│                 loan.perAnumInterestRate,                                   │
+│                 loan.accumulatedInterest                                    │
+│             );`                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────── Current Step ────────────────────────────────┐
+│ Knowledge: In the given code, which inside code statement is the first      │
+│ statement to calculate/assign/distribute the                                │
+│ balance/share/stake/fee/loan/reward? Answer only ZERO or ONE statement,     │
+│ cover the code with backquotes.                                             │
+│ Code:                                                                       │
+│     function lend(                                                          │
+│         uint256 loanId,                                                     │
+│         uint16 interestRate,                                                │
+│         uint128 amount,                                                     │
+│         uint32 durationSeconds,                                             │
+│         address sendLendTicketTo                                            │
+│     )                                                                       │
+│         external                                                            │
+│         override                                                            │
+│         notClosed(loanId)                                                   │
+│     {                                                                       │
+│         Loan storage loan = loanInfo;                                       │
+│                                                                             │
+│         if (loan.lastAccumulatedTimestamp == 0) {                           │
+│             address loanAssetContractAddress =                              │
+│ loan.loanAssetContractAddress;                                              │
+│             require(loanAssetContractAddress != address(0),                 │
+│ "NFTLoanFacilitator: invalid loan");                                        │
+│                                                                             │
+│             require(interestRate <= loan.perAnumInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│             require(durationSeconds >= loan.durationSeconds,                │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│             require(amount >= loan.loanAmount, 'NFTLoanFacilitator: amount  │
+│ too low');                                                                  │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│                                                                             │
+│             ERC20(loanAssetContractAddress).safeTransferFrom(msg.sender,    │
+│ address(this), amount);                                                     │
+│             uint256 facilitatorTake = amount * originationFeeRate / SCALAR; │
+│             ERC20(loanAssetContractAddress).safeTransfer(                   │
+│                 IERC721(borrowTicketContract).ownerOf(loanId),              │
+│                 amount - facilitatorTake                                    │
+│             );                                                              │
+│             IERC721Mintable(lendTicketContract).mint(sendLendTicketTo,      │
+│ loanId);                                                                    │
+│         } else {                                                            │
+│             uint256 previousLoanAmount = loan.loanAmount;                   │
+│             // will underflow if amount < previousAmount                    │
+│             uint256 amountIncrease = amount - previousLoanAmount;           │
+│                                                                             │
+│             {                                                               │
+│                 uint256 previousInterestRate = loan.perAnumInterestRate;    │
+│                 uint256 previousDurationSeconds = loan.durationSeconds;     │
+│                                                                             │
+│                 require(interestRate <= previousInterestRate,               │
+│ 'NFTLoanFacilitator: rate too high');                                       │
+│                 require(durationSeconds >= previousDurationSeconds,         │
+│ 'NFTLoanFacilitator: duration too low');                                    │
+│                                                                             │
+│                 require((previousLoanAmount * requiredImprovementRate /     │
+│ SCALAR) <= amountIncrease                                                   │
+│                 || previousDurationSeconds + (previousDurationSeconds *     │
+│ requiredImprovementRate / SCALAR) <= durationSeconds                        │
+│                 || (previousInterestRate != 0 // do not allow rate          │
+│ improvement if rate already 0                                               │
+│                     && previousInterestRate - (previousInterestRate *       │
+│ requiredImprovementRate / SCALAR) >= interestRate),                         │
+│                 "NFTLoanFacilitator: proposed terms must be better than     │
+│ existing terms");                                                           │
+│             }                                                               │
+│                                                                             │
+│             uint256 accumulatedInterest = _interestOwed(                    │
+│                 previousLoanAmount,                                         │
+│                 loan.lastAccumulatedTimestamp,                              │
+│                 loan.perAnumInterestRate,                                   │
+│                 loan.accumulatedInterest                                    │
+│             );                                                              │
+│                                                                             │
+│             require(accumulatedInterest <= type(uint128).max,               │
+│             "NFTLoanFacilitator: accumulated interest exceeds uint128");    │
+│                                                                             │
+│             loan.perAnumInterestRate = interestRate;                        │
+│             loan.lastAccumulatedTimestamp = uint40(block.timestamp);        │
+│             loan.durationSeconds = durationSeconds;                         │
+│             loan.loanAmount = amount;                                       │
+│             loan.accumulatedInterest = uint128(accumulatedInterest);        │
+│                                                                             │
+│             address currentLoanOwner =                                      │
+│ IERC721(lendTicketContract).ownerOf(loanId);                                │
+│             if (amountIncrease > 0) {                                       │
+│                 address loanAssetContractAddress =                          │
+│ loan.loanAssetContractAddress;                                              │
+│                 ERC20(loanAssetContractAddress).safeTransferFrom(           │
+│                     msg.sender,                                             │
+│                     address(this),                                          │
+│                     amount + accumulatedInterest                            │
+│                 );                                                          │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│                 uint256 facilitatorTake = (amountIncrease *                 │
+│ originationFeeRate / SCALAR);                                               │
+│                 ERC20(loanAssetContractAddress).safeTransfer(               │
+│                     IERC721(borrowTicketContract).ownerOf(loanId),          │
+│                     amountIncrease - facilitatorTake                        │
+│                 );                                                          │
+│             } else {                                                        │
+│                 ERC20(loan.loanAssetContractAddress).safeTransferFrom(      │
+│                     msg.sender,                                             │
+│                     currentLoanOwner,                                       │
+│                     accumulatedInterest + previousLoanAmount                │
+│                 );                                                          │
+│             }                                                               │
+│             ILendTicket(lendTicketContract).loanFacilitatorTransfer(current │
+│ LoanOwner, sendLendTicketTo, loanId);                                       │
+│                                                                             │
+│             emit BuyoutLender(loanId, msg.sender, currentLoanOwner,         │
+│ accumulatedInterest, previousLoanAmount);                                   │
+│         }                                                                   │
+│                                                                             │
+│         emit Lend(loanId, msg.sender, interestRate, amount,                 │
+│ durationSeconds);                                                           │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ `loan.perAnumInterestRate = interestRate;`                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                order_first_b                                
+┌──────────┬────────────────────────────────────────────────────────────────┐
+│ Argument │ Value                                                          │
+├──────────┼────────────────────────────────────────────────────────────────┤
+│ arg[0]   │ [loan.perAnumInterestRate = interestRate;]                     │
+│ arg[1]   │ [uint256 accumulatedInterest = _interestOwed(,             );] │
+└──────────┴────────────────────────────────────────────────────────────────┘
+                                 Scan Results                                  
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│ Type                    │ Description             │ Affected Files          │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ Wrong Order for         │ Update of interest or   │ ┌──────┬──────┬───────┐ │
+│ Interest or             │ exchange rate should be │ │ File │ Line │       │ │
+│ ExchangeRate            │ executed before         │ │ Path │ Ran… │ Code  │ │
+│                         │ calculating new         │ ├──────┼──────┼───────┤ │
+│                         │ balance, share, stake,  │ │ C:\… │ 129  │     … │ │
+│                         │ loan or fee.            │ │      │ -    │ lend( │ │
+│                         │                         │ │      │ 227  │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ send… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     ) │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     { │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ stor… │ │
+│                         │                         │ │      │      │ loan  │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (loa… │ │
+│                         │                         │ │      │      │ == 0) │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ !=    │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ "NFT… │ │
+│                         │                         │ │      │      │ inva… │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ <=    │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │ 'NFT… │ │
+│                         │                         │ │      │      │ rate  │ │
+│                         │                         │ │      │      │ too   │ │
+│                         │                         │ │      │      │ high… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ >=    │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │ 'NFT… │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │ too   │ │
+│                         │                         │ │      │      │ low'… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ >=    │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │ 'NFT… │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ too   │ │
+│                         │                         │ │      │      │ low'… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ uint… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ addr… │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ faci… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ orig… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ SCAL… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ faci… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ else  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ will  │ │
+│                         │                         │ │      │      │ unde… │ │
+│                         │                         │ │      │      │ if    │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ <     │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ <=    │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ 'NFT… │ │
+│                         │                         │ │      │      │ rate  │ │
+│                         │                         │ │      │      │ too   │ │
+│                         │                         │ │      │      │ high… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ >=    │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ 'NFT… │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │ too   │ │
+│                         │                         │ │      │      │ low'… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ requ… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ SCAL… │ │
+│                         │                         │ │      │      │ <=    │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │ (pre… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ requ… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ SCAL… │ │
+│                         │                         │ │      │      │ <=    │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (pre… │ │
+│                         │                         │ │      │      │ != 0  │ │
+│                         │                         │ │      │      │ // do │ │
+│                         │                         │ │      │      │ not   │ │
+│                         │                         │ │      │      │ allow │ │
+│                         │                         │ │      │      │ rate  │ │
+│                         │                         │ │      │      │ impr… │ │
+│                         │                         │ │      │      │ if    │ │
+│                         │                         │ │      │      │ rate  │ │
+│                         │                         │ │      │      │ alre… │ │
+│                         │                         │ │      │      │ 0     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ (pre… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ requ… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ SCAL… │ │
+│                         │                         │ │      │      │ >=    │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ prop… │ │
+│                         │                         │ │      │      │ terms │ │
+│                         │                         │ │      │      │ must  │ │
+│                         │                         │ │      │      │ be    │ │
+│                         │                         │ │      │      │ bett… │ │
+│                         │                         │ │      │      │ than  │ │
+│                         │                         │ │      │      │ exis… │ │
+│                         │                         │ │      │      │ term… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ accu… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ _int… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ <=    │ │
+│                         │                         │ │      │      │ type… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ accu… │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │ exce… │ │
+│                         │                         │ │      │      │ uint… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ uint… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ uint… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ IERC… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ (amo… │ │
+│                         │                         │ │      │      │ > 0)  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │ accu… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ faci… │ │
+│                         │                         │ │      │      │ =     │ │
+│                         │                         │ │      │      │ (amo… │ │
+│                         │                         │ │      │      │ *     │ │
+│                         │                         │ │      │      │ orig… │ │
+│                         │                         │ │      │      │ /     │ │
+│                         │                         │ │      │      │ SCAL… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ -     │ │
+│                         │                         │ │      │      │ faci… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ else  │ │
+│                         │                         │ │      │      │ {     │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ +     │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ send… │ │
+│                         │                         │ │      │      │ loan… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Buyo… │ │
+│                         │                         │ │      │      │ msg.… │ │
+│                         │                         │ │      │      │ curr… │ │
+│                         │                         │ │      │      │ accu… │ │
+│                         │                         │ │      │      │ prev… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     … │ │
+│                         │                         │ │      │      │ Lend… │ │
+│                         │                         │ │      │      │ msg.… │ │
+│                         │                         │ │      │      │ inte… │ │
+│                         │                         │ │      │      │ amou… │ │
+│                         │                         │ │      │      │ dura… │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ │      │      │     } │ │
+│                         │                         │ │      │      │       │ │
+│                         │                         │ └──────┴──────┴───────┘ │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+                  Summary                   
+┌──────────────────────┬───────────────────┐
+│ Key                  │ Value             │
+├──────────────────────┼───────────────────┤
+│ Files                │ 26                │
+│ Contracts            │ 27                │
+│ Functions            │ 56                │
+│ Lines of Code        │ 2647              │
+│ Used Time            │ 13.81442642211914 │
+│ Estimated Cost (USD) │ 0.010213          │
+└──────────────────────┴───────────────────┘

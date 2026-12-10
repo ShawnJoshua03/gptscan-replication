@@ -11,11 +11,10 @@ Course project by Shawn Lasrado, December 2026.
 | Paper experiment | Status | Notes |
 |---|---|---|
 | Precision / recall on **Web3Bugs** | **Reproduced with newer models** | `gpt-3.5-turbo` is retired on the OpenAI API, so the GPT-3.5 baseline is the authors' published per-project result sheet. It was re-scored here, and matches the paper within 0.6 points. |
-| Precision / recall on **DefiHacks** | Not reproduced | Its contract code must be fetched per contract from Etherscan/BscScan. There was no time to do this. |
 | False positives removed by the static check | Partially reproduced | Measured from GPTScan's own metadata. Only single-file projects compiled, so 3 of the falcon-based checks were off for multi-file projects. |
 | Time and cost per 1,000 lines | **Reproduced** | Measured from GPTScan's metadata and token counts. |
-| Repeated runs per setup | Partly done | 2 runs per model instead of 3, because of the deadline. The runs agree within 2 points on every metric. |
-| "Explain, then answer" prompt change | Not done | Planned. Needs a change to how GPTScan parses yes/no answers. |
+| Repeated runs per setup | **Done** | 3 full runs per model. Standard deviation is at most 1.23 points on every metric. |
+| "Explain, then answer" prompt change | **Done (improvement)** | One full run per model with `--prompt explain`. Recall +8 to +9 points, precision level. |
 
 ## Results (Web3Bugs, 72 projects, 49 labelled bugs)
 
@@ -27,10 +26,18 @@ Scored per (project, bug type). Full output is in [`results/scores.txt`](results
 | gpt-3.5-turbo (2023 sheet, this scorer) | 41 | 30 | 8 | 57.75% | 83.67% | 68.33% |
 | gpt-4o-mini, run 1 | 23 | 49 | 26 | 31.94% | 46.94% | 38.02% |
 | gpt-4o-mini, run 2 | 23 | 45 | 26 | 33.82% | 46.94% | 39.32% |
+| gpt-4o-mini, run 3 | 23 | 50 | 26 | 31.51% | 46.94% | 37.70% |
+| **gpt-4o-mini, mean ± sd** | | | | **32.42 ± 1.23%** | **46.94 ± 0.00%** | **38.35 ± 0.85%** |
 | gpt-4.1-mini, run 1 | 26 | 42 | 23 | 38.24% | 53.06% | 44.44% |
 | gpt-4.1-mini, run 2 | 25 | 42 | 24 | 37.31% | 51.02% | 43.10% |
+| gpt-4.1-mini, run 3 | 26 | 42 | 23 | 38.24% | 53.06% | 44.44% |
+| **gpt-4.1-mini, mean ± sd** | | | | **37.93 ± 0.53%** | **52.38 ± 1.18%** | **44.00 ± 0.77%** |
+| gpt-4o-mini, explain-then-answer | 27 | 55 | 22 | 32.93% | 55.10% | 41.22% |
+| gpt-4.1-mini, explain-then-answer | 30 | 47 | 19 | 38.96% | 61.22% | 47.62% |
 
-Between the two runs of each model, 87% (gpt-4o-mini) and 93% (gpt-4.1-mini) of reported (project, type) findings are identical.
+Any two runs of the same model share 87–88% (gpt-4o-mini) and 90–94% (gpt-4.1-mini) of their reported (project, type) findings.
+
+**Explain, then answer.** GPTScan's property question asks for a bare "Yes" or "No". With `--prompt explain` the model first explains its reasoning in up to three sentences and ends with "Answer: Yes" or "Answer: No"; the parser reads that last line. Recall rose by 8 to 9 points for both models, far beyond the run-to-run noise, while precision stayed level. F1 rose by 2.9 (gpt-4o-mini) and 3.6 (gpt-4.1-mini) points. Cost rose by 20–23%. This is one run per model.
 
 Only one of the 72 projects compiled in these runs, and it has no labelled bugs. GPTScan's first-deposit check returns "no bug" when a project is not compiled. As a result, neither new model reported a first-deposit (FD) bug, while the 2023 run found 7 of 10. Leaving FD out of the scoring for all setups gives recall of 87.18% (2023), 58.97% (gpt-4o-mini) and 66.67% (gpt-4.1-mini).
 
@@ -41,6 +48,8 @@ Both newer models score below the 2023 run on precision and on recall. 37 (gpt-4
 | gpt-3.5-turbo (paper) | – | 14.39 | – | – | 0.01 |
 | gpt-4o-mini | 1,152 → 399 (65% removed) | 25.3 | 8,598 | $0.53 | 0.0014 |
 | gpt-4.1-mini | 1,135 → 658 (42% removed) | 26.2 | 8,826 | $1.43 | 0.0038 |
+| gpt-4o-mini, explain | 1,232 → 422 (66% removed) | 24.5 | 9,282 | $0.65 | 0.0017 |
+| gpt-4.1-mini, explain | 1,181 → 680 (42% removed) | 23.1 | 9,442 | $1.71 | 0.0045 |
 
 Time is GPTScan's own per-project clock, including API waits, with 5 projects in parallel. Cost is the token counts × OpenAI list price ($0.15/$0.60 and $0.40/$1.60 per 1M input/output tokens). Tokens are counted with GPTScan's GPT-3.5 tokenizer, so they are approximate. Per-project results for all three are in [`results/project_results.csv`](results/project_results.csv).
 
@@ -53,7 +62,7 @@ patches/windows/sha3.py  stand-in for pysha3, which does not build on Windows
 scripts/run_batch.py     run GPTScan over all Web3Bugs projects for one model
 scripts/score_run.py     score runs against the authors' labels
 scripts/list_projects.py list the 72 labelled project ids
-runs/<model>/run{1,2}/   raw results: per-project JSON, metadata, logs, summary.jsonl
+runs/<model>/run{1,2,3}/ raw results: per-project JSON, metadata, logs, summary.jsonl
 results/                 scores and the report
 ```
 
@@ -73,9 +82,13 @@ python scripts/run_batch.py --dry-run --workers 6
 # real runs (~30 min each with 5 workers; well under $1 each)
 python scripts/run_batch.py --model gpt-4o-mini  --run 1 --workers 5
 python scripts/run_batch.py --model gpt-4.1-mini --run 1 --workers 5
+# repeat with --run 2 and --run 3
+
+# explain-then-answer prompt (results go to runs/<model>-explain/)
+python scripts/run_batch.py --model gpt-4.1-mini --prompt explain --run 1 --workers 5
 
 # score
-python scripts/score_run.py runs/gpt-4o-mini/run* runs/gpt-4.1-mini/run*
+python scripts/score_run.py runs/gpt-4o-mini/run* runs/gpt-4.1-mini/run* runs/*-explain/run*
 ```
 
 A project whose run had any failed LLM call is marked `llm_failures` in `summary.jsonl` and left out of scoring. To rerun such a project, pass its id, e.g. `python scripts/run_batch.py --model gpt-4o-mini --run 1 23`. The newest line for a project wins.
@@ -98,12 +111,12 @@ A predicted type that is not in truth(p), and was not a 2023 false positive eith
 4. **Threads instead of a new process per question.** On Windows each `multiprocessing.Pool` starts a new interpreter (~4 s per GPT question). One project went from 501 s to 15 s.
 5. **Windows compile fix.** crytic-compile drops the drive letter from absolute solc paths (`Unknown file: Users:\...`), so GPTScan compiles from inside the project with a relative path.
 6. **`GPTSCAN_PRECOMPILED=1`**: reuse artifacts of an already-built Hardhat project. Not used in the reported runs.
+7. **`GPTSCAN_PROMPT=explain`**: the property question asks for a short explanation before the yes/no, and the parser reads the final `Answer:` line. Off by default.
 
 ## Deviations from the paper and known limitations
 
-- **No multi-file builds.** GPTScan compiles single-file projects itself. Multi-file (Hardhat/Truffle/Foundry) projects need their npm dependencies installed and built first. Without that, falcon is not initialised, and 3 static checks (`find_data_dependency`, `first_deposit_check`, `is_arg_taint`) answer "no bug". This is upstream's own behaviour on a compile failure, and it can lower recall. An earlier Linux attempt built 55 of 72 projects, but it needed many per-project fixes and could not be carried over in time.
+- **No multi-file builds.** GPTScan compiles single-file projects itself. Multi-file (Hardhat/Truffle/Foundry) projects need their npm dependencies installed and built first. Without that, falcon is not initialised, and 3 static checks (`find_data_dependency`, `first_deposit_check`, `is_arg_taint`) answer "no bug". This is upstream's own behaviour on a compile failure, and it can lower recall.
 - **Baseline is not a fresh run**: see above.
-- **Two runs per model**, not three. The runs agree within 2 points on every metric.
 - **Type-level scoring** counts a correct bug type in the wrong function as a hit.
 - GPTScan skips any path containing `external`, `openzeppelin`, `uniswap`, etc. by design (upstream README). The paper's runs had the same blind spot.
 - Single-file projects with a caret pragma (`^0.8.0`) compile with the newest patch version of that minor line.

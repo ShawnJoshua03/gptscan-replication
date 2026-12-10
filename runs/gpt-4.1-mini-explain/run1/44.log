@@ -1,0 +1,359 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[19:00:14] Loaded 10 rules                                         tasks.py:147
+[12/09/26 19:00:14] INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             clean' running (wd:                               
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\44)                                           
+[12/09/26 19:00:17] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                    INFO     CryticCompile: 'npx hardhat clean subprocess.py:41
+                             --global' running (wd:                            
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\44)                                           
+[12/09/26 19:00:20] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[12/09/26 19:00:23] INFO     CryticCompile: Problem executing    hardhat.py:327
+                             hardhat: Error HHE22: Trying to use               
+                             a non-local installation of                       
+                             Hardhat, which is not supported.                  
+                                                                               
+                             Please install Hardhat locally                    
+                             using pnpm, npm or yarn, and try                  
+                             again.                                            
+                                                                               
+                             For more info go to                               
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+                                                                               
+                    INFO     CryticCompile: 'npx hardhat       subprocess.py:41
+                             compile --force' running (wd:                     
+                             C:\Users\shawn\gptscan\w3b\contra                 
+                             cts\44)                                           
+[12/09/26 19:00:27] ERROR    CryticCompile: 'npx' returned     subprocess.py:60
+                             non-zero exit code 1                              
+                    ERROR    CryticCompile: Error HHE22:       subprocess.py:68
+                             Trying to use a non-local                         
+                             installation of Hardhat, which is                 
+                             not supported.                                    
+                             stderr:                                           
+                             stderr: Please install Hardhat                    
+                             locally using pnpm, npm or yarn,                  
+                             and try again.                                    
+                             stderr:                                           
+                             stderr: For more info go to                       
+                             https://hardhat.org/HHE22 or run                  
+                             Hardhat with --show-stack-traces                  
+[19:00:27] Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 183, in                  
+           compile                                                             
+               hardhat_like_parsing(crytic_compile, self._target,              
+           build_directory, hardhat_working_dir)                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\hardhat.py", line 52, in                   
+           hardhat_like_parsing                                                
+               raise InvalidCompilation(txt)                                   
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\44\artifacts\build             
+           -info is not a directory.                                           
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-44-gu6_0l0n\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-44-gu6_0l0n\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-44-gu6_0l0n\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           Compilation failed. Can you run build command?                      
+           C:\Users\shawn\gptscan\w3b\contracts\44\artifacts\build             
+           -info is not a directory.                                           
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function fillZrxQuote(                                                  │
+│         IERC20 zrxBuyTokenAddress,                                          │
+│         address payable zrxTo,                                              │
+│         bytes calldata zrxData,                                             │
+│         uint256 ethAmount                                                   │
+│     ) internal returns (uint256, uint256) {                                 │
+│         uint256 originalERC20Balance = 0;                                   │
+│         if(!signifiesETHOrZero(address(zrxBuyTokenAddress))) {              │
+│             originalERC20Balance =                                          │
+│ zrxBuyTokenAddress.balanceOf(address(this));                                │
+│         }                                                                   │
+│         uint256 originalETHBalance = address(this).balance;                 │
+│                                                                             │
+│         (bool success,) = zrxTo.call{value: ethAmount}(zrxData);            │
+│         require(success, "Swap::fillZrxQuote: Failed to fill quote");       │
+│                                                                             │
+│         uint256 ethDelta =                                                  │
+│ address(this).balance.subOrZero(originalETHBalance);                        │
+│         uint256 erc20Delta;                                                 │
+│         if(!signifiesETHOrZero(address(zrxBuyTokenAddress))) {              │
+│             erc20Delta =                                                    │
+│ zrxBuyTokenAddress.balanceOf(address(this)).subOrZero(originalERC20Balance) │
+│ ;                                                                           │
+│             require(erc20Delta > 0, "Swap::fillZrxQuote: Didn't receive     │
+│ bought token");                                                             │
+│         } else {                                                            │
+│             require(ethDelta > 0, "Swap::fillZrxQuote: Didn't receive       │
+│ bought ETH");                                                               │
+│         }                                                                   │
+│                                                                             │
+│         return (erc20Delta, ethDelta);                                      │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function swapByQuote(                                                   │
+│         address zrxSellTokenAddress,                                        │
+│         uint256 amountToSell,                                               │
+│         address zrxBuyTokenAddress,                                         │
+│         uint256 minimumAmountReceived,                                      │
+│         address zrxAllowanceTarget,                                         │
+│         address payable zrxTo,                                              │
+│         bytes calldata zrxData,                                             │
+│         uint256 deadline                                                    │
+│     ) external payable whenNotPaused nonReentrant {                         │
+│         require(                                                            │
+│             block.timestamp <= deadline,                                    │
+│             "Swap::swapByQuote: Deadline exceeded"                          │
+│         );                                                                  │
+│         require(                                                            │
+│             !signifiesETHOrZero(zrxSellTokenAddress) || msg.value > 0,      │
+│             "Swap::swapByQuote: Unwrapped ETH must be swapped via           │
+│ msg.value"                                                                  │
+│         );                                                                  │
+│                                                                             │
+│         // if zrxAllowanceTarget is 0, this is an ETH sale                  │
+│         if (zrxAllowanceTarget != address(0)) {                             │
+│             // transfer tokens to this contract                             │
+│             IERC20(zrxSellTokenAddress).safeTransferFrom(msg.sender,        │
+│ address(this), amountToSell);                                               │
+│             // approve token transfer to 0x contracts                       │
+│             // TODO (handle approval special cases like USDT, KNC, etc)     │
+│             IERC20(zrxSellTokenAddress).safeIncreaseAllowance(zrxAllowanceT │
+│ arget, amountToSell);                                                       │
+│         }                                                                   │
+│                                                                             │
+│         // execute 0x quote                                                 │
+│         (uint256 boughtERC20Amount, uint256 boughtETHAmount) =              │
+│ fillZrxQuote(                                                               │
+│             IERC20(zrxBuyTokenAddress),                                     │
+│             zrxTo,                                                          │
+│             zrxData,                                                        │
+│             msg.value                                                       │
+│         );                                                                  │
+│                                                                             │
+│         require(                                                            │
+│             (                                                               │
+│                 !signifiesETHOrZero(zrxBuyTokenAddress) &&                  │
+│                 boughtERC20Amount >= minimumAmountReceived                  │
+│             ) ||                                                            │
+│             (                                                               │
+│                 signifiesETHOrZero(zrxBuyTokenAddress) &&                   │
+│                 boughtETHAmount >= minimumAmountReceived                    │
+│             ),                                                              │
+│             "Swap::swapByQuote: Minimum swap proceeds requirement not met"  │
+│         );                                                                  │
+│         if (boughtERC20Amount > 0) {                                        │
+│             // take the swap fee from the ERC20 proceeds and return the     │
+│ rest                                                                        │
+│             uint256 toTransfer =                                            │
+│ SWAP_FEE_DIVISOR.sub(swapFee).mul(boughtERC20Amount).div(SWAP_FEE_DIVISOR); │
+│             IERC20(zrxBuyTokenAddress).safeTransfer(msg.sender,             │
+│ toTransfer);                                                                │
+│             // return any refunded ETH                                      │
+│             payable(msg.sender).transfer(boughtETHAmount);                  │
+│                                                                             │
+│             emit SwappedTokens(                                             │
+│                 zrxSellTokenAddress,                                        │
+│                 zrxBuyTokenAddress,                                         │
+│                 amountToSell,                                               │
+│                 boughtERC20Amount,                                          │
+│                 boughtERC20Amount.sub(toTransfer)                           │
+│             );                                                              │
+│         } else {                                                            │
+│                                                                             │
+│             // take the swap fee from the ETH proceeds and return the rest. │
+│ Note                                                                        │
+│             // that if any 0x protocol fee is refunded in ETH, it also      │
+│ suffers                                                                     │
+│             // the swap fee tax                                             │
+│             uint256 toTransfer =                                            │
+│ SWAP_FEE_DIVISOR.sub(swapFee).mul(boughtETHAmount).div(SWAP_FEE_DIVISOR);   │
+│             payable(msg.sender).transfer(toTransfer);                       │
+│             emit SwappedTokens(                                             │
+│                 zrxSellTokenAddress,                                        │
+│                 zrxBuyTokenAddress,                                         │
+│                 amountToSell,                                               │
+│                 boughtETHAmount,                                            │
+│                 boughtETHAmount.sub(toTransfer)                             │
+│             );                                                              │
+│         }                                                                   │
+│         if (zrxAllowanceTarget != address(0)) {                             │
+│             // remove any dangling token allowance                          │
+│             IERC20(zrxSellTokenAddress).safeApprove(zrxAllowanceTarget, 0); │
+│         }                                                                   │
+│     }                                                                       │
+│     function fillZrxQuote(                                                  │
+│         IERC20 zrxBuyTokenAddress,                                          │
+│         address payable zrxTo,                                              │
+│         bytes calldata zrxData,                                             │
+│         uint256 ethAmount                                                   │
+│     ) internal returns (uint256, uint256) {                                 │
+│         uint256 originalERC20Balance = 0;                                   │
+│         if(!signifiesETHOrZero(address(zrxBuyTokenAddress))) {              │
+│             originalERC20Balance =                                          │
+│ zrxBuyTokenAddress.balanceOf(address(this));                                │
+│         }                                                                   │
+│         uint256 originalETHBalance = address(this).balance;                 │
+│                                                                             │
+│         (bool success,) = zrxTo.call{value: ethAmount}(zrxData);            │
+│         require(success, "Swap::fillZrxQuote: Failed to fill quote");       │
+│                                                                             │
+│         uint256 ethDelta =                                                  │
+│ address(this).balance.subOrZero(originalETHBalance);                        │
+│         uint256 erc20Delta;                                                 │
+│         if(!signifiesETHOrZero(address(zrxBuyTokenAddress))) {              │
+│             erc20Delta =                                                    │
+│ zrxBuyTokenAddress.balanceOf(address(this)).subOrZero(originalERC20Balance) │
+│ ;                                                                           │
+│             require(erc20Delta > 0, "Swap::fillZrxQuote: Didn't receive     │
+│ bought token");                                                             │
+│         } else {                                                            │
+│             require(ethDelta > 0, "Swap::fillZrxQuote: Didn't receive       │
+│ bought ETH");                                                               │
+│         }                                                                   │
+│                                                                             │
+│         return (erc20Delta, ethDelta);                                      │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function sweepFees(                                                     │
+│         address[] calldata tokens                                           │
+│     ) external nonReentrant {                                               │
+│         require(                                                            │
+│             feeRecipient != address(0),                                     │
+│             "Swap::withdrawAccruedFees: feeRecipient is not initialized"    │
+│         );                                                                  │
+│         for (uint8 i = 0; i<tokens.length; i++) {                           │
+│             uint256 balance = IERC20(tokens).balanceOf(address(this));      │
+│             if (balance > 0) {                                              │
+│                 IERC20(tokens).safeTransfer(feeRecipient, balance);         │
+│                 emit FeesSwept(tokens, balance, feeRecipient);              │
+│             }                                                               │
+│         }                                                                   │
+│         feeRecipient.transfer(address(this).balance);                       │
+│         emit FeesSwept(address(0), address(this).balance, feeRecipient);    │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                    Summary                     
+┌──────────────────────┬───────────────────────┐
+│ Key                  │ Value                 │
+├──────────────────────┼───────────────────────┤
+│ Files                │ 4                     │
+│ Contracts            │ 5                     │
+│ Functions            │ 4                     │
+│ Lines of Code        │ 373                   │
+│ Used Time            │ 16.784934759140015    │
+│ Estimated Cost (USD) │ 0.0026520000000000003 │
+└──────────────────────┴───────────────────────┘

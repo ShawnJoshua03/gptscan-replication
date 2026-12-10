@@ -1,0 +1,1064 @@
+
+
+  .oooooo.    ooooooooo.   ooooooooooooo  .oooooo..o                           
+ d8P'  `Y8b   `888   `Y88. 8'   888   `8 d8P'    `Y8                           
+888            888   .d88'      888      Y88bo.       .ooooo.   .oooo.   ooo. 
+.oo.   
+888            888ooo88P'       888       `"Y8888o.  d88' `"Y8 `P  )88b  
+`888P"Y88b  
+888     ooooo  888              888           `"Y88b 888        .oP"888   888  
+888  
+`88.    .88'   888              888      oo     .d8P 888   .o8 d8(  888   888  
+888  
+ `Y8bood8P'   o888o            o888o     8""88888P'  `Y8bod8P' `Y888""8o o888o 
+o888o                                                        
+
+
+                                                                   
+
+[19:08:14] Loaded 10 rules                                         tasks.py:147
+           Traceback (most recent call last):                      tasks.py:154
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 90, in __init__                            
+               crytic_compile = CryticCompile(target, **kwargs)                
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 131, in                    
+           __init__                                                            
+               self._compile(**kwargs)                                         
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\crytic_compile.py", line 553, in                    
+           _compile                                                            
+               self._platform.compile(self, **kwargs)                          
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 149, in compile             
+               targets_json = _get_targets_json(compilation_unit,              
+           self._target, **kwargs)                                             
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 278, in                     
+           _get_targets_json                                                   
+               return _run_solc(                                               
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \crytic_compile\platform\solc.py", line 483, in                     
+           _run_solc                                                           
+               raise InvalidCompilation(                                       
+           crytic_compile.platform.exceptions.InvalidCompilation:              
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           During handling of the above exception, another                     
+           exception occurred:                                                 
+                                                                               
+           Traceback (most recent call last):                                  
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-75-c49criu1\             
+           src\tasks.py", line 152, in simple_cli                              
+               falcon_instance = compile_project(source_dir)                   
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-75-c49criu1\             
+           src\tasks.py", line 99, in compile_project                          
+               return _compile_relative(abs_path)                              
+             File                                                              
+           "C:\Users\shawn\AppData\Local\Temp\gptscan-75-c49criu1\             
+           src\tasks.py", line 128, in _compile_relative                       
+               return falcon.Falcon(".")                                       
+             File                                                              
+           "C:\Users\shawn\gptscan\GPTScan\.venv\lib\site-packages             
+           \falcon\falcon.py", line 94, in __init__                            
+               raise FalconError(f"Invalid compilation:                        
+           \n{str(e)}")                                                        
+           falcon.exceptions.FalconError: Invalid compilation:                 
+           . is a directory. Expected a Solidity file when not                 
+           using a compilation framework.                                      
+                                                                               
+           Compile failed.                                         tasks.py:155
+           Since the compilation is failed, some static analysis   tasks.py:156
+           tool may not be enabled, which may cause lower                      
+           precision and recall.                                               
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function updateDistribution() external {                                │
+│         uint256 totalUnitsCached = totalUnits;                              │
+│                                                                             │
+│         require(totalUnitsCached > uint256(0), "NO_UNIT_SUPPLY");           │
+│                                                                             │
+│         uint256 newXDEFI = _toUint256Safe(_updateXDEFIBalance());           │
+│                                                                             │
+│         if (newXDEFI == uint256(0)) return;                                 │
+│                                                                             │
+│         _pointsPerUnit += ((newXDEFI * _pointsMultiplier) /                 │
+│ totalUnitsCached);                                                          │
+│                                                                             │
+│         emit DistributionUpdated(msg.sender, newXDEFI);                     │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have inside code statements that update/accrue interest/exchange │
+│ rate,                                                                       │
+│ Code:                                                                       │
+│     function merge(uint256[] memory tokenIds_, address destination_)        │
+│ external returns (uint256 tokenId_) {                                       │
+│         uint256 count = tokenIds_.length;                                   │
+│         require(count > uint256(1), "MIN_2_TO_MERGE");                      │
+│                                                                             │
+│         uint256 points;                                                     │
+│                                                                             │
+│         // For each NFT, check that it belongs to the caller, burn it, and  │
+│ accumulate the points.                                                      │
+│         for (uint256 i; i < count; ++i) {                                   │
+│             uint256 tokenId = tokenIds_;                                    │
+│             require(ownerOf(tokenId) == msg.sender, "NOT_OWNER");           │
+│             require(positionOf.expiry == uint32(0),                         │
+│ "POSITION_NOT_UNLOCKED");                                                   │
+│                                                                             │
+│             _burn(tokenId);                                                 │
+│                                                                             │
+│             points += _getPointsFromTokenId(tokenId);                       │
+│         }                                                                   │
+│                                                                             │
+│         // Mine a new NFT to the destinations, based on the accumulated     │
+│ points.                                                                     │
+│         _safeMint(destination_, tokenId_ = _generateNewTokenId(points));    │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ have inside code statements that update/accrue interest/exchange rate,      │
+│ Code:                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes", "2": "No"}                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code locks an amount and mints an NFT representing the locked position, │
+│ updating totalDepositedXDEFI and totalUnits accordingly. It calculates      │
+│ units based on the amount and a bonus multiplier, but it does not           │
+│ explicitly add liquidity to a pool or set total shares based on the first   │
+│ deposit when supply/liquidity is zero. Therefore, it does not perform       │
+│ deposit/mint/add liquidity pool/amount/share and set total share to the     │
+│ number of first deposit when supply/liquidity is 0.                         │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function lockWithPermit(uint256 amount_, uint256 duration_, address     │
+│ destination_, uint256 deadline_, uint8 v_, bytes32 r_, bytes32 s_) external │
+│ noReenter returns (uint256 tokenId_) {                                      │
+│         // Approve this contract for the amount, using the provided         │
+│ signature.                                                                  │
+│         IEIP2612(XDEFI).permit(msg.sender, address(this), amount_,          │
+│ deadline_, v_, r_, s_);                                                     │
+│                                                                             │
+│         // Lock the XDEFI in the contract.                                  │
+│         SafeERC20.safeTransferFrom(IERC20(XDEFI), msg.sender,               │
+│ address(this), amount_);                                                    │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         return _lock(amount_, duration_, destination_);                     │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function lockWithPermit(uint256 amount_, uint256 duration_, address     │
+│ destination_, uint256 deadline_, uint8 v_, bytes32 r_, bytes32 s_) external │
+│ noReenter returns (uint256 tokenId_) {                                      │
+│         // Approve this contract for the amount, using the provided         │
+│ signature.                                                                  │
+│         IEIP2612(XDEFI).permit(msg.sender, address(this), amount_,          │
+│ deadline_, v_, r_, s_);                                                     │
+│                                                                             │
+│         // Lock the XDEFI in the contract.                                  │
+│         SafeERC20.safeTransferFrom(IERC20(XDEFI), msg.sender,               │
+│ address(this), amount_);                                                    │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         return _lock(amount_, duration_, destination_);                     │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code locks tokens and mints an NFT representing the locked position,    │
+│ tracking the deposited amount and units with a bonus multiplier. It updates │
+│ totalDepositedXDEFI and totalUnits but does not explicitly mention adding   │
+│ liquidity to a pool or setting total shares based on the first deposit when │
+│ supply/liquidity is zero. Therefore, it does not perform deposit/mint/add   │
+│ liquidity pool/amount/share and set total share to the first deposit when   │
+│ supply/liquidity is zero.                                                   │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function relockBatch(uint256[] memory tokenIds_, uint256 lockAmount_,   │
+│ uint256 duration_, address destination_) external noReenter returns         │
+│ (uint256 amountUnlocked_, uint256 newTokenId_) {                            │
+│         // Handle the unlocks and get the amount of XDEFI eligible to       │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlockBatch(msg.sender, tokenIds_);              │
+│                                                                             │
+│         // Throw convenient error if trying to re-lock more than was        │
+│ unlocked. `amountUnlocked_ - lockAmount_` would have reverted below anyway. │
+│         require(lockAmount_ <= amountUnlocked_,                             │
+│ "INSUFFICIENT_AMOUNT_UNLOCKED");                                            │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         newTokenId_ = _lock(lockAmount_, duration_, destination_);          │
+│                                                                             │
+│         uint256 withdrawAmount = amountUnlocked_ - lockAmount_;             │
+│                                                                             │
+│         if (withdrawAmount != uint256(0)) {                                 │
+│             // Send the excess XDEFI to the destination, if needed.         │
+│             SafeERC20.safeTransfer(IERC20(XDEFI), destination_,             │
+│ withdrawAmount);                                                            │
+│         }                                                                   │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlockBatch`) and transferring out.                     │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function relockBatch(uint256[] memory tokenIds_, uint256 lockAmount_,   │
+│ uint256 duration_, address destination_) external noReenter returns         │
+│ (uint256 amountUnlocked_, uint256 newTokenId_) {                            │
+│         // Handle the unlocks and get the amount of XDEFI eligible to       │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlockBatch(msg.sender, tokenIds_);              │
+│                                                                             │
+│         // Throw convenient error if trying to re-lock more than was        │
+│ unlocked. `amountUnlocked_ - lockAmount_` would have reverted below anyway. │
+│         require(lockAmount_ <= amountUnlocked_,                             │
+│ "INSUFFICIENT_AMOUNT_UNLOCKED");                                            │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         newTokenId_ = _lock(lockAmount_, duration_, destination_);          │
+│                                                                             │
+│         uint256 withdrawAmount = amountUnlocked_ - lockAmount_;             │
+│                                                                             │
+│         if (withdrawAmount != uint256(0)) {                                 │
+│             // Send the excess XDEFI to the destination, if needed.         │
+│             SafeERC20.safeTransfer(IERC20(XDEFI), destination_,             │
+│ withdrawAmount);                                                            │
+│         }                                                                   │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlockBatch`) and transferring out.                     │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code locks an amount of tokens and mints a locked position NFT with     │
+│ units calculated based on a bonus multiplier, updating totalDepositedXDEFI  │
+│ and totalUnits accordingly. However, it does not explicitly mention adding  │
+│ liquidity to a pool or setting total shares to the number of the first      │
+│ deposit when supply/liquidity is zero. The logic focuses on locking tokens  │
+│ and minting NFTs representing locked positions, not on liquidity pool       │
+│ shares.                                                                     │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function lock(uint256 amount_, uint256 duration_, address destination_) │
+│ external noReenter returns (uint256 tokenId_) {                             │
+│         // Lock the XDEFI in the contract.                                  │
+│         SafeERC20.safeTransferFrom(IERC20(XDEFI), msg.sender,               │
+│ address(this), amount_);                                                    │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         return _lock(amount_, duration_, destination_);                     │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function lock(uint256 amount_, uint256 duration_, address destination_) │
+│ external noReenter returns (uint256 tokenId_) {                             │
+│         // Lock the XDEFI in the contract.                                  │
+│         SafeERC20.safeTransferFrom(IERC20(XDEFI), msg.sender,               │
+│ address(this), amount_);                                                    │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         return _lock(amount_, duration_, destination_);                     │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code transfers tokens from the user to the contract and then creates a  │
+│ locked position NFT representing the deposit. It calculates units based on  │
+│ the amount and a bonus multiplier, adds these units to totalUnits, and      │
+│ tracks the deposited amount in totalDepositedXDEFI. However, there is no    │
+│ explicit minting of liquidity pool tokens, adding liquidity, or setting     │
+│ total shares to the first deposit amount when supply/liquidity is zero.     │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share                 │
+│ Code:                                                                       │
+│     function relock(uint256 tokenId_, uint256 lockAmount_, uint256          │
+│ duration_, address destination_) external noReenter returns (uint256        │
+│ amountUnlocked_, uint256 newTokenId_) {                                     │
+│         // Handle the unlock and get the amount of XDEFI eligible to        │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlock(msg.sender, tokenId_);                    │
+│                                                                             │
+│         // Throw convenient error if trying to re-lock more than was        │
+│ unlocked. `amountUnlocked_ - lockAmount_` would have reverted below anyway. │
+│         require(lockAmount_ <= amountUnlocked_,                             │
+│ "INSUFFICIENT_AMOUNT_UNLOCKED");                                            │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         newTokenId_ = _lock(lockAmount_, duration_, destination_);          │
+│                                                                             │
+│         uint256 withdrawAmount = amountUnlocked_ - lockAmount_;             │
+│                                                                             │
+│         if (withdrawAmount != uint256(0)) {                                 │
+│             // Send the excess XDEFI to the destination, if needed.         │
+│             SafeERC20.safeTransfer(IERC20(XDEFI), destination_,             │
+│ withdrawAmount);                                                            │
+│         }                                                                   │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlock`) and transferring out.                          │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "Yes"}                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────── Single Choice Scenario ───────────────────────────┐
+│ Knowledge: deposit/mint/add the liquidity pool/amount/share and set the     │
+│ total share to the number of first deposit when the supply/liquidity is 0   │
+│ Code:                                                                       │
+│     function relock(uint256 tokenId_, uint256 lockAmount_, uint256          │
+│ duration_, address destination_) external noReenter returns (uint256        │
+│ amountUnlocked_, uint256 newTokenId_) {                                     │
+│         // Handle the unlock and get the amount of XDEFI eligible to        │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlock(msg.sender, tokenId_);                    │
+│                                                                             │
+│         // Throw convenient error if trying to re-lock more than was        │
+│ unlocked. `amountUnlocked_ - lockAmount_` would have reverted below anyway. │
+│         require(lockAmount_ <= amountUnlocked_,                             │
+│ "INSUFFICIENT_AMOUNT_UNLOCKED");                                            │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         newTokenId_ = _lock(lockAmount_, duration_, destination_);          │
+│                                                                             │
+│         uint256 withdrawAmount = amountUnlocked_ - lockAmount_;             │
+│                                                                             │
+│         if (withdrawAmount != uint256(0)) {                                 │
+│             // Send the excess XDEFI to the destination, if needed.         │
+│             SafeERC20.safeTransfer(IERC20(XDEFI), destination_,             │
+│ withdrawAmount);                                                            │
+│         }                                                                   │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlock`) and transferring out.                          │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _lock(uint256 amount_, uint256 duration_, address              │
+│ destination_) internal returns (uint256 tokenId_) {                         │
+│         // Prevent locking 0 amount in order generate many score-less NFTs, │
+│ even if it is inefficient, and such NFTs would be ignored.                  │
+│         require(amount_ != uint256(0) && amount_ <= MAX_TOTAL_XDEFI_SUPPLY, │
+│ "INVALID_AMOUNT");                                                          │
+│                                                                             │
+│         // Get bonus multiplier and check that it is not zero (which        │
+│ validates the duration).                                                    │
+│         uint8 bonusMultiplier = bonusMultiplierOf;                          │
+│         require(bonusMultiplier != uint8(0), "INVALID_DURATION");           │
+│                                                                             │
+│         // Mint a locked staked position NFT to the destination.            │
+│         _safeMint(destination_, tokenId_ =                                  │
+│ _generateNewTokenId(_getPoints(amount_, duration_)));                       │
+│                                                                             │
+│         // Track deposits.                                                  │
+│         totalDepositedXDEFI += amount_;                                     │
+│                                                                             │
+│         // Create Position.                                                 │
+│         uint96 units = uint96((amount_ * uint256(bonusMultiplier)) /        │
+│ uint256(100));                                                              │
+│         totalUnits += units;                                                │
+│         positionOf =                                                        │
+│             Position({                                                      │
+│                 units: units,                                               │
+│                 depositedXDEFI: uint88(amount_),                            │
+│                 expiry: uint32(block.timestamp + duration_),                │
+│                 created: uint32(block.timestamp),                           │
+│                 bonusMultiplier: bonusMultiplier,                           │
+│                 pointsCorrection: -_toInt256Safe(_pointsPerUnit * units)    │
+│             });                                                             │
+│                                                                             │
+│         emit LockPositionCreated(tokenId_, destination_, amount_,           │
+│ duration_);                                                                 │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ The code locks an amount by minting a locked position NFT and updates       │
+│ totalDepositedXDEFI and totalUnits accordingly. It does not explicitly      │
+│ deposit/mint/add liquidity pool shares or set total shares to the first     │
+│ deposit amount when supply/liquidity is zero. The logic is focused on       │
+│ locking tokens and creating positions, not on liquidity pool share          │
+│ accounting.                                                                 │
+│                                                                             │
+│ Answer: No                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function _updateXDEFIBalance() internal returns (int256                 │
+│ newFundsTokenBalance_) {                                                    │
+│         uint256 previousDistributableXDEFI = distributableXDEFI;            │
+│         uint256 currentDistributableXDEFI = distributableXDEFI =            │
+│ IERC20(XDEFI).balanceOf(address(this)) - totalDepositedXDEFI;               │
+│                                                                             │
+│         return _toInt256Safe(currentDistributableXDEFI) -                   │
+│ _toInt256Safe(previousDistributableXDEFI);                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function unlockBatch(uint256[] memory tokenIds_, address destination_)  │
+│ external noReenter returns (uint256 amountUnlocked_) {                      │
+│         // Handle the unlocks and get the amount of XDEFI eligible to       │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlockBatch(msg.sender, tokenIds_);              │
+│                                                                             │
+│         // Send the the unlocked XDEFI to the destination.                  │
+│         SafeERC20.safeTransfer(IERC20(XDEFI), destination_,                 │
+│ amountUnlocked_);                                                           │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlockBatch`) and transferring out.                     │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _updateXDEFIBalance() internal returns (int256                 │
+│ newFundsTokenBalance_) {                                                    │
+│         uint256 previousDistributableXDEFI = distributableXDEFI;            │
+│         uint256 currentDistributableXDEFI = distributableXDEFI =            │
+│ IERC20(XDEFI).balanceOf(address(this)) - totalDepositedXDEFI;               │
+│                                                                             │
+│         return _toInt256Safe(currentDistributableXDEFI) -                   │
+│ _toInt256Safe(previousDistributableXDEFI);                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function relockBatch(uint256[] memory tokenIds_, uint256 lockAmount_,   │
+│ uint256 duration_, address destination_) external noReenter returns         │
+│ (uint256 amountUnlocked_, uint256 newTokenId_) {                            │
+│         // Handle the unlocks and get the amount of XDEFI eligible to       │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlockBatch(msg.sender, tokenIds_);              │
+│                                                                             │
+│         // Throw convenient error if trying to re-lock more than was        │
+│ unlocked. `amountUnlocked_ - lockAmount_` would have reverted below anyway. │
+│         require(lockAmount_ <= amountUnlocked_,                             │
+│ "INSUFFICIENT_AMOUNT_UNLOCKED");                                            │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         newTokenId_ = _lock(lockAmount_, duration_, destination_);          │
+│                                                                             │
+│         uint256 withdrawAmount = amountUnlocked_ - lockAmount_;             │
+│                                                                             │
+│         if (withdrawAmount != uint256(0)) {                                 │
+│             // Send the excess XDEFI to the destination, if needed.         │
+│             SafeERC20.safeTransfer(IERC20(XDEFI), destination_,             │
+│ withdrawAmount);                                                            │
+│         }                                                                   │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlockBatch`) and transferring out.                     │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _updateXDEFIBalance() internal returns (int256                 │
+│ newFundsTokenBalance_) {                                                    │
+│         uint256 previousDistributableXDEFI = distributableXDEFI;            │
+│         uint256 currentDistributableXDEFI = distributableXDEFI =            │
+│ IERC20(XDEFI).balanceOf(address(this)) - totalDepositedXDEFI;               │
+│                                                                             │
+│         return _toInt256Safe(currentDistributableXDEFI) -                   │
+│ _toInt256Safe(previousDistributableXDEFI);                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function relock(uint256 tokenId_, uint256 lockAmount_, uint256          │
+│ duration_, address destination_) external noReenter returns (uint256        │
+│ amountUnlocked_, uint256 newTokenId_) {                                     │
+│         // Handle the unlock and get the amount of XDEFI eligible to        │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlock(msg.sender, tokenId_);                    │
+│                                                                             │
+│         // Throw convenient error if trying to re-lock more than was        │
+│ unlocked. `amountUnlocked_ - lockAmount_` would have reverted below anyway. │
+│         require(lockAmount_ <= amountUnlocked_,                             │
+│ "INSUFFICIENT_AMOUNT_UNLOCKED");                                            │
+│                                                                             │
+│         // Handle the lock position creation and get the tokenId of the     │
+│ locked position.                                                            │
+│         newTokenId_ = _lock(lockAmount_, duration_, destination_);          │
+│                                                                             │
+│         uint256 withdrawAmount = amountUnlocked_ - lockAmount_;             │
+│                                                                             │
+│         if (withdrawAmount != uint256(0)) {                                 │
+│             // Send the excess XDEFI to the destination, if needed.         │
+│             SafeERC20.safeTransfer(IERC20(XDEFI), destination_,             │
+│ withdrawAmount);                                                            │
+│         }                                                                   │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlock`) and transferring out.                          │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _updateXDEFIBalance() internal returns (int256                 │
+│ newFundsTokenBalance_) {                                                    │
+│         uint256 previousDistributableXDEFI = distributableXDEFI;            │
+│         uint256 currentDistributableXDEFI = distributableXDEFI =            │
+│ IERC20(XDEFI).balanceOf(address(this)) - totalDepositedXDEFI;               │
+│                                                                             │
+│         return _toInt256Safe(currentDistributableXDEFI) -                   │
+│ _toInt256Safe(previousDistributableXDEFI);                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function updateDistribution() external {                                │
+│         uint256 totalUnitsCached = totalUnits;                              │
+│                                                                             │
+│         require(totalUnitsCached > uint256(0), "NO_UNIT_SUPPLY");           │
+│                                                                             │
+│         uint256 newXDEFI = _toUint256Safe(_updateXDEFIBalance());           │
+│                                                                             │
+│         if (newXDEFI == uint256(0)) return;                                 │
+│                                                                             │
+│         _pointsPerUnit += ((newXDEFI * _pointsMultiplier) /                 │
+│ totalUnitsCached);                                                          │
+│                                                                             │
+│         emit DistributionUpdated(msg.sender, newXDEFI);                     │
+│     }                                                                       │
+│     function _updateXDEFIBalance() internal returns (int256                 │
+│ newFundsTokenBalance_) {                                                    │
+│         uint256 previousDistributableXDEFI = distributableXDEFI;            │
+│         uint256 currentDistributableXDEFI = distributableXDEFI =            │
+│ IERC20(XDEFI).balanceOf(address(this)) - totalDepositedXDEFI;               │
+│                                                                             │
+│         return _toInt256Safe(currentDistributableXDEFI) -                   │
+│ _toInt256Safe(previousDistributableXDEFI);                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function unlock(uint256 tokenId_, address destination_) external        │
+│ noReenter returns (uint256 amountUnlocked_) {                               │
+│         // Handle the unlock and get the amount of XDEFI eligible to        │
+│ withdraw.                                                                   │
+│         amountUnlocked_ = _unlock(msg.sender, tokenId_);                    │
+│                                                                             │
+│         // Send the the unlocked XDEFI to the destination.                  │
+│         SafeERC20.safeTransfer(IERC20(XDEFI), destination_,                 │
+│ amountUnlocked_);                                                           │
+│                                                                             │
+│         // NOTE: This needs to be done after updating `totalDepositedXDEFI` │
+│ (which happens in `_unlock`) and transferring out.                          │
+│         _updateXDEFIBalance();                                              │
+│     }                                                                       │
+│     function _updateXDEFIBalance() internal returns (int256                 │
+│ newFundsTokenBalance_) {                                                    │
+│         uint256 previousDistributableXDEFI = distributableXDEFI;            │
+│         uint256 currentDistributableXDEFI = distributableXDEFI =            │
+│ IERC20(XDEFI).balanceOf(address(this)) - totalDepositedXDEFI;               │
+│                                                                             │
+│         return _toInt256Safe(currentDistributableXDEFI) -                   │
+│ _toInt256Safe(previousDistributableXDEFI);                                  │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function getAllTokensForAccount(address xdefiDistribution_, address     │
+│ account_) public view returns (uint256[] memory tokenIds_) {                │
+│         uint256 count =                                                     │
+│ IXDEFIDistribution(xdefiDistribution_).balanceOf(account_);                 │
+│         tokenIds_ = new uint256[](count);                                   │
+│                                                                             │
+│         for (uint256 i; i < count; ++i) {                                   │
+│             tokenIds_ =                                                     │
+│ IXDEFIDistribution(xdefiDistribution_).tokenOfOwnerByIndex(account_, i);    │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Multiple Choice Scenarios ─────────────────────────┐
+│ Knowledge: have code statements that get or calculate LP token's            │
+│ value/price                                                                 │
+│ Code:                                                                       │
+│     function getAllLockedPositionsForAccount(address xdefiDistribution_,    │
+│ address account_) public view returns (uint256[] memory tokenIds_,          │
+│ IXDEFIDistribution.Position[] memory positions_, uint256[] memory           │
+│ withdrawables_) {                                                           │
+│         uint256[] memory tokenIds =                                         │
+│ getAllTokensForAccount(xdefiDistribution_, account_);                       │
+│                                                                             │
+│         uint256 allTokenCount = tokenIds.length;                            │
+│                                                                             │
+│         IXDEFIDistribution.Position[] memory positions = new                │
+│ IXDEFIDistribution.Position[](allTokenCount);                               │
+│                                                                             │
+│         uint256 validPositionCount;                                         │
+│                                                                             │
+│         for (uint256 i; i < allTokenCount; ++i) {                           │
+│             (uint96 units, uint88 depositedXDEFI, uint32 expiry, uint32     │
+│ created, uint8 bonusMultiplier, int256 pointsCorrection) =                  │
+│ IXDEFIDistribution(xdefiDistribution_).positionOf(tokenIds);                │
+│                                                                             │
+│             if (expiry == uint32(0)) continue;                              │
+│                                                                             │
+│             tokenIds = tokenIds;                                            │
+│             positions = IXDEFIDistribution.Position(units, depositedXDEFI,  │
+│ expiry, created, bonusMultiplier, pointsCorrection);                        │
+│         }                                                                   │
+│                                                                             │
+│         tokenIds_ = new uint256[](validPositionCount);                      │
+│         positions_ = new IXDEFIDistribution.Position[](validPositionCount); │
+│         withdrawables_ = new uint256[](validPositionCount);                 │
+│                                                                             │
+│         for (uint256 i; i < validPositionCount; ++i) {                      │
+│             positions_ = positions;                                         │
+│             withdrawables_ =                                                │
+│ IXDEFIDistribution(xdefiDistribution_).withdrawableOf(tokenIds_ =           │
+│ tokenIds);                                                                  │
+│         }                                                                   │
+│     }                                                                       │
+│     function getAllTokensForAccount(address xdefiDistribution_, address     │
+│ account_) public view returns (uint256[] memory tokenIds_) {                │
+│         uint256 count =                                                     │
+│ IXDEFIDistribution(xdefiDistribution_).balanceOf(account_);                 │
+│         tokenIds_ = new uint256[](count);                                   │
+│                                                                             │
+│         for (uint256 i; i < count; ++i) {                                   │
+│             tokenIds_ =                                                     │
+│ IXDEFIDistribution(xdefiDistribution_).tokenOfOwnerByIndex(account_, i);    │
+│         }                                                                   │
+│     }                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────── Response ──────────────────────────────────┐
+│ {"1": "No"}                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+             Scan Results              
+┌──────┬─────────────┬────────────────┐
+│ Type │ Description │ Affected Files │
+├──────┼─────────────┼────────────────┤
+└──────┴─────────────┴────────────────┘
+                   Summary                   
+┌──────────────────────┬────────────────────┐
+│ Key                  │ Value              │
+├──────────────────────┼────────────────────┤
+│ Files                │ 6                  │
+│ Contracts            │ 6                  │
+│ Functions            │ 15                 │
+│ Lines of Code        │ 564                │
+│ Used Time            │ 22.629209756851196 │
+│ Estimated Cost (USD) │ 0.014845           │
+└──────────────────────┴────────────────────┘
