@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One-time setup for the GPTScan replication (tested on Windows 11 + Git Bash).
+# One-time setup for the GPTScan replication (Windows 11 + Git Bash, Linux, macOS).
 # Downloads GPTScan (pinned commit), applies this repo's patch, builds a
-# Python 3.10 venv, and fetches the Web3Bugs labels and contract sources.
+# Python 3.10 venv, and fetches the Web3Bugs contract sources.
 # Needs: git, uv (https://docs.astral.sh/uv/), Java 17+, curl.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -29,7 +29,7 @@ uv pip install -p "$PY" -q -r ../.req.txt solc-select "setuptools<70" crytic-com
 uv pip install -p "$PY" -q --no-deps "falcon-analyzer@git+https://github.com/MetaTrustLabs/falcon-metatrust@93c1be7914f24e5567ff17da45be6f87b506c069"
 cp ../patches/windows/sha3.py "$SP/sha3.py"
 # falcon imports asyncio.FastChildWatcher (Unix-only, unused): remove the import
-sed -i 's/^from asyncio import FastChildWatcher$/# (unused, Unix-only import removed)/' "$SP/falcon/utils/version.py"
+"$PY" -c "import sys; p = sys.argv[1]; s = open(p, encoding='utf-8').read(); open(p, 'w', encoding='utf-8').write(s.replace('from asyncio import FastChildWatcher', '# (unused, Unix-only import removed)', 1))" "$SP/falcon/utils/version.py"
 cd ..
 
 # 3. Default solc 0.8.19 (solc-select's own download source returns 403, so
@@ -37,13 +37,12 @@ cd ..
 "GPTScan/$PY" -c "import sys; sys.path.insert(0, 'scripts'); import run_batch; run_batch.seed_solc('0.8.19')"
 printf 0.8.19 > GPTScan/.venv/.solc-select/global-version
 
-# 4. Ground-truth labels (the authors' 2023 per-project result sheet)
-[ -d GPTScan-Web3Bugs ] || git clone -q --depth 1 https://github.com/MetaTrustLabs/GPTScan-Web3Bugs.git
+# 4. Ground-truth labels: data/web3bugs_res_temp0_230723.csv ships with this repo.
 
 # 5. Web3Bugs sources: only the 72 projects in the label sheet (~435 MB)
 if [ ! -d w3b/contracts ]; then
   git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/ZhangZhuoSJTU/Web3Bugs.git w3b
-  IDS=$(python scripts/list_projects.py | tr -d '\r')
+  IDS=$("GPTScan/$PY" scripts/list_projects.py | tr -d '\r')
   # MSYS_NO_PATHCONV: stop Git Bash turning /contracts/5/ into a Windows path
   (cd w3b && MSYS_NO_PATHCONV=1 git -c core.longpaths=true sparse-checkout set --no-cone \
      $(for i in $IDS; do echo "/contracts/$i/"; done))

@@ -1,4 +1,4 @@
-"""Run GPTScan over Web3Bugs projects for one model and one repeat (Windows).
+"""Run GPTScan over Web3Bugs projects for one model and one repeat (Windows, Linux, macOS).
 
 Usage:
   python run_batch.py --model gpt-3.5-turbo --run 1 [--workers 4] [--dry-run] [ids...]
@@ -23,9 +23,14 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent  # repository root
 GPTSCAN = BASE / "GPTScan"
 SRC = BASE / "w3b" / "contracts"
-CSV = BASE / "GPTScan-Web3Bugs" / "web3bugs_res_temp0_230723.csv"
+CSV = BASE / "data" / "web3bugs_res_temp0_230723.csv"  # authors' 2023 label sheet
 KEY_FILE = BASE / "openai_key.txt"
 OUT_ROOT = BASE / "runs"
+IS_WIN = os.name == "nt"
+VENV_BIN = GPTSCAN / ".venv" / ("Scripts" if IS_WIN else "bin")
+VENV_PY = VENV_BIN / ("python.exe" if IS_WIN else "python")
+SOLC_PLATFORM = {"nt": "windows-amd64"}.get(os.name) or (
+    "macosx-amd64" if os.uname().sysname == "Darwin" else "linux-amd64")
 SKIP = {"node_modules", "lib", "artifacts", "cache", "abi", "test", "tests", "mocks"}
 
 
@@ -73,7 +78,7 @@ def seed_solc(v):
     dst = SOLC_DIR / f"solc-{v}" / f"solc-{v}"
     if dst.exists() and dst.stat().st_size:
         return
-    base = "https://binaries.soliditylang.org/windows-amd64/"
+    base = f"https://binaries.soliditylang.org/{SOLC_PLATFORM}/"
     def get(url):  # the server rejects Python's default User-Agent (403)
         req = urllib.request.Request(url, headers={"User-Agent": "curl/8.0"})
         return urllib.request.urlopen(req).read()
@@ -82,6 +87,8 @@ def seed_solc(v):
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_suffix(".part")
     tmp.write_bytes(get(base + _LIST[v]))
+    if not IS_WIN:
+        tmp.chmod(0o755)
     tmp.replace(dst)
 
 
@@ -96,7 +103,7 @@ def run_one(pid, args, outdir: Path, key: str):
     shutil.copytree(GPTSCAN / "src", work_src)
     env = {**os.environ,
            "VIRTUAL_ENV": str(GPTSCAN / ".venv"),
-           "PATH": f"{GPTSCAN / '.venv' / 'Scripts'};{os.environ['PATH']}",
+           "PATH": f"{VENV_BIN}{os.pathsep}{os.environ['PATH']}",
            "PYTHONIOENCODING": "utf-8",
            "PYTHONUTF8": "1",  # open() defaults to cp1252 on Windows; sources are UTF-8
            "GPTSCAN_MODEL": args.model,
@@ -112,7 +119,7 @@ def run_one(pid, args, outdir: Path, key: str):
     t0 = time.time()
     with open(outdir / f"{pid}.log", "w", encoding="utf-8") as log:
         try:
-            p = subprocess.run([str(GPTSCAN / ".venv" / "Scripts" / "python.exe"), "main.py",
+            p = subprocess.run([str(VENV_PY), "main.py",
                                 "-s", str(root), "-o", str(out_json), "-k", key],
                                cwd=work_src, env=env, stdout=log, stderr=subprocess.STDOUT,
                                timeout=args.timeout)

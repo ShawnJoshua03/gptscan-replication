@@ -73,13 +73,22 @@ patches/windows/sha3.py  stand-in for pysha3, which does not build on Windows
 scripts/run_batch.py     run GPTScan over all Web3Bugs projects for one model
 scripts/score_run.py     score runs against the authors' labels
 scripts/list_projects.py list the 72 labelled project ids
+data/                    the authors' label sheet (see "How results are scored")
 runs/<model>/run{1,2,3}/ raw results: per-project JSON, metadata, logs, summary.jsonl
 results/                 scores and the report
 ```
 
 ## How to reproduce
 
-Tested on Windows 11 with Git Bash. Linux should work too, but it is untested with this version.
+Tested on Windows 11 with Git Bash. The scripts also handle Linux and macOS paths, but the reported runs were made on Windows.
+
+**To check the reported numbers only** (no setup, no key, no cost), score the committed runs with any Python 3:
+
+```bash
+python scripts/score_run.py runs/gpt-4o-mini/run* runs/gpt-4.1-mini/run* runs/*-explain/run*
+```
+
+**To rerun everything:**
 
 Prerequisites: `git`, [`uv`](https://docs.astral.sh/uv/), Java 17+, Python 3 (any version, for the scripts), `curl`, and an OpenAI API key with a few dollars of credit.
 
@@ -106,7 +115,7 @@ A project whose run had any failed LLM call is marked `llm_failures` in `summary
 
 ## How results are scored
 
-The authors' label sheet (`GPTScan-Web3Bugs/web3bugs_res_temp0_230723.csv`) gives, per project, the bug **types** their 2023 run got right (TP), wrong (FP) and missed (FN). It does not give code locations. So:
+The authors' label sheet (`data/web3bugs_res_temp0_230723.csv`, copied unchanged from [MetaTrustLabs/GPTScan-Web3Bugs](https://github.com/MetaTrustLabs/GPTScan-Web3Bugs)) gives, per project, the bug **types** their 2023 run got right (TP), wrong (FP) and missed (FN). It does not give code locations. So:
 
 - **truth(p)** = TP-type ∪ FN-type codes for project *p*. This includes the "(new)" bugs the paper counted as real.
 - **prediction(p)** = the rule codes GPTScan reported for *p*.

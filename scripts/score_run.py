@@ -16,7 +16,7 @@ checked by hand. Projects with LLM failures are excluded and listed.
 import csv, json, re, sys
 from pathlib import Path
 
-CSV = Path(__file__).resolve().parent.parent / "GPTScan-Web3Bugs" / "web3bugs_res_temp0_230723.csv"
+CSV = Path(__file__).resolve().parent.parent / "data" / "web3bugs_res_temp0_230723.csv"
 RULE_TO_CODE = {
     "approval-not-clear": "ANC", "first-deposit": "FD", "insecure-buying-behavior": "FLB",
     "price-manipulation": "FLP", "insecure-vote-calculation": "FLV", "front-running": "FR",
